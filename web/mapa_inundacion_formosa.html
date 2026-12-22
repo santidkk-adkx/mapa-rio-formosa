@@ -68,8 +68,11 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .resumen span:last-child { color: var(--rio); white-space: nowrap; font-weight: 600; font-size: 14px; }
 .alerta { width: 100%; min-height: 44px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left;
   border: 1px solid var(--c); border-radius: 12px; background: color-mix(in srgb, var(--c) 18%, transparent); padding: 8px 12px; font-size: 14px; line-height: 1.3; }
+.fondo { display: flex; gap: 8px; margin-top: 8px; }
+.fondo .alerta { flex: 1; min-width: 0; margin-top: 0; }
+.mas { display: none; }
 .alerta b { font-weight: 700; }
-.alerta span:last-child { white-space: nowrap; font-weight: 600; }
+.alerta > span:last-child { white-space: nowrap; font-weight: 600; }
 .nota { margin: 4px 0 0; font-size: 12px; line-height: 1.35; color: var(--suave); }
 
 .pie { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; font-size: 13px; color: var(--rio); }
@@ -136,13 +139,32 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0f1d21; color: var(--txt); }
 .leaflet-container { font: inherit; }
 
+/* Celular: el panel arranca chico (fecha, altura, control y alerta) para dejar libre el mapa; "Más" lo abre */
 @media (max-width: 899px) {
-  .con-barrio .hoja { max-height: 52dvh; }
+  .panel { padding: 13px 12px 8px; max-height: 60dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .panel::before, .hoja::before { content: ""; position: absolute; top: 5px; left: calc(50% - 18px); width: 36px; height: 4px; border-radius: 2px; background: rgba(157, 179, 182, .5); }
+  .cifra { font-size: 32px; } .cifra small { font-size: 17px; }
+  .dia { font-size: 14px; margin: 0; }
+  .mas { display: block; flex: none; align-self: flex-start; height: 44px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 12px; background: rgba(255, 255, 255, .05); color: var(--rio); font-weight: 600; font-size: 14px; }
+  .fondo .alerta[hidden] + .mas { flex: 1; }
+  .hoja { max-height: 50dvh; }
+  .hoja header { padding-top: 12px; touch-action: none; }
+  .con-barrio .hoja { max-height: 36dvh; }
+  .hoja.alta { max-height: 85dvh; }
   .con-barrio .panel { bottom: calc(var(--hoja, 0px) + 8px); }
-  .con-barrio .panel :is(.regla, .alerta, .resumen, .nota, .pies) { display: none; }
+  body:not(.panel-abierto) .panel :is(.origen, #curva, #marcas, .resumen, .nota, .pies, #alerta br, #alerta .extra),
+  .con-barrio .panel :is(.origen, .regla, .fondo, .resumen, .nota, .pies) { display: none; }
+  body:not(.panel-abierto) .regla { margin: 2px 0 0; padding: 0; }
+  body:not(.panel-abierto) .fondo { margin-top: 2px; }
+}
+@media (min-width: 900px) { .tipo { display: none; } }
+.panel-abierto .tipo { display: none; }
+/* Celular acostado: el panel va al costado */
+@media (min-width: 560px) and (max-width: 899px) and (max-height: 480px) {
+  .panel { right: auto; width: 344px; max-height: calc(100dvh - 76px); }
+  .hoja, .con-barrio .hoja, .hoja.alta { left: auto; right: 8px; width: 320px; max-height: calc(100dvh - 68px); border-radius: 18px 18px 0 0; }
 }
 @media (max-width: 389px) { .marca h1 { font-size: 20px; } }
-@media (max-width: 359px) { .cifra { font-size: 36px; } }
 @media (min-width: 900px) {
   .panel { left: 16px; right: auto; bottom: 16px; width: 380px; }
   .hoja { left: auto; right: 16px; bottom: 16px; width: 380px; max-height: calc(100dvh - 90px); border: 1px solid var(--linea); border-radius: 18px; }
@@ -165,7 +187,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 <main class="panel" id="panel">
   <div class="nivel">
     <div>
-      <div class="dia" id="dia">Cargando…</div>
+      <div class="dia"><span id="dia">Cargando…</span><span class="tipo" id="tipo"></span></div>
       <div class="cifra"><span id="cifra">–</span> <small>m</small></div>
     </div>
     <div class="pasos">
@@ -176,7 +198,10 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   </div>
   <p class="origen" id="origen" aria-live="polite"></p>
   <div class="regla" id="regla"><svg id="curva" preserveAspectRatio="none" aria-hidden="true"></svg><input id="nivel" type="range" /><div id="marcas"></div></div>
-  <button class="alerta" id="btnLugares" hidden><span id="alerta" aria-live="polite"></span><span>Ver</span></button>
+  <div class="fondo">
+    <button class="alerta" id="btnLugares" hidden><span id="alerta" aria-live="polite"></span><span>Ver</span></button>
+    <button class="mas" id="btnMas" aria-expanded="false" aria-controls="panel">Más</button>
+  </div>
   <button class="resumen" id="btnBarrios"><span id="resumen">–</span><span>Ver barrios</span></button>
   <p class="nota"><b>Estimación personal, no oficial.</b> Solo muestra agua del río (error de unos ±0,4 m), no de lluvia, lagunas ni bombas paradas. Emergencias: 103 y 106.</p>
   <div class="pies"><a class="pie" href="#metodo">Aviso completo, método y fuentes</a><button class="pie" id="btnModo" hidden></button></div>
@@ -299,9 +324,11 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   map.createPane("calles").style.cssText += "z-index:360;pointer-events:none";
   map.createPane("nombresCalles").style.cssText += "z-index:450;pointer-events:none"; // por encima de los bordes de barrios
   const enCelular = () => innerWidth < 900;
+  const acostado = () => enCelular() && innerWidth >= 560 && innerHeight <= 480;
   // El panel tapa parte del mapa: los encuadres usan solo lo que queda a la vista
   const margen = () => {
     const alto = est.hoja ? $("hoja").offsetHeight + ($("panel").hidden ? 0 : $("panel").offsetHeight + 8) : $("panel").offsetHeight;
+    if (acostado()) return { paddingTopLeft: [$("panel").hidden ? 12 : 360, 60], paddingBottomRight: [est.hoja ? 336 : 12, 12] };
     return enCelular()
       ? { paddingTopLeft: [12, 70], paddingBottomRight: [12, alto + 16] }
       : { paddingTopLeft: [410, 30], paddingBottomRight: [est.hoja ? 410 : 30, 30] };
@@ -624,6 +651,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     pintarAgua();
     $("cifra").textContent = m(est.h / 100);
     $("dia").textContent = d ? (d.medida && !d.viejo ? `Hoy, ${fechaLarga(d.fecha)}` : fechaLarga(d.fecha)) : "Otra altura";
+    $("tipo").textContent = d ? (!d.medida ? ", pronóstico" : d.viejo ? ", último dato" : "") : est.sinDato ? ", sin pronóstico" : "";
     $("nivel").value = porFecha ? est.dia : est.h;
     $("nivel").setAttribute("aria-valuetext", `${d ? fechaLarga(d.fecha) + ", " : ""}${m(est.h / 100)} metros`);
     $("origen").innerHTML = textoNivel();
@@ -647,7 +675,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     $("btnLugares").hidden = !entra.length && !casi.length;
     $("btnLugares").style.setProperty("--c", entra.length ? "#ff5a43" : "#ecd46a");
     $("alerta").innerHTML = `<b>${entra.length ? `Entraría agua por ${plural(entra.length, "lugar", "lugares")}` : `Podría entrar agua por ${plural(casi.length, "lugar", "lugares")}`}</b>`
-      + (nuevos.length ? `<br>Ese día se ${nuevos.length === 1 ? "suma" : "suman"}: ${nuevos.slice(0, 2).map(q => q.nombre).join("; ")}${nuevos.length > 2 ? ` y ${nuevos.length - 2} más` : ""}` : entra.length && casi.length ? `<br>En el límite, ${casi.length} más` : "");
+      + (nuevos.length ? `<br><span class="extra">Ese día se ${nuevos.length === 1 ? "suma" : "suman"}: ${nuevos.slice(0, 2).map(q => q.nombre).join("; ")}${nuevos.length > 2 ? ` y ${nuevos.length - 2} más` : ""}</span>` : entra.length && casi.length ? `<br><span class="extra">En el límite, ${casi.length} más</span>` : "");
     if (est.hoja === "barrio") dibujarBarrio();
     if (est.hoja === "lista") dibujarLista();
     if (est.hoja === "lugar") dibujarLugar();
@@ -672,6 +700,29 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   $("btnHoy").addEventListener("click", () => { est.dia = 0; ponerModo("fecha"); });
   $("btnModo").addEventListener("click", () => ponerModo(est.modo === "fecha" ? "altura" : "fecha"));
 
+  // En el celular el panel se abre con "Más" o deslizando hacia arriba, y se achica solo al mover el mapa
+  function abrirPanel(si) {
+    document.body.classList.toggle("panel-abierto", si);
+    $("btnMas").textContent = si ? "Menos" : "Más";
+    $("btnMas").setAttribute("aria-expanded", si);
+    if (!si) $("panel").scrollTop = 0;
+  }
+  function alDeslizar(el, arriba, abajo) {
+    let x, y;
+    el.addEventListener("touchstart", e => { y = e.touches.length > 1 || e.target.id === "nivel" ? null : e.touches[0].clientY; x = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", e => {
+      const dy = e.changedTouches[0].clientY - y;
+      if (y == null || Math.abs(dy) < 36 || Math.abs(dy) < Math.abs(e.changedTouches[0].clientX - x)) return;
+      if (dy < 0) arriba(); else abajo();
+    }, { passive: true });
+  }
+  $("btnMas").addEventListener("click", () => abrirPanel(!document.body.classList.contains("panel-abierto")));
+  alDeslizar($("panel"), () => { if (!est.hoja) abrirPanel(true); }, () => { if ($("panel").scrollTop <= 0) abrirPanel(false); });
+  alDeslizar(document.querySelector(".hoja header"), () => $("hoja").classList.add("alta"),
+    () => { if ($("hoja").classList.contains("alta")) $("hoja").classList.remove("alta"); else cerrarHoja(); });
+  map.on("dragstart", () => abrirPanel(false));
+  $("map").addEventListener("pointerdown", () => { est.movido = true; });
+
   // ---------- Hoja (barrio, lista, opciones) ----------
   const titulo = t => { $("hojaTitulo").textContent = t; };
   function abrirHoja(cual) {
@@ -679,7 +730,9 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     $("hoja").hidden = false;
     const conNivel = cual === "barrio" || cual === "lugar";
     if (cual !== "lugar") est.lugar = null;
-    $("panel").hidden = enCelular() && !conNivel;
+    $("panel").hidden = enCelular() && (!conNivel || acostado());
+    $("hoja").classList.remove("alta");
+    abrirPanel(false);
     document.body.classList.toggle("con-barrio", conNivel);
     pintarLugares();
     $("cuerpo").scrollTop = 0;
@@ -975,7 +1028,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   const iUrl = est.serie.findIndex(d => d.fecha === params.get("fecha"));
   if (iUrl > 0) { est.dia = iUrl; est.tocado = true; ponerModo("fecha"); }
   const bUrl = params.get("barrio") && barrios.find(b => sinTildes(b.nombre).includes(sinTildes(params.get("barrio"))));
-  if (bUrl) abrirBarrio(bUrl.id); else if (!est.hoja) map.fitBounds(CIUDAD, margen());
+  if (bUrl) abrirBarrio(bUrl.id); else if (!est.hoja && !est.movido) map.fitBounds(CIUDAD, margen());
 })();
 </script>
 </body>
