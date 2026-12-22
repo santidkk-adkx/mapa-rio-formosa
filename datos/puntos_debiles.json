@@ -1,0 +1,203 @@
+[
+ {
+  "tipo": "puente",
+  "nombre": "Av. Maradona",
+  "cauce": "Riacho Formosa",
+  "lon": -58.172043,
+  "lat": -26.155232,
+  "h_entrada": 7.05,
+  "ha": 1773,
+  "barrios": [
+   "Urbanización San Isidro",
+   "El Porvenir",
+   "Ricardo Balbín",
+   "La Floresta",
+   "Namqom",
+   "San Antonio",
+   "1º de Mayo",
+   "San Juan",
+   "Lisbel Rivira",
+   "San Andrés II",
+   "Nuestra Señora de Luján",
+   "Procrear",
+   "España",
+   "Facundo Quiroga",
+   "Virgen de Itatí"
+  ]
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Av. Ribereña",
+  "cauce": "Riacho Formosa",
+  "lon": -58.156716,
+  "lat": -26.160794,
+  "h_entrada": 7.05,
+  "ha": 1459,
+  "barrios": [
+   "Ribera San Agustín (Extramuros)",
+   "El Palomar",
+   "Urbanización San Isidro",
+   "El Porvenir",
+   "Ricardo Balbín",
+   "La Floresta",
+   "Namqom",
+   "San Antonio",
+   "1º de Mayo",
+   "San Juan",
+   "Lisbel Rivira",
+   "San Andrés II"
+  ]
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Av. Circunvalación (RN 11)",
+  "cauce": "Arroyo El Pucú",
+  "lon": -58.220959,
+  "lat": -26.200411,
+  "h_entrada": 7.46,
+  "ha": 136,
+  "barrios": [
+   "Liborsi",
+   "16 de Julio",
+   "Sagrado Corazón de María",
+   "12 de Octubre"
+  ]
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "San Agustín – La Floresta",
+  "linea": [
+   [
+    -58.174604,
+    -26.1546
+   ],
+   [
+    -58.17584,
+    -26.15498
+   ]
+  ],
+  "h_entrada": 9.76,
+  "ha": 11,
+  "lon": -58.174888,
+  "lat": -26.154687,
+  "barrios": [
+   "La Floresta"
+  ]
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "Lado oeste, entre Liborsi y San Antonio",
+  "linea": [
+   [
+    -58.225457,
+    -26.193865
+   ],
+   [
+    -58.2285,
+    -26.1835
+   ],
+   [
+    -58.2285,
+    -26.168
+   ],
+   [
+    -58.215,
+    -26.166
+   ],
+   [
+    -58.20388,
+    -26.16555
+   ]
+  ],
+  "h_entrada": 9.97,
+  "ha": 252,
+  "lon": -58.205226,
+  "lat": -26.165605,
+  "barrios": [
+   "San Antonio",
+   "San Juan",
+   "Lisbel Rivira",
+   "San Andrés II",
+   "Procrear",
+   "España"
+  ]
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "San Juan Bautista – Parque Industrial",
+  "linea": [
+   [
+    -58.2108,
+    -26.2066
+   ],
+   [
+    -58.205945,
+    -26.214826
+   ]
+  ],
+  "h_entrada": 10.21,
+  "ha": 55,
+  "lon": -58.207273,
+  "lat": -26.212577,
+  "barrios": []
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Av. Néstor Kirchner",
+  "cauce": "Arroyo El Pucú",
+  "lon": -58.231732,
+  "lat": -26.194316,
+  "h_entrada": 10.23,
+  "ha": 7,
+  "barrios": []
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Ruta Nacional 11 Juan de Garay",
+  "cauce": "Riacho San Hilario",
+  "lon": -58.265612,
+  "lat": -26.264117,
+  "h_entrada": 10.78,
+  "ha": 7,
+  "barrios": []
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Ruta Nacional 81",
+  "cauce": "Canal",
+  "lon": -58.240688,
+  "lat": -26.105553,
+  "h_entrada": 10.86,
+  "ha": 12,
+  "barrios": []
+ },
+ {
+  "tipo": "viaducto",
+  "nombre": "Av. Circunvalación (RN 11)",
+  "cauce": null,
+  "lon": -58.215191,
+  "lat": -26.189205,
+  "h_entrada": 11.94,
+  "ha": 6,
+  "barrios": []
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "Bañado entre Villa Hermosa y San José Obrero",
+  "linea": [
+   [
+    -58.175671,
+    -26.195252
+   ],
+   [
+    -58.170518,
+    -26.194981
+   ]
+  ],
+  "h_entrada": 11.96,
+  "ha": 7,
+  "lon": -58.172824,
+  "lat": -26.195102,
+  "barrios": []
+ }
+]

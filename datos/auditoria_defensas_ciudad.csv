@@ -1,0 +1,14 @@
+id,nombre,sector,longitud_m,cota_oficial_m,cresta_minima_m,cresta_real_p25_m,cresta_real_mediana_m,diferencia_vs_oficial_m,cruces_laser,largo_medido_pct,altura_supuesta,h_puerto_rebalse_minima_m,h_puerto_rebalse_p25_m,h_puerto_rebalse_mediana_m
+B5_Liborsi,Defensa B5 Liborsi,Anillo Principal Sudoeste,1002.0,59.0,58.85,59.45,59.45,0.45,1,82,False,11.6,12.2,12.2
+B4_San_Juan_Bautista,Defensa B4 San Juan Bautista,Anillo Principal Sudoeste,1922.7,59.0,58.69,58.88,59.01,0.01,4,100,False,11.47,11.66,11.79
+B12_Parque_Industrial,Defensa B12 Parque Industrial,Anillo Principal Sur,3605.4,59.0,58.85,59.27,59.56,0.56,5,78,False,11.65,12.07,12.36
+B3_Laguna_Siam,Defensa B3 Laguna Siam,Anillo Principal Sur,2611.9,59.0,58.85,59.32,59.38,0.38,3,87,False,11.61,12.08,12.14
+B3_Santa_Rosa,Defensa interior Santa Rosa,Anillo Principal Sur,1241.3,59.0,57.73,58.49,58.91,-0.09,3,100,False,10.49,11.25,11.67
+B2_B1_Rivadavia,Defensa B2 San José Obrero – B1 Bernardino Rivadavia,Anillo Principal Sudeste,7827.9,59.0,58.55,59.18,59.53,0.53,12,88,False,11.33,11.96,12.31
+B11_Zambrini,Defensa B11 Zambrini,Anillo Principal Este,281.5,59.0,57.9,57.9,57.9,-1.1,0,100,False,10.57,10.57,10.57
+B10_Camino_Norte,Terraplén del camino a Circuito Cinco,Anillo Principal Noreste,3084.7,59.0,58.85,59.12,59.54,0.54,5,82,False,11.48,11.75,12.17
+B9_B10_San_Agustin,Defensa B9 Belgrano – B10 San Agustín,Anillo Principal Noreste,3163.4,59.0,59.13,59.25,59.36,0.36,6,100,False,11.75,11.87,11.98
+B8_La_Floresta_Oeste,Defensa B8 La Floresta (oeste),Anillo Principal Norte,994.5,59.0,58.85,58.85,58.85,-0.15,0,0,True,11.45,11.45,11.45
+B8_La_Floresta_Este,Defensa B8 La Floresta (este),Anillo Principal Norte,646.0,59.0,59.4,59.4,59.4,0.4,3,100,False,12.0,12.0,12.0
+B7_San_Juan,Defensa B6 San Antonio – B7 San Juan,Anillo Principal Noroeste,1965.8,59.0,58.85,58.85,58.85,-0.15,0,0,True,11.47,11.47,11.47
+B6_San_Antonio,Defensa interior San Antonio,Anillo Principal Noroeste,766.0,59.0,59.4,59.4,59.4,0.4,1,100,False,12.02,12.02,12.02

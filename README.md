@@ -1,0 +1,59 @@
+# Mapa no oficial de inundación por barrios — Ciudad de Formosa
+
+Estima en qué barrios de la ciudad de Formosa **entraría el agua del río Paraguay** según la altura en el hidrómetro del puerto. Es un trabajo personal, no oficial. Ante una emergencia valen los avisos de Defensa Civil (103), Bomberos y Prefectura (106).
+
+**No muestra** agua de lluvia, lagunas internas, filtraciones ni bombas detenidas. En diciembre de 2026 hubo casas con agua en Bernardino Rivadavia (Lote 4) por esas causas, con el río todavía por debajo de la altura a la que entraría directamente.
+
+## Uso
+
+Está publicado en **<https://santidkk-adkx.github.io/rio-formosa/mapa/>**. También se puede bajar el repositorio y abrir [`web/mapa_inundacion_formosa.html`](web/mapa_inundacion_formosa.html). Con internet arranca en la altura de hoy y el control recorre, día por día, el pronóstico de la última corrida de [prediccion-rio-formosa](https://github.com/santidkk-adkx/prediccion-rio-formosa); sin internet funciona igual, con la altura que elijas. En cada fecha se marcan los lugares por donde entraría el agua.
+
+Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y las demás, con sus nombres, al acercarse.
+
+## Escenarios
+
+- **Defensas actuales (E2):** terraplenes existentes con altura estimada y los huecos donde no hay barrera.
+- **Sin defensas (E0):** solo el terreno.
+- **Huecos tapados (E2B):** como el primero, pero cerrando los huecos; el agua solo pasa por encima de los terraplenes.
+- **Diseño oficial (E3B):** anillo cerrado a 59,00 m IGN = 11,70 m en el puerto (Ordenanza 6959, Plano N° 5).
+
+## Qué tan confiable es
+
+- **Alturas:** se muestran como rango (10 a 90 % de 40 corridas). Cada corrida suma un error de cota de 0,40 m (medido en `datos/calidad_terreno.json`; correlacionado a unos 90 m, supuesto) y un cero de escala entre 47,30 m (provisorio) y 47,54 m (agua del río medida por ICESat-2 en 3 fechas, menos la lectura del INA).
+- **Terreno:** FABDEM (radar de 2011 a 2015) alisa barrancas, terraplenes y avenidas. `01b_terreno_con_laser.py` lo corrige con unas 140 líneas de láser ICESat-2 de 2018 a 2026. Validado por bloques de 1,2 km sin láser: el error cuadrático baja de 1,15 a 0,83 m en barrios y de 1,14 a 0,73 m en avenidas.
+- **Terraplenes:** trazado del Plano N° 5, ubicado por coincidencia de calles con OpenStreetMap (`plano5.py`, diferencia típica 11 m) y revisado sobre imágenes aéreas. Alturas no relevadas en el lugar: salen de los cruces del láser con cada terraplén (unos 23 de 29 km); en B8 oeste, B7 y otros tramos cortos se supone 58,85 m IGN (unos 11,5 m del puerto). Un sector bajo entre dos cruces puede no verse. En B11 (Zambrini) el plano dibuja una defensa, pero el láser ve el terreno natural, a 57,9 m.
+- **Norte (B6 a B8):** los terraplenes se calcaron de la ortoimagen, porque lo construido difiere hasta 80 m del plano. Incluye uno nuevo entre San Juan y San Antonio que no figura en el plano. Al este de San Juan se ve otro camino alto que no se incluyó por no poder confirmarlo.
+- **Avenidas elevadas:** `02b_avenidas_elevadas.py` mide la calzada con ICESat-2 (Circunvalación +1 a +2 m y Gutnisky +0,6 m sobre las colectoras; también Constitución, Maradona, Frondizi y el borde alto de Napoleón Uriburu) y guarda los puentes y el viaducto por donde pasa el agua. Las demás avenidas y calles principales entran al modelo con la altura de su calzada.
+- **Riacho Formosa:** abierto al río en el puente de la Av. Ribereña, que es un puente común, sin compuertas (confirmado el 22/12/2026). El de la Circunvalación sobre el arroyo El Pucú también.
+- **Puntos débiles:** `datos/puntos_debiles.json`; altura de entrada de cada corte, abriendo uno por vez.
+- **Entradas de agua:** `datos/entradas_de_agua.json`; en cada escenario, los umbrales que al ser superados llenan al menos 3 hectáreas de barrio más bajo que ellos. Con los puntos débiles forman las alertas del mapa.
+- **Circuito Cinco:** no figura ningún terraplén en el plano ni se ve en las imágenes; no se modela ninguno.
+- **Villa Hermosa – San José Obrero:** la defensa no es continua. Son dos terraplenes que suben al norte, con un bañado abierto al río entre ellos (Plano N° 5, ortoimagen y Sentinel-2 del 17/05/2019).
+- **Barrios:** no hay límites oficiales digitales publicados. Cada barrio crece desde su punto en OpenStreetMap o en el Plano N° 5, por manzanas enteras, y se frena en avenidas, vías y terraplenes. Son aproximados.
+
+## Avisos de la gente
+
+Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
+
+## Cómo se genera
+
+```
+pip install -r requirements.txt
+python 01_preparar_datos_y_barrios.py --build-barrios   # barrios
+python 02_auditoria_defensas_ciudad.py --download       # láser ICESat-2 de la ciudad (NASA, sin clave)
+python 01b_terreno_con_laser.py                         # terreno corregido con el láser
+python 02_auditoria_defensas_ciudad.py --analyze        # alturas de las defensas
+python 02b_avenidas_elevadas.py                         # avenidas más altas que sus colectoras, puentes y viaductos
+python 03_modelo_hidraulico_barrios.py                  # por dónde y con qué altura entra el río (Linux ~5 min; Windows ~12 min)
+python 04_exportar_paquete_web.py                       # web/datos_mapa_ciudad.js
+```
+
+Los insumos pesados (terreno, imágenes, ICESat-2, planos) no están en el repositorio: van en `datos/`. Las calles y el láser se descargan solos. Hay que conseguir aparte FABDEM v1-2 y Copernicus GLO-30, llevados a alturas SRVN16, y el Plano N° 5 de la Ordenanza 6959; el paso 1 los copia de la carpeta indicada en la variable `ORIGEN_ESTUDIO_PREVIO`.
+
+## Aviso, fuentes y derechos
+
+El aviso completo, el método, los límites y las fuentes están en la misma página: `web/mapa_inundacion_formosa.html#metodo`.
+
+- **Código:** MIT (ver [LICENSE](LICENSE)).
+- **Terreno y mapas de agua** (`web/datos_mapa_ciudad.js` y las alturas de `datos/`): derivan de FABDEM v1-2, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), **sin uso comercial**. La licencia MIT no los cubre.
+- **Calles y barrios:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL.

@@ -1,0 +1,17 @@
+# Rasters pesados, PDFs municipales y cachés brutos de descarga
+datos/*.tif
+datos/*.pdf
+datos/*.npz
+datos/osm_*.json
+datos/ina_obs_*.json
+datos/icesat2_atl03_*.csv*
+datos/icesat2_atl08_*.csv
+datos/icesat2_atl03_*.json
+datos/icesat2_atl08_*.json
+datos/plano5_crop_*.png
+
+# Entornos virtuales y archivos temporales
+.venv/
+__pycache__/
+*.pyc
+_*

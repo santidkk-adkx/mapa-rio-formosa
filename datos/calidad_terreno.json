@@ -1,0 +1,65 @@
+{
+ "antes": {
+  "suelo": {
+   "sesgo_m": 0.04,
+   "rmse_m": 0.85,
+   "sigma_robusto_m": 0.5,
+   "n": 46500
+  },
+  "barrios": {
+   "sesgo_m": 0.3,
+   "rmse_m": 1.15,
+   "sigma_robusto_m": 0.7,
+   "n": 9944
+  },
+  "avenidas": {
+   "sesgo_m": 0.34,
+   "rmse_m": 1.14,
+   "sigma_robusto_m": 0.85,
+   "n": 1664
+  }
+ },
+ "lejos_del_laser": {
+  "suelo": {
+   "sesgo_m": -0.01,
+   "rmse_m": 0.68,
+   "sigma_robusto_m": 0.4,
+   "n": 46500
+  },
+  "barrios": {
+   "sesgo_m": -0.1,
+   "rmse_m": 0.83,
+   "sigma_robusto_m": 0.47,
+   "n": 9944
+  },
+  "avenidas": {
+   "sesgo_m": -0.13,
+   "rmse_m": 0.73,
+   "sigma_robusto_m": 0.42,
+   "n": 1664
+  }
+ },
+ "cerca_del_laser": {
+  "suelo": {
+   "sesgo_m": -0.02,
+   "rmse_m": 0.6,
+   "sigma_robusto_m": 0.26,
+   "n": 46500
+  },
+  "barrios": {
+   "sesgo_m": -0.07,
+   "rmse_m": 0.74,
+   "sigma_robusto_m": 0.34,
+   "n": 9944
+  },
+  "avenidas": {
+   "sesgo_m": -0.09,
+   "rmse_m": 0.59,
+   "sigma_robusto_m": 0.29,
+   "n": 1664
+  }
+ },
+ "pasadas": 140,
+ "desde": "2018-11-06",
+ "hasta": "2026-08-09"
+}
