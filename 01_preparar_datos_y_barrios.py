@@ -1,0 +1,651 @@
+"""Fase 1: Preparación de insumos base (copia solo-lectura desde estudio previo),
+descarga de cartografía OpenStreetMap del ejido ampliado de Formosa Capital
+[-58.33, -26.31, -58.12, -26.06], extracción de grilla CAD de Plano N° 5 y
+construcción de la capa maestra de barrios de Formosa Capital.
+"""
+from __future__ import annotations
+
+import argparse
+import heapq
+import json
+import os
+import shutil
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import pymupdf
+from pyproj import Transformer
+import rasterio
+import requests
+import shapely
+import shapely.geometry as sgeom
+from shapely.ops import polygonize, unary_union
+
+# Carpeta del estudio previo (solo lectura). Se puede cambiar con la variable ORIGEN_ESTUDIO_PREVIO.
+ORIGEN_SOLO_LECTURA = Path(os.environ.get("ORIGEN_ESTUDIO_PREVIO", "estudio_previo"))
+DESTINO = Path(__file__).resolve().parent / "datos"
+BBOX_CIUDAD = (-58.33, -26.31, -58.12, -26.06)  # minlon, minlat, maxlon, maxlat
+
+to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32721", always_xy=True)
+to_wgs = Transformer.from_crs("EPSG:32721", "EPSG:4326", always_xy=True)
+
+
+def copiar_insumos_base():
+    DESTINO.mkdir(parents=True, exist_ok=True)
+    archivos = [
+        "dem_formosa_calibrado_srvn16.tif",  # FABDEM v1-2 en alturas SRVN16
+        "dsm_copernicus_calibrado_srvn16.tif",  # Copernicus GLO-30 en alturas SRVN16
+        "muni_A.P._C.U._PL_5_BARRERAS_BOMBAS.pdf",  # Plano N° 5 de la Ordenanza 6959
+    ]
+    copiados = 0
+    for fn in archivos:
+        src = ORIGEN_SOLO_LECTURA / fn
+        dst = DESTINO / fn
+        if src.exists() and not dst.exists():
+            shutil.copy2(src, dst)
+            copiados += 1
+    print(f"[1A] Insumos base verificados en {DESTINO} ({copiados} archivos nuevos copiados en solo-lectura).", flush=True)
+
+
+def descargar_osm_ejido_ampliado():
+    out_osm = DESTINO / "osm_formosa_ciudad_completa.json"
+    if out_osm.exists() and out_osm.stat().st_size > 100_000:
+        data = json.loads(out_osm.read_text(encoding="utf-8"))
+        print(f"[1B] Reutilizando {out_osm.name} ({len(data.get('elements', []))} elementos).", flush=True)
+        return data
+
+    s, w, n, e = BBOX_CIUDAD[1], BBOX_CIUDAD[0], BBOX_CIUDAD[3], BBOX_CIUDAD[2]
+    query = f"""
+    [out:json][timeout:120];
+    (
+      node["place"]({s},{w},{n},{e});
+      way["place"]({s},{w},{n},{e});
+      relation["place"]({s},{w},{n},{e});
+      way["landuse"~"residential|industrial|commercial|military"]["name"]({s},{w},{n},{e});
+      relation["landuse"~"residential|industrial|commercial|military"]["name"]({s},{w},{n},{e});
+      way["boundary"="administrative"]({s},{w},{n},{e});
+      relation["boundary"="administrative"]({s},{w},{n},{e});
+      way["highway"~"motorway|trunk|primary|secondary|tertiary|trunk_link|primary_link|secondary_link"]({s},{w},{n},{e});
+      way["highway"]["bridge"]({s},{w},{n},{e});
+      way["highway"]["embankment"]({s},{w},{n},{e});
+      way["embankment"]({s},{w},{n},{e});
+      way["man_made"~"dyke|embankment|levee|breakwater"]({s},{w},{n},{e});
+      way["barrier"~"retaining_wall|city_wall"]({s},{w},{n},{e});
+      way["name"~"[Bb]arrera|[Dd]efensa|[Tt]errapl|[Cc]ostanera"]({s},{w},{n},{e});
+      way["railway"]({s},{w},{n},{e});
+      way["waterway"]({s},{w},{n},{e});
+      way["natural"~"water|wetland"]({s},{w},{n},{e});
+      relation["natural"~"water|wetland"]({s},{w},{n},{e});
+      way["landuse"="reservoir"]({s},{w},{n},{e});
+    );
+    out body geom;
+    """
+    endpoints = [
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+        "https://overpass-api.de/api/interpreter",
+        "https://lz4.overpass-api.de/api/interpreter",
+    ]
+    headers = {"User-Agent": "EstudioHidricoFormosaCiudad/1.0"}
+    for url in endpoints:
+        try:
+            print(f"[1B] Consultando Overpass API ({url}) sobre BBOX {BBOX_CIUDAD}...", flush=True)
+            r = requests.post(url, data={"data": query.strip()}, headers=headers, timeout=90)
+            if r.status_code == 200 and len(r.content) > 5_000 and r.text.lstrip().startswith("{"):
+                js = r.json()
+                out_osm.write_text(json.dumps(js), encoding="utf-8")
+                print(f"  -> Descargados {len(js.get('elements', []))} elementos en {out_osm.name}", flush=True)
+                return js
+        except Exception as ex:
+            print(f"  Error en {url}: {ex}", flush=True)
+    raise RuntimeError("No se pudo descargar OSM del ejido ampliado.")
+
+
+def descargar_huella_calles_residenciales_osm():
+    out_res = DESTINO / "osm_calles_amanzanadas.json"
+    if out_res.exists() and out_res.stat().st_size > 100_000:
+        data = json.loads(out_res.read_text(encoding="utf-8"))
+        print(f"[1C] Reutilizando {out_res.name} ({len(data.get('elements', []))} calles).", flush=True)
+        return data
+
+    s, w, n, e = BBOX_CIUDAD[1], BBOX_CIUDAD[0], BBOX_CIUDAD[3], BBOX_CIUDAD[2]
+    query = f"""
+    [out:json][timeout:120];
+    (
+      way["highway"~"residential|unclassified|living_street|service"]({s},{w},{n},{e});
+    );
+    out tags geom;
+    """
+    endpoints = [
+        "https://overpass-api.de/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+        "https://lz4.overpass-api.de/api/interpreter",
+    ]
+    headers = {"User-Agent": "EstudioHidricoFormosaCiudad/1.0"}
+    for url in endpoints:
+        try:
+            print(f"[1C] Descargando red de calles residenciales ({url})...", flush=True)
+            r = requests.post(url, data={"data": query.strip()}, headers=headers, timeout=90)
+            if r.status_code == 200 and len(r.content) > 5_000 and r.text.lstrip().startswith("{"):
+                js = r.json()
+                out_res.write_text(json.dumps(js), encoding="utf-8")
+                print(f"  -> Descargadas {len(js.get('elements', []))} calles en {out_res.name}", flush=True)
+                return js
+        except Exception as ex:
+            print(f"  Error en {url}: {ex}", flush=True)
+    raise RuntimeError("No se pudo descargar la red residencial OSM.")
+
+
+def exportar_recortes_alta_res_plano5():
+    doc = pymupdf.open(DESTINO / "muni_A.P._C.U._PL_5_BARRERAS_BOMBAS.pdf")
+    page = doc[0]
+    crops = {
+        "plano5_crop_norte_c5.png": pymupdf.Rect(180, 120, 615, 385),
+        "plano5_crop_c5_este.png": pymupdf.Rect(420, 150, 750, 375),
+        "plano5_crop_centro_oeste.png": pymupdf.Rect(45, 360, 420, 665),
+        "plano5_crop_este_sur.png": pymupdf.Rect(340, 360, 618, 665),
+    }
+    for fn, rect in crops.items():
+        out = DESTINO / fn
+        if not out.exists():
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(3.5, 3.5), clip=rect, alpha=False)
+            pix.save(str(out))
+    print("[1D] Recortes de alta resolución del Plano N° 5 verificados.", flush=True)
+
+
+COSTO_CRUZAR_AVENIDA_M = 600.0
+MANZANA_MAX_M2 = 60_000.0
+
+# Barrios alargados: puntos adicionales, según dónde está escrito su nombre en el Plano N° 5.
+PUNTOS_EXTRA = {
+    "Bernardino Rivadavia (Lote 4)": [(-58.1512, -26.1932), (-58.1490, -26.2015), (-58.1500, -26.2070)],
+}
+
+
+def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras) -> list:
+    """Reparte manzanas enteras entre los barrios de una zona (no hay límites oficiales publicados).
+
+    Cada barrio crece desde su punto conocido, manzana por manzana; cruzar una avenida, la vía o un
+    terraplén cuesta como 600 m, así que los límites caen sobre avenidas y calles, no sobre rectas inventadas."""
+    avs = unary_union([ln for ln in avenidas if ln.intersects(zona)])
+    red = unary_union([ln for ln in calles if ln.intersects(zona)] + [avs, zona.boundary])
+    manzanas, solo_paso = [], set()  # solo_paso: canteros y franjas entre calzadas, conectan pero no son de nadie
+    for m in polygonize(red):
+        if not zona.contains(m.representative_point()):
+            continue
+        alargada = m.length ** 2 / (4 * np.pi * m.area) > 8.0
+        if m.buffer(-11.0).is_empty or (alargada and m.buffer(-45.0).is_empty):
+            solo_paso.add(len(manzanas))
+            manzanas.append(m)
+            continue
+        if m.area > MANZANA_MAX_M2:  # terreno grande sin calles: solo la parte urbanizada
+            m = m.intersection(huella)
+            if m.is_empty:
+                continue
+            # y en cuadros de 150 m, para que un solo barrio no se quede con todo el terreno abierto
+            x0, y0, x1, y1 = (v // 150.0 * 150.0 for v in m.bounds)
+            m = sgeom.GeometryCollection([
+                p for x in np.arange(x0, x1 + 150.0, 150.0) for y in np.arange(y0, y1 + 150.0, 150.0)
+                for p in shapely.get_parts(m.intersection(sgeom.box(x, y, x + 150.0, y + 150.0)))
+            ])
+        partes = [p for p in shapely.get_parts(m) if p.geom_type == "Polygon" and p.area > 50.0]
+        manzanas.extend(partes)
+    if len(manzanas) == len(solo_paso):
+        return [sgeom.Polygon() for _ in pts_xy]
+
+    arbol = shapely.STRtree(manzanas)
+    centros = np.array([(m.centroid.x, m.centroid.y) for m in manzanas])
+    franja_av = avs.buffer(6.0)
+    shapely.prepare(franja_av)
+    vecinos = [[] for _ in manzanas]
+    ia, ib = arbol.query(manzanas, predicate="intersects")
+    for i, j in zip(ia, ib):
+        if i >= j:
+            continue
+        borde = manzanas[i].boundary.intersection(manzanas[j].boundary)
+        if borde.length < 5.0:
+            continue
+        sobre_av = borde.intersection(franja_av).length > 0.5 * borde.length
+        costo = float(np.hypot(*(centros[i] - centros[j]))) + (COSTO_CRUZAR_AVENIDA_M if sobre_av else 0.0)
+        vecinos[i].append((int(j), costo))
+        vecinos[j].append((int(i), costo))
+
+    duenio, cola = {}, []
+    for k, xy in enumerate(pts_xy):
+        for p in [xy, *extras[k]]:
+            heapq.heappush(cola, (0.0, k, int(arbol.nearest(sgeom.Point(p)))))
+    while cola:
+        d, k, i = heapq.heappop(cola)
+        if i in duenio:
+            continue
+        duenio[i] = k
+        for j, c in vecinos[i]:
+            if j not in duenio and (extras[k] or np.hypot(*(centros[j] - pts_xy[k])) <= radio_max):
+                heapq.heappush(cola, (d + c, k, j))
+    return [unary_union([manzanas[i] for i, k in duenio.items() if k == n and i not in solo_paso]) for n in range(len(pts_xy))]
+
+
+def construir_poligono_rio_paraguay_y_margen_paraguaya(osm: dict) -> sgeom.Geometry:
+    """Construye la máscara de exclusión del cauce principal del Río Paraguay + territorio paraguayo (Alberdi/Villa Franca)."""
+    water_polys = []
+    for el in osm.get("elements", []):
+        tags = el.get("tags", {})
+        if tags.get("natural") == "water" or tags.get("waterway") == "riverbank":
+            if el["type"] == "way" and "geometry" in el and len(el["geometry"]) >= 4:
+                pts = [to_utm.transform(p["lon"], p["lat"]) for p in el["geometry"]]
+                if pts[0] == pts[-1]:
+                    pl = sgeom.Polygon(pts)
+                    if pl.is_valid and pl.area > 15_000:
+                        water_polys.append(pl)
+    # Polígono de la margen izquierda (Paraguay: Alberdi, Isla Taruma, Villa Franca) al este del talweg del Río Paraguay
+    eje_paraguay_wgs = [
+        (-58.115, -26.050),
+        (-58.122, -26.095),
+        (-58.128, -26.130),
+        (-58.136, -26.155),
+        (-58.151, -26.176),  # Curva Vuelta Fermosa / Puerto
+        (-58.156, -26.185),
+        (-58.148, -26.198),
+        (-58.140, -26.212),
+        (-58.146, -26.235),
+        (-58.163, -26.260),
+        (-58.175, -26.315),
+    ]
+    pts_eje = [to_utm.transform(lon, lat) for lon, lat in eje_paraguay_wgs]
+    east_far = 400_000.0
+    poly_paraguay_este = sgeom.Polygon(pts_eje + [(east_far, pts_eje[-1][1]), (east_far, pts_eje[0][1])]).buffer(0)
+    cauce_rio = sgeom.LineString(pts_eje).buffer(260.0)
+    return unary_union(water_polys + [poly_paraguay_este, cauce_rio])
+
+
+def construir_capa_barrios_formosa():
+    """Construye datos/barrios_formosa_capital.geojson combinando semillas OSM verificadas,
+    etiquetas oficiales CAD del Plano N° 5 (Ordenanza 6959), partición hidro-urbana por macro-cuencas
+    (separadas estrictamente por Riacho Formosa, Riacho El Pucú y anillo de barreras B1–B12) y
+    recorte a la huella amanzanada real libre de espejos de agua."""
+    print("[1F] Construyendo capa maestra de barrios de Formosa Capital...", flush=True)
+    osm = json.loads((DESTINO / "osm_formosa_ciudad_completa.json").read_text(encoding="utf-8"))
+    calles = json.loads((DESTINO / "osm_calles_amanzanadas.json").read_text(encoding="utf-8"))
+
+    excl_agua_paraguay = construir_poligono_rio_paraguay_y_margen_paraguaya(osm)
+
+    # 1. Huella urbana amanzanada real: usamos calles residenciales (excluyendo caminos rurales 'unclassified' aislados)
+    lineas_res_utm = []
+    lineas_unclass_utm = []
+    for el in calles.get("elements", []):
+        if "geometry" in el and len(el["geometry"]) >= 2:
+            hw = el.get("tags", {}).get("highway", "")
+            pts = [to_utm.transform(p["lon"], p["lat"]) for p in el["geometry"]]
+            ln = sgeom.LineString(pts)
+            if ln.intersects(excl_agua_paraguay):
+                continue
+            if hw in ("residential", "living_street"):
+                lineas_res_utm.append(ln)
+            elif hw == "service" and ln.length < 400.0:
+                lineas_res_utm.append(ln)
+            elif hw == "unclassified" and ln.length < 900.0:
+                lineas_unclass_utm.append(ln)
+
+    print(f"  Calles residenciales amanzanadas: {len(lineas_res_utm)} (+ {len(lineas_unclass_utm)} tramos cortos locales)", flush=True)
+    huella_res = unary_union([ln.buffer(110.0, resolution=6) for ln in lineas_res_utm])
+    # Solo conservar tramos cortos 'unclassified' que toquen la trama residencial real (evita tentáculos rurales por esteros)
+    unclass_urbanas = [ln.buffer(95.0, resolution=6) for ln in lineas_unclass_utm if ln.distance(huella_res) < 120.0]
+    huella_bruta = unary_union([huella_res] + unclass_urbanas)
+    huella_cerrada = huella_bruta.buffer(45.0, resolution=6).buffer(-35.0, resolution=6)
+    huella_urbana = huella_cerrada.difference(excl_agua_paraguay)
+
+    # 2. Definir las líneas divisorias físicas duras para que NINGÚN barrio cruce un riacho ni una barrera de defensa:
+    # Divisoria Norte: eje del Riacho Formosa (separa Circuito Cinco/Norte del Casco Principal B6-B10)
+    riacho_formosa_wgs = [
+        (-58.330, -26.135), (-58.265, -26.145), (-58.228, -26.148),
+        (-58.212, -26.156), (-58.201, -26.157), (-58.191, -26.153),
+        (-58.181, -26.151), (-58.172, -26.156), (-58.165, -26.155),
+        (-58.155, -26.159), (-58.143, -26.161), (-58.120, -26.162),
+    ]
+    # Divisoria Sudoeste: eje del Riacho El Pucú (separa Casco/La Nueva Formosa de Villa del Carmen / Nueva Pompeya / Sur)
+    riacho_el_pucu_wgs = [
+        (-58.330, -26.212), (-58.285, -26.216), (-58.260, -26.222),
+        (-58.238, -26.208), (-58.233, -26.204), (-58.230, -26.215),
+        (-58.225, -26.230), (-58.205, -26.242), (-58.178, -26.248),
+        (-58.150, -26.250),
+    ]
+    ln_rf = sgeom.LineString([to_utm.transform(x, y) for x, y in riacho_formosa_wgs])
+    ln_rp = sgeom.LineString([to_utm.transform(x, y) for x, y in riacho_el_pucu_wgs])
+
+    # Polígono interior del Anillo Principal Defendido (B1-B12): separa estrictamente barrios intramuros vs extramuros/periurbanos
+    anillo_intramuros_wgs = [
+        (-58.2292, -26.1905),  # Estribo N B5 Liborsi (Lote 96/77)
+        (-58.2293, -26.1977),  # B5 Sur
+        (-58.2270, -26.2008),  # Cruce interno Gutnisky -> B4
+        (-58.2266, -26.2098),  # B4 San Juan Bautista Sur
+        (-58.2195, -26.2102),  # Ala SE B4
+        (-58.2165, -26.2180),  # Parque Tecnológico
+        (-58.2060, -26.2185),  # Sur Parque Tecnológico / B12
+        (-58.2038, -26.2068),  # B12 Compuertas Pueyrredón
+        (-58.1945, -26.2013),  # B3 Laguna Siam Oeste (traza física real OSM)
+        (-58.1830, -26.2033),  # B3 Santa Rosa
+        (-58.1750, -26.2000),  # B3 Villa Hermosa / B2
+        (-58.1662, -26.2020),  # B2 San José Obrero
+        (-58.1658, -26.2122),  # B2 Sur Bernardino Rivadavia
+        (-58.1538, -26.2126),  # Vuelta Sur B1 Bernardino Rivadavia
+        (-58.1466, -26.2010),  # B1 Este Rivadavia (sin Isla de Oro extramuros!)
+        (-58.1525, -26.1925),  # B1 Norte Rivadavia
+        (-58.1605, -26.1855),  # Costanera / Puerto Formosa
+        (-58.1636, -26.1750),  # B11 Zambrini / Costanera
+        (-58.1585, -26.1665),  # Militar / San Agustín Sur (dentro de B10-B)
+        (-58.1592, -26.1605),  # B10-A/B San Agustín (incluye el barrio defendido dentro del anillo!)
+        (-58.1655, -26.1580),  # B9 Belgrano
+        (-58.1765, -26.1538),  # B8 La Floresta
+        (-58.1840, -26.1535),  # B8 Oeste
+        (-58.1965, -26.1580),  # B7 Facundo Quiroga / San Juan
+        (-58.2035, -26.1605),  # B7 San Juan Oeste
+        (-58.2135, -26.1615),  # San Antonio
+        (-58.2255, -26.1635),  # España
+        (-58.2275, -26.1835),  # Divino Niño Jesús / Procrear
+        (-58.2292, -26.1905),
+    ]
+    poly_intramuros = sgeom.Polygon([to_utm.transform(x, y) for x, y in anillo_intramuros_wgs]).buffer(0)
+
+    # Cajas de macro-regiones en UTM
+    W_U, S_U, E_U, N_U = 365_000.0, 7_088_000.0, 390_000.0, 7_118_000.0
+    pts_rf = list(ln_rf.coords)
+    poly_norte_rf = sgeom.Polygon([(W_U, N_U), (E_U, N_U), (E_U, pts_rf[-1][1])] + pts_rf[::-1] + [(W_U, pts_rf[0][1])]).buffer(0)
+    pts_rp = list(ln_rp.coords)
+    poly_sur_rp = sgeom.Polygon(pts_rp + [(E_U, pts_rp[-1][1]), (E_U, S_U), (W_U, S_U), (W_U, pts_rp[0][1])]).buffer(0)
+    poly_medio = sgeom.box(W_U, S_U, E_U, N_U).difference(poly_norte_rf).difference(poly_sur_rp)
+
+    # Subdivisión de poly_medio en Intramuros (Anillo B1-B12), Ribereño Extramuros Este y Periurbano Oeste
+    poly_intramuros_medio = poly_medio.intersection(poly_intramuros)
+    resto_medio = poly_medio.difference(poly_intramuros)
+    poly_extramuros_este = resto_medio.intersection(sgeom.box(381_500.0, S_U, E_U, N_U))
+    poly_periurbano_oeste = resto_medio.difference(sgeom.box(381_500.0, S_U, E_U, N_U))
+
+    # Subdivisión de poly_norte_rf en Circuito Cinco Principal vs Periurbano Norte (Namqom / Polo Científico, al norte de lat -26.122 o oeste de -58.208)
+    linea_corte_namqom = sgeom.Polygon([
+        to_utm.transform(-58.33, -26.06),
+        to_utm.transform(-58.12, -26.06),
+        to_utm.transform(-58.12, -26.121),
+        to_utm.transform(-58.195, -26.121),
+        to_utm.transform(-58.210, -26.155),
+        to_utm.transform(-58.33, -26.155),
+    ]).buffer(0)
+    poly_periurbano_norte = poly_norte_rf.intersection(linea_corte_namqom)
+    poly_circuito_cinco = poly_norte_rf.difference(linea_corte_namqom)
+
+    zonas_geom = {
+        "Anillo Principal (B1–B12)": poly_intramuros_medio,
+        "Circuito Cinco": poly_circuito_cinco,
+        "Ribereño Extramuros": poly_extramuros_este,
+        "Periurbano Oeste": poly_periurbano_oeste,
+        "Periurbano Sur": poly_sur_rp,
+        "Periurbano Norte": poly_periurbano_norte,
+    }
+
+    # 3. Semillas curadas de barrios: OSM filtrados + complementos oficiales del Plano N° 5 Municipal
+    ignorar_nombres = {
+        "Formosa", "Alberdi", "Villa Franca", "Isla Taruma", "Coca Cola",
+        "Planta Concentradora de Uranio Dioxitek", "Central Térmica Formosa",
+        "Plaza de la Costanera", "Regimiento de Infantería de Monte 29",
+        "Laguna Siam",  # Es el espejo de agua; el barrio contiguo es Santa Rosa / Mariano Moreno
+        "Parque Indusrial",  # duplicado con typo de Parque Industrial
+        "Luján",  # duplicado de Nuestra Señora de Luján
+    }
+    renombrar = {
+        "NamQom": "Namqom",
+        "Simón Bolivar": "Simón Bolívar",
+        "El porvenir": "El Porvenir",
+        "San Agustin": "San Agustín",
+        "San Isidrio Labrador": "San Isidro Labrador",
+        "San Andres": "San Andrés",
+        "San Andres II": "San Andrés II",
+        "San Lucia": "Santa Lucía",
+        "Virgen del Pilar": "La Pilar",
+        "Bernardino Rivadavia": "Bernardino Rivadavia (Lote 4)",  # es el mismo barrio (Ord. 1738/87)
+        "Sagrado Corazón": "Sagrado Corazón de María",
+        "Nueva Formosa": "La Nueva Formosa",
+        "28 de Junio": "Lote 111 (28 de Junio)",
+        "Salvador Gurrieri": "Lote 110 (Salvador Gurrieri)",
+        "COVIFOL": "CO.VI.FOL.",
+        "PROCREAR": "Procrear",
+    }
+
+    semillas = []
+    vistos_coord = []
+    for el in osm.get("elements", []):
+        tags = el.get("tags", {})
+        place = tags.get("place", "")
+        landuse = tags.get("landuse", "")
+        raw_name = tags.get("name", "").strip()
+        if not raw_name or raw_name in ignorar_nombres or raw_name.startswith("Manzana "):
+            continue
+        if place not in ("neighbourhood", "suburb", "quarter", "village") and raw_name not in (
+            "Parque Industrial", "Polo Científico, Tecnológico y de Innovación"
+        ):
+            continue
+
+        if el["type"] == "node":
+            lon, lat = float(el["lon"]), float(el["lat"])
+        elif "geometry" in el and el["geometry"]:
+            lon = float(np.mean([p["lon"] for p in el["geometry"]]))
+            lat = float(np.mean([p["lat"] for p in el["geometry"]]))
+        elif "members" in el:
+            pts = [p for m in el["members"] for p in m.get("geometry", [])]
+            if not pts:
+                continue
+            lon = float(np.mean([p["lon"] for p in pts]))
+            lat = float(np.mean([p["lat"] for p in pts]))
+        else:
+            continue
+
+        # Caso especial OSM: hay dos nodos llamados "República Argentina" en Circuito 5 (-26.1377 y -26.14536, este último corresponde a 20 de Junio en Plano 5)
+        if raw_name == "República Argentina" and lat < -26.142:
+            nombre = "20 de Junio"
+        # Caso especial OSM: dos nodos "8 de Marzo" (uno en Circuito 5 Este -26.1317 y otro en Casco Oeste -26.1696)
+        elif raw_name == "8 de Marzo" and lat > -26.145:
+            nombre = "8 de Marzo (C5)"
+        # Villa del Carmen tiene nodo y way; nos quedamos con uno
+        elif raw_name == "Villa del Carmen" and el["type"] == "way":
+            continue
+        else:
+            nombre = renombrar.get(raw_name, raw_name)
+
+        # Ajustar semilla de Liborsi y San Agustín dentro de sus respectivos anillos defendidos
+        if nombre == "Liborsi":
+            lon, lat = -58.2188, -26.1952
+        elif nombre == "San Agustín":
+            lon, lat = -58.1635, -26.1622
+
+        pt_u = sgeom.Point(*to_utm.transform(lon, lat))
+        if pt_u.intersects(excl_agua_paraguay):
+            continue
+        if any( nombre == n0 and pt_u.distance(p0) < 1200 for n0, p0 in vistos_coord ):
+            continue
+        vistos_coord.append((nombre, pt_u))
+        semillas.append({"nombre": nombre, "lon": lon, "lat": lat, "fuente": "OSM + Catastro Municipal"})
+
+    # Complementos oficiales extraídos directamente del Plano Oficial N° 5 (Ordenanza N° 6959) y sectores ribereños conocidos
+    complementos_cad = [
+        ("Belgrano", -58.1722, -26.1602),
+        ("Stella Maris", -58.1558, -26.1502),
+        ("El Palomar", -58.1605, -26.1503),
+        ("El Quebracho", -58.1462, -26.1438),
+        ("La Esperanza", -58.1725, -26.1305),
+        ("El Pucú", -58.2195, -26.1905),
+        ("Parque Tecnológico", -58.2115, -26.2128),
+        ("Fleming", -58.1868, -26.1836),
+        ("Illia II", -58.2115, -26.1886),
+        ("Isla de Oro", -58.1482, -26.2055),
+        ("Ribera San Agustín (Extramuros)", -58.1572, -26.1632),
+        ("Doña Lola / El Mangal (Extramuros)", -58.1605, -26.1745),  # antes caía dentro del río; ubicación aproximada
+        ("Santa Isabel", -58.2485, -26.2365),
+        ("Lote 115 / San Antonio Sur", -58.2390, -26.2155),
+    ]
+    nombres_existentes = {s["nombre"] for s in semillas}
+    for nom, lon, lat in complementos_cad:
+        if nom not in nombres_existentes:
+            semillas.append({"nombre": nom, "lon": lon, "lat": lat, "fuente": "Plano Oficial N° 5 (Ord. 6959)"})
+
+    # Clasificar cada semilla en su macro-sector según qué polígono físico la contiene
+    for s in semillas:
+        pt = sgeom.Point(*to_utm.transform(s["lon"], s["lat"]))
+        s["pt_utm"] = pt
+        asignada = None
+        for z_nom, z_poly in zonas_geom.items():
+            if z_poly.contains(pt):
+                asignada = z_nom
+                break
+        if asignada is None:
+            asignada = min(zonas_geom.keys(), key=lambda k: zonas_geom[k].distance(pt))
+        s["sector"] = asignada
+
+    # 4. Repartir manzanas enteras DENTRO de cada macro-zona física y recortados a la huella urbana real
+    calles_todas = [ln for ln in lineas_res_utm + lineas_unclass_utm]
+    avenidas = []
+    for el in osm.get("elements", []):
+        t = el.get("tags", {})
+        if el["type"] == "way" and len(el.get("geometry", [])) >= 2 and (
+            t.get("highway") in ("trunk", "primary", "secondary", "tertiary") or t.get("railway") == "rail"
+            or t.get("name") == "Barrera" or t.get("man_made") == "embankment"
+        ):
+            avenidas.append(sgeom.LineString([to_utm.transform(p["lon"], p["lat"]) for p in el["geometry"]]))
+
+    features = []
+    bid = 1
+    for z_nom, z_poly in zonas_geom.items():
+        grupo = [s for s in semillas if s["sector"] == z_nom]
+        if not grupo:
+            continue
+        pts_xy = np.array([[s["pt_utm"].x, s["pt_utm"].y] for s in grupo])
+        huella_zona = huella_urbana.intersection(z_poly)
+        if z_nom in ("Anillo Principal (B1–B12)", "Circuito Cinco"):
+            # solo los lotes con frente a una calle (~45 m); más allá suele ser bañado, no barrio
+            huella_zona = huella_zona.buffer(-75.0)
+        radio_max = 1450.0 if z_nom in ("Anillo Principal (B1–B12)", "Circuito Cinco") else (900.0 if z_nom == "Ribereño Extramuros" else 1950.0)
+        celdas = repartir_manzanas(pts_xy, z_poly, huella_zona, calles_todas, avenidas, radio_max,
+                                  [[to_utm.transform(x, y) for x, y in PUNTOS_EXTRA.get(s["nombre"], [])] for s in grupo])
+
+        for s, celda in zip(grupo, celdas):
+            rec = celda.difference(excl_agua_paraguay)
+            rec = rec.buffer(-8.0, join_style="mitre").buffer(8.0, join_style="mitre").intersection(rec)  # saca hilachas
+            # Si es un asentamiento ribereño/periurbano con pocas calles OSM, garantizar envolvente local mínima de 220 m libre de agua
+            if rec.is_empty or rec.area < 20_000:
+                rec = z_poly.intersection(s["pt_utm"].buffer(260.0)).difference(excl_agua_paraguay).difference(unary_union([c for c in celdas if c is not celda]))
+            rec = rec.simplify(1.0, preserve_topology=True).buffer(0)
+            if rec.is_empty:
+                continue
+
+            # Quedarse únicamente con las componentes conexas cercanas a la semilla (evita islas desconectadas)
+            if rec.geom_type == "MultiPolygon":
+                principal = min(rec.geoms, key=lambda p: p.distance(s["pt_utm"]))
+                partes = [p for p in rec.geoms if p.area >= 5_000 and p.distance(principal) < 180.0]
+                if not partes:
+                    partes = [principal]
+                rec = unary_union(partes)
+
+            area_ha = float(rec.area) / 10_000.0
+            rep_pt = rec.representative_point()
+            clon, clat = to_wgs.transform(rep_pt.x, rep_pt.y)
+
+            # Convertir geometría a WGS84
+            def poly_to_wgs_coords(pl: sgeom.Polygon):
+                ext = np.array(pl.exterior.coords)
+                lx, ly = to_wgs.transform(ext[:, 0], ext[:, 1])
+                rings = [[[round(float(x), 6), round(float(y), 6)] for x, y in zip(lx, ly)]]
+                for interior in pl.interiors:
+                    ic = np.array(interior.coords)
+                    ix, iy = to_wgs.transform(ic[:, 0], ic[:, 1])
+                    rings.append([[round(float(x), 6), round(float(y), 6)] for x, y in zip(ix, iy)])
+                return rings
+
+            if rec.geom_type == "Polygon":
+                geom_wgs = {"type": "Polygon", "coordinates": poly_to_wgs_coords(rec)}
+            else:
+                geom_wgs = {"type": "MultiPolygon", "coordinates": [poly_to_wgs_coords(p) for p in rec.geoms]}
+
+            features.append({
+                "type": "Feature",
+                "properties": {
+                    "id": bid,
+                    "nombre": s["nombre"],
+                    "sector": z_nom,
+                    "fuente": s["fuente"],
+                    "area_ha": round(area_ha, 2),
+                    "label_lon": round(float(clon), 6),
+                    "label_lat": round(float(clat), 6),
+                },
+                "geometry": geom_wgs,
+            })
+            bid += 1
+
+    features.sort(key=lambda f: (f["properties"]["sector"], f["properties"]["nombre"]))
+    for idx, f in enumerate(features, start=1):
+        f["properties"]["id"] = idx
+
+    print(f"  Total de barrios construidos: {len(features)}", flush=True)
+
+    fc = {"type": "FeatureCollection", "features": features}
+    out_gj = DESTINO / "barrios_formosa_capital.geojson"
+    out_gj.write_text(json.dumps(fc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Generar plano de verificación visual
+    fig, axes = plt.subplots(1, 2, figsize=(18, 11), dpi=160)
+    colores_sector = {
+        "Anillo Principal (B1–B12)": "#3b82f6",
+        "Circuito Cinco": "#10b981",
+        "Ribereño Extramuros": "#ef4444",
+        "Periurbano Oeste": "#f59e0b",
+        "Periurbano Sur": "#8b5cf6",
+        "Periurbano Norte": "#ec4899",
+    }
+
+    for ax_i, ax in enumerate(axes):
+        for f in features:
+            sec = f["properties"]["sector"]
+            col = colores_sector.get(sec, "#64748b")
+            g = sgeom.shape(f["geometry"])
+            polys = [g] if g.geom_type == "Polygon" else list(g.geoms)
+            for pl in polys:
+                xs, ys = pl.exterior.xy
+                ax.fill(xs, ys, facecolor=col, alpha=0.33, edgecolor=col, linewidth=0.8)
+            if ax_i == 1 or f["properties"]["area_ha"] > 35:
+                ax.text(
+                    f["properties"]["label_lon"], f["properties"]["label_lat"],
+                    f["properties"]["nombre"], fontsize=5.6 if ax_i == 1 else 6.2,
+                    ha="center", va="center", color="#0f172a", weight="bold",
+                    bbox={"boxstyle": "round,pad=0.12", "fc": "white", "ec": "none", "alpha": 0.72},
+                )
+        ax.grid(True, linestyle=":", alpha=0.4)
+        ax.set_aspect(1.0 / np.cos(np.radians(26.18)))
+
+    axes[0].set_xlim(-58.31, -58.13)
+    axes[0].set_ylim(-26.29, -26.08)
+    axes[0].set_title(f"A. Ejido Urbano Ampliado Completo ({len(features)} Barrios)", fontsize=12, weight="bold")
+    handles = [plt.Rectangle((0, 0), 1, 1, facecolor=c, alpha=0.5, edgecolor=c, label=k) for k, c in colores_sector.items()]
+    axes[0].legend(handles=handles, loc="lower right", fontsize=8.5, framealpha=0.92)
+
+    axes[1].set_xlim(-58.255, -58.140)
+    axes[1].set_ylim(-26.222, -26.122)
+    axes[1].set_title("B. Zoom Planta Urbana Principal (Anillo B1–B12 + Circuito Cinco)", fontsize=12, weight="bold")
+
+    plt.tight_layout()
+    out_png = DESTINO / "verificacion_barrios_formosa.png"
+    fig.savefig(out_png, dpi=160)
+    plt.close(fig)
+    print(f"  Guardados {out_gj.name} y {out_png.name}.", flush=True)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--download", action="store_true")
+    ap.add_argument("--build-barrios", action="store_true")
+    args = ap.parse_args()
+    copiar_insumos_base()
+    exportar_recortes_alta_res_plano5()
+    if args.download:
+        descargar_osm_ejido_ampliado()
+        descargar_huella_calles_residenciales_osm()
+    if args.build_barrios:
+        construir_capa_barrios_formosa()
