@@ -164,6 +164,12 @@ PUNTOS_EXTRA = {
     "Bernardino Rivadavia (Lote 4)": [(-58.1512, -26.1932), (-58.1490, -26.2015), (-58.1500, -26.2070)],
 }
 
+# Sin calles que lo delimiten: contorno aproximado entre la defensa y el río, alrededor del rótulo del Plano N° 5
+CONTORNO_FIJO = {
+    "Isla de Oro": [(-58.1445, -26.2025), (-58.1405, -26.2045), (-58.1375, -26.2085),
+                    (-58.1385, -26.2125), (-58.1425, -26.2125), (-58.1437, -26.2085)],
+}
+
 
 def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras) -> list:
     """Reparte manzanas enteras entre los barrios de una zona (no hay límites oficiales publicados).
@@ -477,7 +483,7 @@ def construir_capa_barrios_formosa():
         ("Parque Tecnológico", -58.2115, -26.2128),
         ("Fleming", -58.1868, -26.1836),
         ("Illia II", -58.2115, -26.1886),
-        ("Isla de Oro", -58.1482, -26.2055),
+        ("Isla de Oro", -58.1410, -26.2080),  # rótulo del Plano N° 5: afuera de la defensa
         ("Ribera San Agustín (Extramuros)", -58.1572, -26.1632),
         ("Doña Lola / El Mangal (Extramuros)", -58.1605, -26.1745),  # antes caía dentro del río; ubicación aproximada
         ("Santa Isabel", -58.2485, -26.2365),
@@ -533,6 +539,8 @@ def construir_capa_barrios_formosa():
             # Si es un asentamiento ribereño/periurbano con pocas calles OSM, garantizar envolvente local mínima de 220 m libre de agua
             if rec.is_empty or rec.area < 20_000:
                 rec = z_poly.intersection(s["pt_utm"].buffer(260.0)).difference(excl_agua_paraguay).difference(unary_union([c for c in celdas if c is not celda]))
+            if s["nombre"] in CONTORNO_FIJO:
+                rec = sgeom.Polygon([to_utm.transform(x, y) for x, y in CONTORNO_FIJO[s["nombre"]]])
             rec = rec.simplify(1.0, preserve_topology=True).buffer(0)
             if rec.is_empty:
                 continue
