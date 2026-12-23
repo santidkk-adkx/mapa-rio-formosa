@@ -20,7 +20,7 @@
 :root {
   --fondo: #0b1416; --panel: rgba(13, 25, 29, .94); --linea: rgba(150, 190, 200, .2);
   --txt: #eef5f5; --suave: #9db3b6; --rio: #4cc3ee; --sol: #f0b75e;
-  --rojo: #f0705f; --naranja: #f3a24d; --amarillo: #ecd46a;
+  --rojo: #f0705f; --naranja: #f3a24d; --amarillo: #ecd46a; --conf: #c2267a;
   --abajo: env(safe-area-inset-bottom, 0px); --arriba: env(safe-area-inset-top, 0px);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -137,6 +137,14 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 .lugar em { position: absolute; top: 39px; z-index: 2; font: 700 11px/1 system-ui, sans-serif; white-space: nowrap; color: #fff; background: #b3200f; border-radius: 5px; padding: 3px 5px; box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
 .lugar.limite em { background: var(--amarillo); color: #241d02; }
 .lugar.lejos em, .sin-carteles .lugar em { display: none; }
+/* Confirmado por noticias: cuadrado y rosa, para no confundirlo con los círculos de lo calculado */
+.conf { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.conf i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; border: 2px solid #fff; background: var(--conf); color: #fff; font: 700 16px/1 system-ui, sans-serif; box-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.conf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.conf em { position: absolute; top: 40px; font: 700 11px/1 system-ui, sans-serif; white-space: nowrap; color: #fff; background: var(--conf); border-radius: 5px; padding: 3px 5px; box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.sin-carteles .conf em { display: none; }
+.reporte { border: 1px solid var(--conf); border-radius: 12px; background: color-mix(in srgb, var(--conf) 16%, transparent); padding: 8px 12px; margin: 8px 0; }
+.reporte a { color: var(--rio); display: inline-flex; align-items: center; min-height: 36px; margin-right: 14px; }
 .linea { display: inline-block; width: 26px; height: 0; border-top: 4px solid var(--c); vertical-align: middle; margin-right: 8px; }
 .linea.punteada { border-top-style: dashed; }
 .enlace + .enlace { margin-top: 8px; }
@@ -210,6 +218,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     <button class="alerta" id="btnLugares" hidden><span id="alerta" aria-live="polite"></span><span>Ver</span></button>
     <button class="mas" id="btnMas" aria-expanded="false" aria-controls="panel">Más</button>
   </div>
+  <button class="resumen" id="btnConf" hidden><span id="conf"></span><span>Ver</span></button>
   <button class="resumen" id="btnBarrios"><span id="resumen">–</span><span>Ver barrios</span></button>
   <p class="nota"><b>Estimación personal, no oficial.</b> Solo muestra agua del río (error de unos ±0,4 m), no de lluvia, lagunas ni bombas paradas. Emergencias: 103 y 106.</p>
   <div class="pies"><a class="pie" href="#metodo">Aviso completo, método y fuentes</a><button class="pie" id="btnModo" hidden></button></div>
@@ -235,6 +244,9 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h2>Qué muestra y qué no</h2>
   <p>Muestra hasta dónde llegaría el agua <b>que entra desde el río Paraguay</b> con cada altura del hidrómetro del puerto de Formosa.</p>
   <p>No muestra agua de lluvia, desagües, lagunas internas, filtraciones, roturas de defensas ni bombas o compuertas que fallan. En diciembre de 2026 la prensa local informó casas con agua en Bernardino Rivadavia (Lote 4) por la laguna, la lluvia y el bombeo, con el río más bajo que la altura a la que este mapa calcula su entrada directa.</p>
+
+  <h3>Lo confirmado por noticias</h3>
+  <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. No se usan publicaciones sueltas de redes sociales. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
 
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
@@ -552,6 +564,52 @@ python 04_exportar_paquete_web.py</pre>
     $("map").classList.toggle("sin-carteles", map.getZoom() < 14);
   }
   map.on("zoomend", pintarLugares);
+  // ---------- Confirmado por noticias ----------
+  // reportes.json lo escribe la tarea programada; validar_reportes.py exige dos medios distintos o una fuente oficial
+  const DIAS_VIGENCIA = 4;
+  const limpio = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const gConf = L.layerGroup().addTo(map);
+  const DIBUJO = { inundado: '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6M7 10v5M17 10v5M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/></svg>', critico: "!" };
+  let reportes = [];
+  const ultima = r => r.fuentes.map(f => f.fecha).sort().pop();
+  function fichaReporte(r) {
+    return `<div class="reporte"><b>${r.tipo === "inundado" ? "Con agua" : "Punto crítico"}, según noticias del ${fechaCorta(ultima(r))}</b>
+      <p>${limpio(r.que)}${r.tipo === "inundado" ? " No quiere decir que todo el barrio tenga agua." : ""}</p>${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
+      ${r.fuentes.map(f => `<a class="chico" href="${limpio(f.url)}" target="_blank" rel="noopener">${limpio(f.medio)}, ${fechaCorta(f.fecha)}</a>`).join("")}</div>`;
+  }
+  function abrirReportes(solo) {
+    est.barrio = null;
+    titulo(solo ? solo.titulo : "Confirmado por noticias");
+    $("cuerpo").innerHTML = (solo ? [solo] : reportes).map(r => (solo ? "" : `<h3>${limpio(r.titulo)}</h3>`) + fichaReporte(r)).join("")
+      + `<p class="chico">Se marca solo lo que publican dos medios locales distintos o un organismo oficial. Puede haber otros lugares con agua que todavía no salieron en las noticias.</p>`;
+    abrirHoja("reportes");
+    if (solo) map.fitBounds(solo.ll.toBounds(1300), { ...margen(), maxZoom: 15 });
+  }
+  async function cargarReportes() {
+    let datos;
+    try {
+      const r = await fetch("reportes.json", { cache: "no-cache", signal: AbortSignal.timeout(8000) });
+      if (!r.ok) return;
+      datos = await r.json();
+    } catch (_) { return; } // sin el archivo, el mapa muestra solo lo calculado
+    reportes = datos.reportes.filter(r => (Date.now() - new Date(ultima(r) + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && r.fuentes.every(f => f.url.startsWith("https://"))).map(r => {
+      const b = barrios.find(x => x.nombre === r.barrio), e = DATA.defensas.features.find(f => f.properties.codigo === r.punto && r.punto);
+      return { ...r, b, titulo: b ? b.nombre : r.nombre, ll: b ? L.latLng(b.p.label_lat, b.p.label_lon) : e && L.latLng(e.geometry.coordinates[1], e.geometry.coordinates[0]) };
+    }).filter(r => r.ll);
+    gConf.clearLayers();
+    reportes.forEach(r => {
+      if (r.b) L.geoJSON(r.b.f, { interactive: false, style: { color: "#ff6bb5", weight: 3, opacity: 1, fill: false } }).addTo(gConf);
+      L.marker(r.ll, { zIndexOffset: 1200, alt: `Confirmado por noticias: ${r.titulo}`, icon: L.divIcon({ className: "", html: `<span class="conf"><i>${DIBUJO[r.tipo] || "!"}</i><em>${r.tipo === "inundado" ? "Con agua" : "Punto crítico"}, ${fechaCorta(ultima(r))}</em></span>`, iconSize: [44, 44], iconAnchor: [22, r.b ? 46 : 22] }) })
+        .on("click", () => r.b ? abrirBarrio(r.b.id) : abrirReportes(r)).addTo(gConf);
+    });
+    const n = reportes.filter(r => r.b).length, k = reportes.length - n;
+    $("btnConf").hidden = !reportes.length;
+    $("conf").textContent = "Confirmado por noticias: " + [n && `${n} ${n === 1 ? "barrio" : "barrios"} con agua`, k && `${k} ${k === 1 ? "punto crítico" : "puntos críticos"}`].filter(Boolean).join(" y ");
+    if (est.hoja === "barrio") dibujarBarrio();
+  }
+  $("btnConf").addEventListener("click", () => abrirReportes());
+  setInterval(cargarReportes, 30 * 6e4);
+
   // Primer día del pronóstico en que el río llega a esa altura
   const llega = cm => est.serie.find(d => d.cm >= cm);
 
@@ -917,7 +975,9 @@ python 04_exportar_paquete_web.py</pre>
     const b = porId[est.barrio], x = situacion(b.id), s = x.s, h = est.h / 100;
     titulo(b.nombre);
     const abierto = $("cuerpo").querySelector("details")?.open && est.detalle;
+    const conf = reportes.filter(r => r.b === b);
     $("cuerpo").innerHTML = `
+      ${conf.map(fichaReporte).join("")}${conf.length ? "<h3>Lo que calcula el mapa (solo agua del río)</h3>" : ""}
       <p class="estado" style="--c:${x.c}">${x.txt}${x.clave === "parte" ? ` (~${Math.round(x.pct)} %)` : ""}</p>
       <div class="dato"><span>El río empezaría a entrar con</span><b>${rango(desde(s), hasta(s))}</b></div>
       ${est.serie.length && x.clave !== "mucha" ? `<div class="dato"><span>Según el pronóstico más probable</span><b>${cuandoLlega({ cm: s.h_inicio_p05 * 100 })}</b></div>` : ""}
@@ -962,19 +1022,20 @@ python 04_exportar_paquete_web.py</pre>
     dibujarLista();
   });
 
-  const capas = { agua: capaAgua, calles: capaCalles, barrios: gBarrios, nombres: gNombres, defensas: gDefensas, avenidas: gAvenidas, debiles: gDebiles };
+  const capas = { agua: capaAgua, calles: capaCalles, barrios: gBarrios, nombres: gNombres, defensas: gDefensas, avenidas: gAvenidas, debiles: gDebiles, confirmado: gConf };
   $("btnOpciones").addEventListener("click", () => {
     titulo("Opciones del mapa");
     const radio = (n, v, t, si) => `<label class="op"><input type="radio" name="${n}" value="${v}" ${si ? "checked" : ""} />${t}</label>`;
     $("cuerpo").innerHTML = `
       <h3>Defensas</h3>${Object.entries(ESCENARIOS).map(([k, t]) => radio("esc", k, t, k === est.esc)).join("")}<p class="chico" id="cargaEsc" role="status"></p>
       <h3>Fondo</h3>${radio("base", "relieve", "Relieve", est.base === "relieve")}${radio("base", "satelite", "Satélite (con internet)", est.base === "satelite")}
-      <h3>Mostrar</h3>${[["agua", "Agua"], ["calles", "Calles"], ["barrios", "Límites de barrios"], ["nombres", "Nombres"], ["defensas", "Defensas y bombas"], ["avenidas", "Avenidas elevadas"], ["debiles", "Entradas de agua y puntos débiles"]].map(([k, t]) => `<label class="op"><input type="checkbox" value="${k}" ${map.hasLayer(capas[k]) ? "checked" : ""} />${t}</label>`).join("")}
+      <h3>Mostrar</h3>${[["agua", "Agua"], ["calles", "Calles"], ["barrios", "Límites de barrios"], ["nombres", "Nombres"], ["defensas", "Defensas y bombas"], ["avenidas", "Avenidas elevadas"], ["debiles", "Entradas de agua y puntos débiles"], ["confirmado", "Confirmado por noticias"]].map(([k, t]) => `<label class="op"><input type="checkbox" value="${k}" ${map.hasLayer(capas[k]) ? "checked" : ""} />${t}</label>`).join("")}
       <h3>Referencias</h3>
       <p class="chico"><span class="linea" style="--c:#f0b75e"></span>Terraplén con altura medida por láser</p>
       <p class="chico"><span class="linea punteada" style="--c:#f0b75e"></span>Terraplén con altura supuesta</p>
       <p class="chico"><span class="linea" style="--c:#c3a6ff"></span>Avenida más alta que lo que la rodea</p>
       <p class="chico"><span class="linea punteada" style="--c:#ff5a43"></span>Corte en la defensa</p>
+      <p class="estado chico" style="--c:#ff6bb5">Confirmado por noticias (cuadrado y borde rosa)</p><br>
       <p class="estado chico" style="--c:#e02d1b">Por acá entraría agua con la altura elegida</p><br>
       <p class="estado chico" style="--c:#ecd46a">Podría entrar: faltan menos de 40 cm</p><br>
       <p class="estado chico" style="--c:#5d6f74">Punto débil al que todavía no llega</p>
@@ -1077,6 +1138,7 @@ python 04_exportar_paquete_web.py</pre>
   actualizar();
   ordenarNombres();
   capaCalles.addTo(map);
+  cargarReportes();
   await cargarPronostico();
   const iUrl = est.serie.findIndex(d => d.fecha === params.get("fecha"));
   if (iUrl > 0) { est.dia = iUrl; est.tocado = true; ponerModo("fecha"); }
