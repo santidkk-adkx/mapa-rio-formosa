@@ -246,7 +246,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <p>No muestra agua de lluvia, desagües, lagunas internas, filtraciones, roturas de defensas ni bombas o compuertas que fallan. En diciembre de 2026 la prensa local informó casas con agua en Bernardino Rivadavia (Lote 4) por la laguna, la lluvia y el bombeo, con el río más bajo que la altura a la que este mapa calcula su entrada directa.</p>
 
   <h3>Lo confirmado por noticias</h3>
-  <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. No se usan publicaciones sueltas de redes sociales. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
+  <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. El ícono marca el barrio, no el área con agua, que las noticias no precisan. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. No se usan publicaciones sueltas de redes sociales. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
 
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
@@ -320,7 +320,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261222"></script>
+<script src="datos_mapa_ciudad.js?v=20261223"></script>
 <script>
 (async function () {
   "use strict";
@@ -574,7 +574,7 @@ python 04_exportar_paquete_web.py</pre>
   const ultima = r => r.fuentes.map(f => f.fecha).sort().pop();
   function fichaReporte(r) {
     return `<div class="reporte"><b>${r.tipo === "inundado" ? "Con agua" : "Punto crítico"}, según noticias del ${fechaCorta(ultima(r))}</b>
-      <p>${limpio(r.que)}${r.tipo === "inundado" ? " No quiere decir que todo el barrio tenga agua." : ""}</p>${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
+      <p>${limpio(r.que)}${r.tipo === "inundado" ? " El ícono marca el barrio, no el lugar exacto ni hasta dónde llega el agua." : ""}</p>${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
       ${r.fuentes.map(f => `<a class="chico" href="${limpio(f.url)}" target="_blank" rel="noopener">${limpio(f.medio)}, ${fechaCorta(f.fecha)}</a>`).join("")}</div>`;
   }
   function abrirReportes(solo) {
@@ -598,7 +598,6 @@ python 04_exportar_paquete_web.py</pre>
     }).filter(r => r.ll);
     gConf.clearLayers();
     reportes.forEach(r => {
-      if (r.b) L.geoJSON(r.b.f, { interactive: false, style: { color: "#ff6bb5", weight: 3, opacity: 1, fill: false } }).addTo(gConf);
       L.marker(r.ll, { zIndexOffset: 1200, alt: `Confirmado por noticias: ${r.titulo}`, icon: L.divIcon({ className: "", html: `<span class="conf"><i>${DIBUJO[r.tipo] || "!"}</i><em>${r.tipo === "inundado" ? "Con agua" : "Punto crítico"}, ${fechaCorta(ultima(r))}</em></span>`, iconSize: [44, 44], iconAnchor: [22, r.b ? 46 : 22] }) })
         .on("click", () => r.b ? abrirBarrio(r.b.id) : abrirReportes(r)).addTo(gConf);
     });
@@ -1035,7 +1034,7 @@ python 04_exportar_paquete_web.py</pre>
       <p class="chico"><span class="linea punteada" style="--c:#f0b75e"></span>Terraplén con altura supuesta</p>
       <p class="chico"><span class="linea" style="--c:#c3a6ff"></span>Avenida más alta que lo que la rodea</p>
       <p class="chico"><span class="linea punteada" style="--c:#ff5a43"></span>Corte en la defensa</p>
-      <p class="estado chico" style="--c:#ff6bb5">Confirmado por noticias (cuadrado y borde rosa)</p><br>
+      <p class="estado chico" style="--c:#ff6bb5">Confirmado por noticias (cuadrado rosa)</p><br>
       <p class="estado chico" style="--c:#e02d1b">Por acá entraría agua con la altura elegida</p><br>
       <p class="estado chico" style="--c:#ecd46a">Podría entrar: faltan menos de 40 cm</p><br>
       <p class="estado chico" style="--c:#5d6f74">Punto débil al que todavía no llega</p>

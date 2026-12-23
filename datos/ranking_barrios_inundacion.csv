@@ -1,4 +1,5 @@
 id,barrio,sector,area_ha,z_mediana_ign_m,h_bloqueo_pluvial_m,h_crit_E0_sin_defensa_p05_m,h_crit_E0_sin_defensa_p50_m,h_crit_E2_real_inicio_p05_m,h_crit_E2_inicio_rango_bajo_m,h_crit_E2_inicio_rango_alto_m,h_crit_E2_real_50pct_m,h_crit_E2B_solo_rebalse_p50_m,h_crit_E3B_oficial_59m_p50_m,ganancia_proteccion_barreras_m,mecanismo_ingreso_E2
+110,Isla de Oro,Ribereño Extramuros,48.72,53.52,5.9,4.0,6.31,4.0,4.0,4.0,6.31,6.31,6.31,0.0,directo desde el río: está fuera de las defensas
 109,Doña Lola / El Mangal (Extramuros),Ribereño Extramuros,17.58,53.44,5.53,5.76,6.12,5.76,5.12,5.63,6.12,6.12,6.12,0.0,directo desde el río: está fuera de las defensas
 111,Ribera San Agustín (Extramuros),Ribereño Extramuros,24.73,54.93,5.77,6.07,7.55,6.07,5.69,6.44,11.54,11.54,11.61,3.99,directo desde el río: está fuera de las defensas
 102,Parque Industrial,Periurbano Oeste,135.13,57.68,7.24,6.41,10.53,6.47,6.31,6.94,10.69,11.3,11.3,0.16,por encima de una avenida
@@ -36,7 +37,6 @@ id,barrio,sector,area_ha,z_mediana_ign_m,h_bloqueo_pluvial_m,h_crit_E0_sin_defen
 16,España,Anillo Principal (B1–B12),53.18,59.97,11.21,11.19,12.61,11.19,10.82,11.36,12.61,12.61,12.61,0.0,por encima de una avenida
 7,Bernardino Rivadavia (Lote 4),Anillo Principal (B1–B12),138.54,56.0,6.31,7.85,8.8,11.32,10.54,11.14,11.32,11.32,11.72,2.52,por encima de la defensa
 53,San José Obrero,Anillo Principal (B1–B12),66.93,55.93,6.56,7.16,8.7,11.32,10.54,11.14,11.32,11.32,11.72,2.62,por encima de la defensa
-110,Isla de Oro,Ribereño Extramuros,12.09,56.41,7.59,8.39,9.19,11.32,10.54,11.14,11.32,11.32,11.72,2.13,directo desde el río: está fuera de las defensas
 78,El Quebracho,Circuito Cinco,50.88,59.85,11.52,11.34,12.45,11.36,10.82,11.63,12.45,12.45,12.45,0.0,por terreno sin defensa
 99,Lote 110 (Salvador Gurrieri),Periurbano Oeste,60.79,58.98,11.04,11.4,11.67,11.4,10.97,11.61,11.67,11.67,11.67,0.0,por terreno sin defensa
 73,Antenor Gauna,Circuito Cinco,61.99,59.67,11.42,11.41,12.19,11.41,11.1,11.62,12.19,12.19,12.19,0.0,por terreno sin defensa
