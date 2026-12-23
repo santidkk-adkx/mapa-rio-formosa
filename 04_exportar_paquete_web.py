@@ -2,9 +2,11 @@
 
 Convierte las grillas hidráulicas UTM 21S (utm_z_rel_terreno.tif y utm_hcrit_E*.tif) a
 Web Mercator (EPSG:3857) para superposición píxel-exacta sobre Mapas Web (Leaflet / Esri / OSM),
-codifica cada matriz como imagen PNG sin pérdida de 16 bits en centímetros (R = byte alto,
+codifica cada matriz como imagen WebP sin pérdida de 16 bits en centímetros (R = byte alto,
 G = byte bajo, B = máscara válida) y empaqueta todos los datos vectoriales y métricas en
-web/datos_mapa_ciudad.js (< 5 MB total, apto para GitHub Pages, móviles 4G y apertura offline file://).
+web/datos_mapa_ciudad.js, con el terreno y el escenario inicial (E2). Los demás escenarios van en
+web/datos_escenario_*.js, que la página baja solo si alguien los elige. Son .js y no imágenes sueltas
+para que el mapa también funcione abierto desde el disco (file://).
 """
 from __future__ import annotations
 
@@ -29,6 +31,8 @@ WEB = RAIZ / "web"
 
 # BBOX Web/Móvil que cubre los barrios del ejido ampliado (Nueva Pompeya a Namqom)
 LON_MIN, LAT_MIN, LON_MAX, LAT_MAX = -58.308, -26.292, -58.122, -26.086
+ESCENARIO_INICIAL = "E2"  # el único que se baja al abrir el mapa
+
 PUERTO_LAT = -26.1831944444444
 PUERTO_LON = -58.1620277777778
 CERO_PUERTO_IGN = 47.30
@@ -56,7 +60,7 @@ def reproyectar_a_3857(tif_path: Path, dst_transform, width: int, height: int, r
     return out
 
 
-def codificar_png16_base64(arr_m: np.ndarray, offset_m: float = 10.0) -> tuple[str, float, int]:
+def codificar_webp16_base64(arr_m: np.ndarray, offset_m: float = 10.0) -> tuple[str, float, int]:
     """Codifica matriz float32 (en metros) a uint16 en centímetros:
       u16 = round((val + offset_m) * 100), rango [-10.00 m, +645.34 m], resolución exacta = 0,01 m.
     R = u16 >> 8, G = u16 & 255, B = 255 si válido (0 si fuera de dominio).
@@ -77,10 +81,31 @@ def codificar_png16_base64(arr_m: np.ndarray, offset_m: float = 10.0) -> tuple[s
     rgb[..., 2] = np.where(valid, 255, 0).astype(np.uint8)
 
     buf = io.BytesIO()
-    Image.fromarray(rgb, mode="RGB").save(buf, format="PNG", optimize=True, compress_level=9)
+    Image.fromarray(rgb, mode="RGB").save(buf, format="WEBP", lossless=True, quality=100, method=6)
     raw_bytes = buf.getvalue()
     b64 = base64.b64encode(raw_bytes).decode("ascii")
     return b64, max_err, len(raw_bytes)
+
+
+ARCHIVOS_OSM = ("osm_formosa_ciudad_completa.json", "osm_calles_amanzanadas.json")
+
+
+def leer_paquete_anterior() -> dict:
+    texto = (WEB / "datos_mapa_ciudad.js").read_text(encoding="utf-8")
+    return json.loads(texto[texto.index("{"):texto.rindex("}") + 1])
+
+
+def guardar_paquete(paquete: dict) -> None:
+    """Escribe el paquete inicial y, aparte, un archivo por cada escenario que no se ve al abrir."""
+    rasters = paquete["rasters"]
+    aparte = {k: v for k, v in rasters.items() if k not in ("z_rel", ESCENARIO_INICIAL)}
+    inicial = {**paquete, "rasters": {k: v for k, v in rasters.items() if k not in aparte}}
+    archivos = {"datos_mapa_ciudad.js": "window.FORMOSA_FLOOD_DATA = " + json.dumps(inicial, ensure_ascii=False, separators=(",", ":")) + ";\n"}
+    for esc, b64 in aparte.items():
+        archivos[f"datos_escenario_{esc}.js"] = f'window.FORMOSA_FLOOD_DATA.rasters.{esc} = "{b64}";\n'
+    for nombre, contenido in archivos.items():
+        (WEB / nombre).write_text(contenido, encoding="utf-8")
+        print(f"[4B] web/{nombre}: {len(contenido.encode()) / 1e6:.2f} MB", flush=True)
 
 
 def exportar_calles() -> list:
@@ -89,11 +114,14 @@ def exportar_calles() -> list:
     Cada calle es [nombre, principal (1/0), [línea, ...]]; cada línea es [lon, lat, dlon, dlat, ...]
     en cienmilésimas de grado (~1 m), con diferencias respecto del punto anterior.
     """
+    if not all((DATOS / a).exists() for a in ARCHIVOS_OSM):
+        print("  Sin los archivos de OpenStreetMap en datos/: se dejan las calles del paquete anterior.", flush=True)
+        return leer_paquete_anterior()["calles"]
     principales = {"trunk", "primary", "secondary", "tertiary"}
     locales = {"residential", "unclassified", "living_street"}
     zona = sgeom.box(LON_MIN, LAT_MIN, LON_MAX, LAT_MAX)
     grupos, vistos = {}, set()
-    for archivo in ("osm_formosa_ciudad_completa.json", "osm_calles_amanzanadas.json"):
+    for archivo in ARCHIVOS_OSM:
         for el in json.loads((DATOS / archivo).read_text(encoding="utf-8"))["elements"]:
             tags = el.get("tags", {})
             tipo = tags.get("highway")
@@ -225,18 +253,18 @@ def exportar_paquete():
     z_rel_3857 = reproyectar_a_3857(DATOS / "utm_z_rel_terreno.tif", dst_transform, W, H, resampling=Resampling.bilinear)
 
     rasters_b64 = {}
-    total_png_bytes = 0
-    b64_z, err_z, sz_z = codificar_png16_base64(z_rel_3857, offset_m=10.0)
+    total_bytes = 0
+    b64_z, err_z, sz_z = codificar_webp16_base64(z_rel_3857, offset_m=10.0)
     rasters_b64["z_rel"] = b64_z
-    total_png_bytes += sz_z
+    total_bytes += sz_z
     print(f"  -> z_rel: {sz_z/1024:.1f} KB | error máx codificación = {err_z*100:.3f} cm", flush=True)
 
     for esc in ("E2", "E0", "E2B", "E3B"):
         # Usar nearest en H_crit para no difuminar saltos discontinuos a través de los muros de defensa!
         hc_3857 = reproyectar_a_3857(DATOS / f"utm_hcrit_{esc}.tif", dst_transform, W, H, resampling=Resampling.nearest)
-        b64_h, err_h, sz_h = codificar_png16_base64(hc_3857, offset_m=10.0)
+        b64_h, err_h, sz_h = codificar_webp16_base64(hc_3857, offset_m=10.0)
         rasters_b64[esc] = b64_h
-        total_png_bytes += sz_h
+        total_bytes += sz_h
         print(f"  -> H_crit[{esc}]: {sz_h/1024:.1f} KB | error máx codificación = {err_h*100:.3f} cm", flush=True)
         assert err_h <= 0.0101, f"Error de cuantización excesivo en {esc}: {err_h}"
 
@@ -273,7 +301,7 @@ def exportar_paquete():
                 "dz_por_fila_m": dz_por_fila,
             },
         },
-        "rasters_png16": rasters_b64,
+        "rasters": rasters_b64,
         "barrios": barrios_gj,
         "defensas": exportar_defensas(auditoria),
         "calles": calles,
@@ -285,14 +313,8 @@ def exportar_paquete():
         "rutas_ingreso_E2": metricas["rutas_ingreso_E2"],
     }
 
-    js_path = WEB / "datos_mapa_ciudad.js"
-    contenido_js = "window.FORMOSA_FLOOD_DATA = " + json.dumps(paquete, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    js_path.write_text(contenido_js, encoding="utf-8")
-    print(
-        f"[4B] Paquete web exportado exitosamente: {js_path} "
-        f"(PNGs crudos: {total_png_bytes/1e6:.2f} MB | Bundle JS total: {js_path.stat().st_size/1e6:.2f} MB).",
-        flush=True,
-    )
+    guardar_paquete(paquete)
+    print(f"[4B] Imágenes sin codificar en base64: {total_bytes / 1e6:.2f} MB. Si cambiaron los datos, cambiar el ?v= de datos_mapa_ciudad.js en la página.", flush=True)
 
 
 if __name__ == "__main__":
