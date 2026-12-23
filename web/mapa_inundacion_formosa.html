@@ -10,6 +10,11 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Por dónde entra el agua — mapa no oficial de Formosa por barrios" />
 <meta property="og:description" content="Estimación personal, no oficial: por dónde entraría el agua del río Paraguay, barrio por barrio y día por día." />
+<!-- La app se instala desde la página del pronóstico, que está un nivel más arriba; fuera del sitio estos archivos no existen y no pasa nada -->
+<link rel="manifest" href="../manifest.webmanifest" />
+<link rel="icon" href="../icono-192.png" />
+<link rel="apple-touch-icon" href="../icono-180.png" />
+<meta name="apple-mobile-web-app-title" content="Río Formosa" />
 <link rel="stylesheet" href="vendor/leaflet.css" />
 <style>
 :root {
@@ -972,7 +977,9 @@ python 04_exportar_paquete_web.py</pre>
       <p class="estado chico" style="--c:#5d6f74">Punto débil al que todavía no llega</p>
       <h3>Profundidad del agua</h3><div class="escala">${[["#96defa", "0"], ["#4cafe6", "0,5 m"], ["#237dcd", "1 m"], ["#284baf", "2 m"], ["#321e7d", "4 m o más"]].map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>
       <h3>Sobre este mapa</h3>
-      <a class="pie" href="#metodo">Aviso completo, método y fuentes</a>`;
+      <a class="pie" href="#metodo">Aviso completo, método y fuentes</a>
+      <a class="pie" href="https://santidkk-adkx.github.io/rio-formosa/">Ir al pronóstico día por día</a>
+      ${matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "" : `<a class="pie" href="https://santidkk-adkx.github.io/rio-formosa/#instalar">Instalar como app en el celular</a>`}`;
     est.barrio = null;
     abrirHoja("opciones");
   });
