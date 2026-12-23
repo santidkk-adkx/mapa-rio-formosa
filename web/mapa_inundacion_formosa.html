@@ -263,7 +263,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h3>5. Rangos</h3>
   <p>El cálculo se repite 40 veces con errores al azar en las alturas (0,40 m de desvío) y en el cero del puerto (entre 47,30 y 47,54 m). El rango de cada barrio deja afuera el 10 % más bajo y el 10 % más alto. Se dice que el río “empieza a entrar” cuando moja el 5 % del barrio.</p>
   <h3>6. Barrios</h3>
-  <p>No encontramos límites oficiales publicados en formato digital. Se armaron con manzanas completas a partir de la ubicación de cada barrio, cortando en avenidas, vías y terraplenes. Son aproximados y no tienen valor legal ni catastral.</p>
+  <p>No encontramos límites oficiales publicados en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959) y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Son aproximados y no tienen valor legal ni catastral.</p>
   <h3>7. Altura de hoy y pronóstico</h3>
   <p>Se leen al abrir el mapa, y cada media hora mientras está abierto, desde un <a href="https://santidkk-adkx.github.io/rio-formosa/" target="_blank" rel="noopener">pronóstico personal, también no oficial</a>. Su <a href="https://santidkk-adkx.github.io/rio-formosa/metodo/" target="_blank" rel="noopener">método y su nivel de confianza</a> están explicados aparte. El control por fecha usa el valor más probable de la última corrida. El río puede quedar arriba o abajo de ese valor: el rango que se muestra debería acertar unas 8 de cada 10 veces, y en esta crecida la confianza es menor.</p>
 
@@ -307,7 +307,7 @@ python 04_exportar_paquete_web.py</pre>
   <ul>
     <li><b><a href="https://github.com/santidkk-adkx/mapa-rio-formosa" target="_blank" rel="noopener">Código</a>:</b> © 2026 santidkk-adkx, licencia MIT. Se puede usar, cambiar y redistribuir citando el origen, sin garantía.</li>
     <li><b>Mapa de agua y relieve:</b> derivan de FABDEM, así que siguen la licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: hay que citar la fuente, compartir con la misma licencia y <b>no se permite el uso comercial</b>.</li>
-    <li><b>Calles y límites de barrios:</b> derivan de OpenStreetMap, con licencia <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>.</li>
+    <li><b>Calles y límites de barrios:</b> derivan de OpenStreetMap (los barrios, también de los planos municipales), con licencia <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>.</li>
     <li><b>Demás datos, imágenes y marcas:</b> son de sus dueños y siguen sus propias condiciones. Nombrarlos no significa que avalen este mapa.</li>
   </ul>
   <p class="chico">FABDEM se produce con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto en el marco de COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus no asumen ninguna responsabilidad por el uso de Copernicus WorldDEM-30.</p>
@@ -320,7 +320,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261223"></script>
+<script src="datos_mapa_ciudad.js?v=20261223b"></script>
 <script>
 (async function () {
   "use strict";

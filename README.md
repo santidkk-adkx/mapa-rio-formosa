@@ -29,7 +29,7 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 - **Entradas de agua:** `datos/entradas_de_agua.json`; en cada escenario, los umbrales que al ser superados llenan al menos 3 hectáreas de barrio más bajo que ellos. Con los puntos débiles forman las alertas del mapa.
 - **Circuito Cinco:** no figura ningún terraplén en el plano ni se ve en las imágenes; no se modela ninguno.
 - **Villa Hermosa – San José Obrero:** la defensa no es continua. Son dos terraplenes que suben al norte, con un bañado abierto al río entre ellos (Plano N° 5, ortoimagen y Sentinel-2 del 17/05/2019).
-- **Barrios:** no hay límites oficiales digitales publicados. Cada barrio crece desde su punto en OpenStreetMap o en el Plano N° 5, por manzanas enteras, y se frena en avenidas, vías y terraplenes. Son aproximados.
+- **Barrios:** no hay límites oficiales digitales publicados. Cada barrio crece por manzanas enteras desde los puntos donde está escrito su nombre en los planos N° 1 y N° 5 del Código Urbanístico (`datos/rotulos_barrios_municipal.json`, leídos a mano) y desde su punto en OpenStreetMap, y se frena en avenidas, vías, terraplenes y las calles que separan los lotes rurales municipales. Son aproximados. Donde los dos planos no coinciden (Virgen de Itatí, San Juan, Ricardo Balbín, El Quebranto) se usan los dos rótulos. Lisbel Rivira quedó donde lo ubica OpenStreetMap: el Plano N° 1 lo escribe sobre Urbanización España. La Virgen Niña y C.P.S. figuran en el Plano N° 1, pero quedan dentro de Illia I y Emilio Tomás; el rótulo "Eva Perón" del lote 8 bis no se usó porque ahí OpenStreetMap y el Plano N° 5 ponen República Argentina.
 
 ## Confirmado por noticias
 
