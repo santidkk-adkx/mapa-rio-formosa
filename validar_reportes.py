@@ -1,4 +1,6 @@
-"""Revisa web/reportes.json antes de publicarlo. Si algo no cumple las reglas, sale con error y no hay que publicar.
+"""Revisa el reportes.json del mapa antes de publicarlo: python validar_reportes.py RUTA/reportes.json
+
+Si algo no cumple las reglas, sale con error y no hay que publicar.
 
 Reglas: cada reporte necesita dos medios distintos de la lista, o una fuente oficial; el enlace tiene que ser
 del medio que dice; el barrio o la estación de bombeo tiene que existir en el mapa; y la noticia más nueva no
@@ -65,7 +67,9 @@ def errores(datos, hoy):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Uso: python validar_reportes.py RUTA/reportes.json")
     hoy = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
-    problemas = errores(json.loads((RAIZ / "web/reportes.json").read_text("utf-8")), hoy)
+    problemas = errores(json.loads(Path(sys.argv[1]).read_text("utf-8")), hoy)
     print("\n".join(problemas) or "reportes.json cumple las reglas")
     sys.exit(bool(problemas))
