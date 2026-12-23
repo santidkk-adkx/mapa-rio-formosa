@@ -159,10 +159,24 @@ def exportar_recortes_alta_res_plano5():
 COSTO_CRUZAR_AVENIDA_M = 600.0
 MANZANA_MAX_M2 = 60_000.0
 
-# Barrios alargados: puntos adicionales, según dónde está escrito su nombre en el Plano N° 5.
-PUNTOS_EXTRA = {
-    "Bernardino Rivadavia (Lote 4)": [(-58.1512, -26.1932), (-58.1490, -26.2015), (-58.1500, -26.2070)],
-}
+# Dónde está escrito el nombre de cada barrio en los planos N° 1 y N° 5 del Código Urbanístico, y la cuadrícula
+# de lotes rurales sobre la que se loteó la ciudad (los barrios suelen terminar en la calle que separa dos lotes).
+MUNICIPAL = json.loads((DESTINO / "rotulos_barrios_municipal.json").read_text(encoding="utf-8"))
+PUNTOS_EXTRA = {nombre: [(lon, lat) for lon, lat, _plano in pts] for nombre, pts in MUNICIPAL["rotulos"].items()}
+PUNTOS_EXTRA["Bernardino Rivadavia (Lote 4)"] += [(-58.1512, -26.1932), (-58.1490, -26.2015), (-58.1500, -26.2070)]
+
+
+def calles_entre_lotes() -> list[sgeom.LineString]:
+    """Líneas de la cuadrícula municipal de lotes rurales, en UTM."""
+    g = MUNICIPAL["lotes_rurales"]
+    a, (e0, n0) = np.radians(g["giro_grados"]), g["origen_utm"]
+    us, vs = g["columnas_m"], g["filas_m"]
+
+    def utm(u, v):
+        return e0 + u * np.cos(a) - v * np.sin(a), n0 + u * np.sin(a) + v * np.cos(a)
+
+    return ([sgeom.LineString([utm(u, vs[0]), utm(u, vs[-1])]) for u in us]
+            + [sgeom.LineString([utm(us[0], v), utm(us[-1], v)]) for v in vs])
 
 # Sin calles que lo delimiten: contorno aproximado entre la defensa y el río, alrededor del rótulo del Plano N° 5
 CONTORNO_FIJO = {
@@ -174,8 +188,8 @@ CONTORNO_FIJO = {
 def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras) -> list:
     """Reparte manzanas enteras entre los barrios de una zona (no hay límites oficiales publicados).
 
-    Cada barrio crece desde su punto conocido, manzana por manzana; cruzar una avenida, la vía o un
-    terraplén cuesta como 600 m, así que los límites caen sobre avenidas y calles, no sobre rectas inventadas."""
+    Cada barrio crece desde sus puntos conocidos, manzana por manzana; cruzar una avenida, la vía, un terraplén o
+    la calle entre dos lotes rurales cuesta como 600 m, así que los límites caen sobre avenidas y calles."""
     avs = unary_union([ln for ln in avenidas if ln.intersects(zona)])
     red = unary_union([ln for ln in calles if ln.intersects(zona)] + [avs, zona.boundary])
     manzanas, solo_paso = [], set()  # solo_paso: canteros y franjas entre calzadas, conectan pero no son de nadie
@@ -204,7 +218,7 @@ def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras)
 
     arbol = shapely.STRtree(manzanas)
     centros = np.array([(m.centroid.x, m.centroid.y) for m in manzanas])
-    franja_av = avs.buffer(6.0)
+    franja_av = unary_union([avs.buffer(6.0)] + [ln.buffer(35.0) for ln in calles_entre_lotes() if ln.intersects(zona)])
     shapely.prepare(franja_av)
     vecinos = [[] for _ in manzanas]
     ia, ib = arbol.query(manzanas, predicate="intersects")
@@ -219,6 +233,7 @@ def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras)
         vecinos[i].append((int(j), costo))
         vecinos[j].append((int(i), costo))
 
+    puntos = [np.array([xy, *extras[k]]) for k, xy in enumerate(pts_xy)]
     duenio, cola = {}, []
     for k, xy in enumerate(pts_xy):
         for p in [xy, *extras[k]]:
@@ -229,7 +244,7 @@ def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras)
             continue
         duenio[i] = k
         for j, c in vecinos[i]:
-            if j not in duenio and (extras[k] or np.hypot(*(centros[j] - pts_xy[k])) <= radio_max):
+            if j not in duenio and np.hypot(*(centros[j] - puntos[k]).T).min() <= radio_max:
                 heapq.heappush(cola, (d + c, k, j))
     return [unary_union([manzanas[i] for i, k in duenio.items() if k == n and i not in solo_paso]) for n in range(len(pts_xy))]
 
@@ -314,7 +329,7 @@ def construir_capa_barrios_formosa():
     # Divisoria Sudoeste: eje del Riacho El Pucú (separa Casco/La Nueva Formosa de Villa del Carmen / Nueva Pompeya / Sur)
     riacho_el_pucu_wgs = [
         (-58.330, -26.212), (-58.285, -26.216), (-58.260, -26.222),
-        (-58.238, -26.208), (-58.233, -26.204), (-58.230, -26.215),
+        (-58.237, -26.215), (-58.231, -26.2136), (-58.230, -26.222),
         (-58.225, -26.230), (-58.205, -26.242), (-58.178, -26.248),
         (-58.150, -26.250),
     ]
@@ -323,14 +338,16 @@ def construir_capa_barrios_formosa():
 
     # Polígono interior del Anillo Principal Defendido (B1-B12): separa estrictamente barrios intramuros vs extramuros/periurbanos
     anillo_intramuros_wgs = [
-        (-58.2292, -26.1905),  # Estribo N B5 Liborsi (Lote 96/77)
-        (-58.2293, -26.1977),  # B5 Sur
-        (-58.2270, -26.2008),  # Cruce interno Gutnisky -> B4
-        (-58.2266, -26.2098),  # B4 San Juan Bautista Sur
-        (-58.2195, -26.2102),  # Ala SE B4
-        (-58.2165, -26.2180),  # Parque Tecnológico
-        (-58.2060, -26.2185),  # Sur Parque Tecnológico / B12
-        (-58.2038, -26.2068),  # B12 Compuertas Pueyrredón
+        (-58.2290, -26.1835),  # borde oeste de los lotes 97 y 96 (Plano N° 1)
+        (-58.2222, -26.1985),  # B5 Liborsi
+        (-58.2203, -26.2001), (-58.2197, -26.2015),
+        (-58.2177, -26.2010),  # B4 San Juan Bautista
+        (-58.2163, -26.2027), (-58.2162, -26.2047), (-58.2173, -26.2053), (-58.2159, -26.2086),
+        (-58.2111, -26.2070), (-58.2090, -26.2060),
+        (-58.2061, -26.2144),  # Parque Tecnológico (Plano N° 5)
+        (-58.2039, -26.2200), (-58.2019, -26.2201), (-58.1999, -26.2177), (-58.2001, -26.2130),
+        (-58.2004, -26.2062),
+        (-58.1999, -26.2028),  # B12 Compuertas Pueyrredón
         (-58.1945, -26.2013),  # B3 Laguna Siam Oeste (traza física real OSM)
         (-58.1830, -26.2033),  # B3 Santa Rosa
         (-58.1750, -26.2000),  # B3 Villa Hermosa / B2
@@ -344,14 +361,14 @@ def construir_capa_barrios_formosa():
         (-58.1585, -26.1665),  # Militar / San Agustín Sur (dentro de B10-B)
         (-58.1592, -26.1605),  # B10-A/B San Agustín (incluye el barrio defendido dentro del anillo!)
         (-58.1655, -26.1580),  # B9 Belgrano
-        (-58.1765, -26.1538),  # B8 La Floresta
-        (-58.1840, -26.1535),  # B8 Oeste
-        (-58.1965, -26.1580),  # B7 Facundo Quiroga / San Juan
-        (-58.2035, -26.1605),  # B7 San Juan Oeste
-        (-58.2135, -26.1615),  # San Antonio
-        (-58.2255, -26.1635),  # España
-        (-58.2275, -26.1835),  # Divino Niño Jesús / Procrear
-        (-58.2292, -26.1905),
+        (-58.1739, -26.1561), (-58.1749, -26.1548), (-58.1764, -26.1529), (-58.1809, -26.1534),  # B8 La Floresta
+        (-58.1826, -26.1531), (-58.1832, -26.1511), (-58.1868, -26.1521), (-58.1862, -26.1551),  # B8 Oeste
+        (-58.1964, -26.1570),  # B7 Facundo Quiroga / San Juan
+        (-58.1992, -26.1587), (-58.2010, -26.1580), (-58.2026, -26.1589), (-58.2044, -26.1620),  # B7 San Juan
+        (-58.2135, -26.1600),  # San Antonio
+        (-58.2265, -26.1631),  # España
+        (-58.2196, -26.1805),  # borde oeste de los lotes 74 a 76 (Plano N° 1)
+        (-58.2290, -26.1835),
     ]
     poly_intramuros = sgeom.Polygon([to_utm.transform(x, y) for x, y in anillo_intramuros_wgs]).buffer(0)
 
@@ -412,8 +429,8 @@ def construir_capa_barrios_formosa():
         "Bernardino Rivadavia": "Bernardino Rivadavia (Lote 4)",  # es el mismo barrio (Ord. 1738/87)
         "Sagrado Corazón": "Sagrado Corazón de María",
         "Nueva Formosa": "La Nueva Formosa",
-        "28 de Junio": "Lote 111 (28 de Junio)",
-        "Salvador Gurrieri": "Lote 110 (Salvador Gurrieri)",
+        "28 de Junio": "Lote 110 (28 de Junio)",
+        "Salvador Gurrieri": "Lote 111 (Salvador Gurrieri)",
         "COVIFOL": "CO.VI.FOL.",
         "PROCREAR": "Procrear",
     }
@@ -446,11 +463,8 @@ def construir_capa_barrios_formosa():
         else:
             continue
 
-        # Caso especial OSM: hay dos nodos llamados "República Argentina" en Circuito 5 (-26.1377 y -26.14536, este último corresponde a 20 de Junio en Plano 5)
-        if raw_name == "República Argentina" and lat < -26.142:
-            nombre = "20 de Junio"
         # Caso especial OSM: dos nodos "8 de Marzo" (uno en Circuito 5 Este -26.1317 y otro en Casco Oeste -26.1696)
-        elif raw_name == "8 de Marzo" and lat > -26.145:
+        if raw_name == "8 de Marzo" and lat > -26.145:
             nombre = "8 de Marzo (C5)"
         # Villa del Carmen tiene nodo y way; nos quedamos con uno
         elif raw_name == "Villa del Carmen" and el["type"] == "way":
@@ -477,11 +491,13 @@ def construir_capa_barrios_formosa():
         ("Belgrano", -58.1722, -26.1602),
         ("Stella Maris", -58.1558, -26.1502),
         ("El Palomar", -58.1605, -26.1503),
-        ("El Quebracho", -58.1462, -26.1438),
+        ("El Quebranto", -58.1466, -26.1390),
+        ("La Maroma", -58.1511, -26.1494),
+        ("La Estrella", -58.1945, -26.1640),
         ("La Esperanza", -58.1725, -26.1305),
         ("El Pucú", -58.2195, -26.1905),
-        ("Parque Tecnológico", -58.2115, -26.2128),
-        ("Fleming", -58.1868, -26.1836),
+        ("Parque Tecnológico", -58.2028, -26.2133),
+        ("Fleming", -58.1721, -26.1680),
         ("Illia II", -58.2115, -26.1886),
         ("Isla de Oro", -58.1410, -26.2080),  # rótulo del Plano N° 5: afuera de la defensa
         ("Ribera San Agustín (Extramuros)", -58.1572, -26.1632),

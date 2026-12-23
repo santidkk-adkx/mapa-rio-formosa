@@ -12,17 +12,16 @@
    "El Porvenir",
    "Ricardo Balbín",
    "La Floresta",
-   "Namqom",
-   "San Antonio",
    "1º de Mayo",
+   "Virgen de Itatí",
+   "Namqom",
    "San Juan",
+   "España",
    "Lisbel Rivira",
    "San Andrés II",
-   "Nuestra Señora de Luján",
-   "Procrear",
-   "España",
-   "Facundo Quiroga",
-   "Virgen de Itatí"
+   "San Antonio",
+   "Divino Niño Jesús",
+   "Facundo Quiroga"
   ]
  },
  {
@@ -40,12 +39,14 @@
    "El Porvenir",
    "Ricardo Balbín",
    "La Floresta",
-   "Namqom",
-   "San Antonio",
    "1º de Mayo",
+   "Virgen de Itatí",
+   "Namqom",
    "San Juan",
+   "España",
    "Lisbel Rivira",
-   "San Andrés II"
+   "San Andrés II",
+   "San Antonio"
   ]
  },
  {
@@ -57,7 +58,6 @@
   "h_entrada": 7.46,
   "ha": 136,
   "barrios": [
-   "Liborsi",
    "16 de Julio",
    "Sagrado Corazón de María",
    "12 de Octubre"
@@ -114,12 +114,13 @@
   "lon": -58.205226,
   "lat": -26.165605,
   "barrios": [
-   "San Antonio",
+   "Virgen de Itatí",
    "San Juan",
+   "España",
    "Lisbel Rivira",
    "San Andrés II",
-   "Procrear",
-   "España"
+   "San Antonio",
+   "Divino Niño Jesús"
   ]
  },
  {
@@ -139,7 +140,10 @@
   "ha": 55,
   "lon": -58.207273,
   "lat": -26.212577,
-  "barrios": []
+  "barrios": [
+   "Parque Tecnológico",
+   "Parque Industrial"
+  ]
  },
  {
   "tipo": "puente",
