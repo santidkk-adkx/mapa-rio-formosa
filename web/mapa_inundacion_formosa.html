@@ -93,6 +93,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .metodo .destacado { border: 1px solid rgba(240, 183, 94, .5); background: rgba(240, 183, 94, .1); border-radius: 14px; padding: 4px 16px; }
 .metodo table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .metodo td { padding: 10px 10px 10px 0; border-top: 1px solid var(--linea); vertical-align: top; overflow-wrap: anywhere; }
+.metodo pre { overflow-x: auto; border: 1px solid var(--linea); border-radius: 12px; background: rgba(255, 255, 255, .05); padding: 12px 14px; font-size: 13px; line-height: 1.5; }
 .metodo td:first-child { width: 38%; color: var(--txt); }
 
 .hoja { position: fixed; z-index: 700; left: 0; right: 0; bottom: 0; max-height: 72dvh; display: flex; flex-direction: column;
@@ -164,7 +165,8 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   .panel { right: auto; width: 344px; max-height: calc(100dvh - 76px); }
   .hoja, .con-barrio .hoja, .hoja.alta { left: auto; right: 8px; width: 320px; max-height: calc(100dvh - 68px); border-radius: 18px 18px 0 0; }
 }
-@media (max-width: 389px) { .marca h1 { font-size: 20px; } }
+@media (max-width: 429px) { .marca h1 { font-size: 18px; white-space: nowrap; } .marca .ancho { display: none; } }
+@media (max-width: 349px) { .marca h1 { font-size: 16px; } }
 @media (min-width: 900px) {
   .panel { left: 16px; right: auto; bottom: 16px; width: 380px; }
   .hoja { left: auto; right: 16px; bottom: 16px; width: 380px; max-height: calc(100dvh - 90px); border: 1px solid var(--linea); border-radius: 18px; }
@@ -176,8 +178,9 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 <div id="map"></div>
 
 <div class="cabeza">
-  <div class="marca"><h1>Por dónde entra el agua</h1><p>Mapa no oficial de Formosa por barrios</p></div>
+  <div class="marca"><h1>Por dónde entra el agua</h1><p>Mapa no oficial<span class="ancho"> de Formosa por barrios</span></p></div>
   <div class="botones">
+    <button class="redondo" id="btnCompartir" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 12h7M12.5 9l3 3-3 3"/></svg></button>
     <button class="redondo" id="btnGps" aria-label="Ir a mi ubicación"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
     <button class="redondo" id="btnOpciones" aria-label="Opciones del mapa"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8.5 12 14l9.500-5.500zM3 13l9 5.200L21 13"/></svg></button>
   </div>
@@ -273,6 +276,16 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     <tr><td>Programa del mapa</td><td>Leaflet, licencia BSD de 2 cláusulas</td></tr>
   </table>
 
+  <h2>Usar el código</h2>
+  <p>Está en Python. Con esto se calcula de nuevo por dónde entra el agua:</p>
+  <pre>git clone https://github.com/santidkk-adkx/mapa-rio-formosa
+cd mapa-rio-formosa
+pip install -r requirements.txt
+python 03_modelo_hidraulico_barrios.py
+python 04_exportar_paquete_web.py</pre>
+  <p>Tarda unos minutos y no descarga nada: el terreno, las defensas y los barrios ya vienen en el repositorio. Los resultados quedan en <code>datos/</code>, y el mapa, en <code>web/mapa_inundacion_formosa.html</code>.</p>
+  <p>Se puede probar otra altura de una defensa, otro error del terreno u otro cero del puerto. Los pasos anteriores (01, 01b, 02 y 02b), que arman el terreno y las defensas, necesitan archivos que hay que conseguir aparte. El <a href="https://github.com/santidkk-adkx/mapa-rio-formosa#readme" target="_blank" rel="noopener">README</a> explica cuáles.</p>
+
   <h2>Derechos y uso</h2>
   <ul>
     <li><b><a href="https://github.com/santidkk-adkx/mapa-rio-formosa" target="_blank" rel="noopener">Código</a>:</b> © 2026 santidkk-adkx, licencia MIT. Se puede usar, cambiar y redistribuir citando el origen, sin garantía.</li>
@@ -287,7 +300,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js"></script>
+<script src="datos_mapa_ciudad.js?v=20261222"></script>
 <script>
 (async function () {
   "use strict";
@@ -353,7 +366,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
         for (let i = 0, p = 0; i < sal.length; i++, p += 4) sal[i] = d[p + 2] < 128 ? SIN_DATO : ((d[p] << 8) | d[p + 1]) - corr;
         ok(sal);
       };
-      img.src = "data:image/png;base64," + b64;
+      img.src = "data:image/webp;base64," + b64;
     });
   }
 
@@ -368,9 +381,19 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   });
   const nuevoCanvas = () => Object.assign(document.createElement("canvas"), { width: W, height: H });
 
-  const R = DATA.rasters_png16;
+  const R = DATA.rasters;
   const zRel = await decodificar(R.z_rel);
   const hcrit = { [est.esc]: await decodificar(R[est.esc]) };
+  // Los demás escenarios se bajan recién al elegirlos: así el mapa abre rápido y gasta menos datos
+  const VERSION_DATOS = new URL(document.querySelector('script[src^="datos_mapa"]').src).search;
+  async function cargarEscenario(k) {
+    if (hcrit[k]) return;
+    if (!R[k]) await new Promise((ok, mal) => {
+      const s = Object.assign(document.createElement("script"), { src: `datos_escenario_${k}.js${VERSION_DATOS}`, onload: ok, onerror: mal });
+      document.head.append(s);
+    });
+    hcrit[k] = await decodificar(R[k]);
+  }
 
   // Relieve propio: es el fondo de siempre y no depende de ningún servicio
   let relieve = null;
@@ -936,7 +959,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     titulo("Opciones del mapa");
     const radio = (n, v, t, si) => `<label class="op"><input type="radio" name="${n}" value="${v}" ${si ? "checked" : ""} />${t}</label>`;
     $("cuerpo").innerHTML = `
-      <h3>Defensas</h3>${Object.entries(ESCENARIOS).map(([k, t]) => radio("esc", k, t, k === est.esc)).join("")}
+      <h3>Defensas</h3>${Object.entries(ESCENARIOS).map(([k, t]) => radio("esc", k, t, k === est.esc)).join("")}<p class="chico" id="cargaEsc" role="status"></p>
       <h3>Fondo</h3>${radio("base", "relieve", "Relieve", est.base === "relieve")}${radio("base", "satelite", "Satélite (con internet)", est.base === "satelite")}
       <h3>Mostrar</h3>${[["agua", "Agua"], ["calles", "Calles"], ["barrios", "Límites de barrios"], ["nombres", "Nombres"], ["defensas", "Defensas y bombas"], ["avenidas", "Avenidas elevadas"], ["debiles", "Entradas de agua y puntos débiles"]].map(([k, t]) => `<label class="op"><input type="checkbox" value="${k}" ${map.hasLayer(capas[k]) ? "checked" : ""} />${t}</label>`).join("")}
       <h3>Referencias</h3>
@@ -956,7 +979,18 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   $("cuerpo").addEventListener("change", async e => {
     const t = e.target;
     if (t.name === "esc") {
-      if (!hcrit[t.value]) hcrit[t.value] = await decodificar(R[t.value]);
+      const aviso = $("cargaEsc");
+      est.escPedido = t.value;
+      aviso.textContent = hcrit[t.value] ? "" : "Cargando…";
+      try { await cargarEscenario(t.value); } catch (_) {
+        if (est.escPedido !== t.value) return;
+        aviso.textContent = "No se pudo cargar. Revisá la conexión y probá de nuevo.";
+        const antes = document.querySelector(`[name=esc][value=${est.esc}]`);
+        if (antes) antes.checked = true;
+        return;
+      }
+      if (est.escPedido !== t.value) return; // mientras cargaba se eligió otro
+      aviso.textContent = "";
       est.esc = t.value;
       actualizar();
     } else if (t.name === "base") ponerBase(t.value);
@@ -973,6 +1007,15 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
       abrirBarrio(b ? b.id : null, ll);
       map.setView(ll, 15);
     }, () => aviso("No se pudo obtener tu ubicación."), { enableHighAccuracy: true, timeout: 10000 });
+  });
+  // Comparte lo que se está viendo: el barrio abierto y la fecha elegida
+  $("btnCompartir").addEventListener("click", () => {
+    const u = new URL("https://santidkk-adkx.github.io/rio-formosa/mapa/"), d = est.modo === "fecha" && est.dia > 0 && est.serie[est.dia];
+    if (d) u.searchParams.set("fecha", d.fecha);
+    const b = est.barrio && porId[est.barrio];
+    if (b) u.searchParams.set("barrio", b.nombre);
+    const texto = `Mapa para ver por dónde entraría el agua del río en Formosa${b ? `, en ${b.nombre}` : ", barrio por barrio"}. Es una estimación personal, no oficial, y no muestra agua de lluvia, lagunas ni bombas paradas. Emergencias: 103 y 106.\n${u}`;
+    open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
   });
   function contiene(g, ll) {
     return (g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(pol => pol.reduce((dentro, an) => {

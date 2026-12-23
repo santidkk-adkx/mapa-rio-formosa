@@ -35,7 +35,21 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 
 Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
 
-## Cómo se genera
+## Correrlo con Python
+
+El terreno ya corregido, las defensas y los barrios vienen en `datos/`, así que el cálculo se puede repetir sin descargar nada más:
+
+```
+git clone https://github.com/santidkk-adkx/mapa-rio-formosa
+cd mapa-rio-formosa
+pip install -r requirements.txt
+python 03_modelo_hidraulico_barrios.py   # por dónde y con qué altura entra el río (Linux ~5 min; Windows ~12 min)
+python 04_exportar_paquete_web.py        # arma los datos de la página
+```
+
+Los resultados quedan en `datos/` (`metricas_barrios_escenarios.json`, `entradas_de_agua.json`, `ranking_barrios_inundacion.csv`) y el mapa se abre desde `web/mapa_inundacion_formosa.html`. Sin los archivos de OpenStreetMap, el paso 04 deja las calles que ya estaban en el paquete. Para probar otros supuestos: las alturas de las defensas están en `datos/auditoria_defensas_ciudad.json`, y el error del terreno y el cero del puerto, al principio de `03_modelo_hidraulico_barrios.py`.
+
+## Cómo se genera todo, desde el principio
 
 ```
 pip install -r requirements.txt
@@ -45,15 +59,17 @@ python 01b_terreno_con_laser.py                         # terreno corregido con 
 python 02_auditoria_defensas_ciudad.py --analyze        # alturas de las defensas
 python 02b_avenidas_elevadas.py                         # avenidas más altas que sus colectoras, puentes y viaductos
 python 03_modelo_hidraulico_barrios.py                  # por dónde y con qué altura entra el río (Linux ~5 min; Windows ~12 min)
-python 04_exportar_paquete_web.py                       # web/datos_mapa_ciudad.js
+python 04_exportar_paquete_web.py                       # web/datos_mapa_ciudad.js y web/datos_escenario_*.js
 ```
 
-Los insumos pesados (terreno, imágenes, ICESat-2, planos) no están en el repositorio: van en `datos/`. Las calles y el láser se descargan solos. Hay que conseguir aparte FABDEM v1-2 y Copernicus GLO-30, llevados a alturas SRVN16, y el Plano N° 5 de la Ordenanza 6959; el paso 1 los copia de la carpeta indicada en la variable `ORIGEN_ESTUDIO_PREVIO`.
+Salvo el terreno ya corregido (`datos/utm_terreno_laser.tif`), los insumos pesados (terreno original, imágenes, ICESat-2, planos) no están en el repositorio: van en `datos/`. Las calles y el láser se descargan solos. Hay que conseguir aparte FABDEM v1-2 y Copernicus GLO-30, llevados a alturas SRVN16, y el Plano N° 5 de la Ordenanza 6959; el paso 1 los copia de la carpeta indicada en la variable `ORIGEN_ESTUDIO_PREVIO`.
+
+La página baja al abrir solo el escenario actual (`datos_mapa_ciudad.js`, unos 1,3 MB comprimido); los otros tres se bajan al elegirlos. Si cambian los datos, hay que cambiar el `?v=` con que la página los pide, para que nadie vea una versión vieja guardada.
 
 ## Aviso, fuentes y derechos
 
 El aviso completo, el método, los límites y las fuentes están en la misma página: `web/mapa_inundacion_formosa.html#metodo`.
 
 - **Código:** MIT (ver [LICENSE](LICENSE)).
-- **Terreno y mapas de agua** (`web/datos_mapa_ciudad.js` y las alturas de `datos/`): derivan de FABDEM v1-2, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), **sin uso comercial**. La licencia MIT no los cubre.
+- **Terreno y mapas de agua** (`web/datos_*.js`, `datos/utm_terreno_laser.tif` y las demás alturas de `datos/`): derivan de FABDEM v1-2, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es), **sin uso comercial**. La licencia MIT no los cubre.
 - **Calles y barrios:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL.
