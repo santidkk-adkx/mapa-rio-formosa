@@ -1,5 +1,6 @@
 # Rasters pesados, PDFs municipales y cachés brutos de descarga
 datos/*.tif
+!datos/utm_terreno_laser.tif
 datos/*.pdf
 datos/*.npz
 datos/osm_*.json
