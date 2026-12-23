@@ -1,0 +1,71 @@
+"""Revisa web/reportes.json antes de publicarlo. Si algo no cumple las reglas, sale con error y no hay que publicar.
+
+Reglas: cada reporte necesita dos medios distintos de la lista, o una fuente oficial; el enlace tiene que ser
+del medio que dice; el barrio o la estación de bombeo tiene que existir en el mapa; y la noticia más nueva no
+puede tener más de DIAS_VIGENCIA días.
+"""
+import json
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+RAIZ = Path(__file__).parent
+DIAS_VIGENCIA = 4  # igual que en la página
+MEDIOS = {
+    "El Comercial": "elcomercial.com.ar",
+    "Diario Opinión": "diariopinion.com.ar",
+    "El Monterizo": "elmonterizo.com",
+    "Prensa Libre": "prensalibreformosa.com",
+    "La Mañana": "xn--lamaanaonline-lkb.com.ar",
+    "NEA Hoy": "neahoy.com",
+}
+OFICIALES = {
+    "Gobierno de Formosa": "formosa.gob.ar",
+    "Agenfor": "agenfor.com.ar",
+    "Prefectura Naval": "argentina.gob.ar",
+}
+
+
+def errores(datos, hoy):
+    barrios = {f["properties"]["nombre"] for f in json.loads((RAIZ / "datos/barrios_formosa_capital.geojson").read_text("utf-8"))["features"]}
+    defensas = json.loads((RAIZ / "datos/defensas_ciudad_wgs84.geojson").read_text("utf-8"))["features"]
+    bombas = {f["properties"].get("codigo") for f in defensas if f["properties"].get("tipo") == "estacion_bombeo"}
+    sal = []
+    for i, r in enumerate(datos["reportes"]):
+        donde = r.get("barrio") or r.get("nombre") or f"reporte {i}"
+        if r.get("tipo") == "inundado":
+            if r.get("barrio") not in barrios:
+                sal.append(f"{donde}: el barrio no está en el mapa")
+        elif r.get("tipo") == "critico":
+            if r.get("punto") not in bombas or not r.get("nombre"):
+                sal.append(f"{donde}: falta el nombre o la estación no está en el mapa")
+        else:
+            sal.append(f"{donde}: tipo desconocido")
+        if not r.get("que"):
+            sal.append(f"{donde}: falta qué pasa")
+        medios, oficial, fechas = set(), False, []
+        for f in r.get("fuentes", []):
+            url, dominio = urlparse(f["url"]), {**MEDIOS, **OFICIALES}.get(f["medio"])
+            host = url.hostname or ""
+            if url.scheme != "https" or not dominio or not (host == dominio or host.endswith("." + dominio)):
+                sal.append(f"{donde}: fuente no aceptada ({f['medio']}, {host})")
+                continue
+            fecha = date.fromisoformat(f["fecha"])
+            if fecha > hoy:
+                sal.append(f"{donde}: fecha futura en {f['medio']}")
+            medios.add(f["medio"])
+            oficial |= f["medio"] in OFICIALES
+            fechas.append(fecha)
+        if len(medios) < 2 and not oficial:
+            sal.append(f"{donde}: hacen falta dos medios distintos o una fuente oficial")
+        if fechas and (hoy - max(fechas)).days > DIAS_VIGENCIA:
+            sal.append(f"{donde}: sin noticias hace más de {DIAS_VIGENCIA} días, hay que sacarlo")
+    return sal
+
+
+if __name__ == "__main__":
+    hoy = (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+    problemas = errores(json.loads((RAIZ / "web/reportes.json").read_text("utf-8")), hoy)
+    print("\n".join(problemas) or "reportes.json cumple las reglas")
+    sys.exit(bool(problemas))

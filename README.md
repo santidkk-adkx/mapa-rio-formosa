@@ -31,6 +31,10 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 - **Villa Hermosa – San José Obrero:** la defensa no es continua. Son dos terraplenes que suben al norte, con un bañado abierto al río entre ellos (Plano N° 5, ortoimagen y Sentinel-2 del 17/05/2019).
 - **Barrios:** no hay límites oficiales digitales publicados. Cada barrio crece desde su punto en OpenStreetMap o en el Plano N° 5, por manzanas enteras, y se frena en avenidas, vías y terraplenes. Son aproximados.
 
+## Confirmado por noticias
+
+`web/reportes.json` lista barrios con agua y puntos críticos publicados por dos medios locales distintos o un organismo oficial. El mapa los dibuja en rosa, aparte de lo calculado, con fecha y enlaces. `python validar_reportes.py` revisa esas reglas y sale con error si alguna no se cumple. La página deja de mostrar un reporte a los 4 días sin noticias nuevas.
+
 ## Avisos de la gente
 
 Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.

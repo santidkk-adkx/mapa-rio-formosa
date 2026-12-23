@@ -1,0 +1,36 @@
+{
+  "revisado": "2026-12-23T16:40Z",
+  "reportes": [
+    {
+      "tipo": "inundado",
+      "barrio": "San José Obrero",
+      "que": "Casas con agua desde las lluvias del viernes 18.",
+      "causa": "Agua acumulada por las lluvias y una bomba averiada.",
+      "fuentes": [
+        { "medio": "Diario Opinión", "fecha": "2026-12-23", "url": "https://www.diariopinion.com.ar/12304-persisten-las-inundaciones-en-san-jose-obrero-y-villa-jardin-vecinos-reclaman-bombas-operativas-y-asistencia-urgente" },
+        { "medio": "El Comercial", "fecha": "2026-12-21", "url": "https://www.elcomercial.com.ar/59537-inundaciones-en-formosa-vecinos-de-lote-4-y-san-jose-obrero-siguen-afectados-por-el-avance-del-agua-y-reclaman-respuestas" }
+      ]
+    },
+    {
+      "tipo": "inundado",
+      "barrio": "Bernardino Rivadavia (Lote 4)",
+      "que": "Viviendas con agua y familias que tuvieron que salir, cerca de la Laguna de los Indios.",
+      "causa": "Desborde de la laguna, según El Comercial; crecida del río, según un vecino en El Monterizo.",
+      "fuentes": [
+        { "medio": "El Monterizo", "fecha": "2026-12-22", "url": "https://elmonterizo.com/vecinos-del-lote-4-se-organizan-solos-piden-abrir-escuelas-y-advierten-que-el-rio-sigue-subiendo" },
+        { "medio": "El Comercial", "fecha": "2026-12-21", "url": "https://www.elcomercial.com.ar/59537-inundaciones-en-formosa-vecinos-de-lote-4-y-san-jose-obrero-siguen-afectados-por-el-avance-del-agua-y-reclaman-respuestas" }
+      ]
+    },
+    {
+      "tipo": "critico",
+      "punto": "B2",
+      "nombre": "Barrera y bombas de 9 de Julio",
+      "que": "Vecinos denunciaron una filtración en la barrera; se la reforzó con una máquina. También informan una bomba sin funcionar y que llevaron otra para reemplazarla.",
+      "disputa": "Vialidad Provincial niega que haya habido una filtración y dice que las bombas y las defensas están en buen estado.",
+      "fuentes": [
+        { "medio": "Diario Opinión", "fecha": "2026-12-23", "url": "https://www.diariopinion.com.ar/12304-persisten-las-inundaciones-en-san-jose-obrero-y-villa-jardin-vecinos-reclaman-bombas-operativas-y-asistencia-urgente" },
+        { "medio": "El Comercial", "fecha": "2026-12-20", "url": "https://www.elcomercial.com.ar/59520-tras-la-presion-de-los-vecinos-llego-una-maquina-para-reforzar-la-barrera-del-san-jose-obrero" }
+      ]
+    }
+  ]
+}
