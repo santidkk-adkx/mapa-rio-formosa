@@ -136,7 +136,8 @@ def unir(lineas):
 
 
 def main():
-    fot = importlib.import_module("02_auditoria_defensas_ciudad").leer_fotones()
+    defensas = importlib.import_module("02_auditoria_defensas_ciudad")
+    fot = defensas.leer_fotones()
     fotones = fot[["e_utm", "n_utm", "z_srvn16"]].to_numpy()
     vias = list(cargar_vias())
     calles = shapely.STRtree([g for t, g in vias if t.get("highway") in JERARQUIA])
@@ -196,7 +197,12 @@ def main():
     for t, g in vias:
         if t.get("highway") in JERARQUIA and not t.get("bridge") and not t.get("tunnel"):
             por_nombre.setdefault(t.get("name", ""), []).append(g.difference(hechas).intersection(malla))
-    calzadas = [tramo(g, terraplen=False) for gs in por_nombre.values() for g in unir(gs) if g.length > 30]
+    calzadas = []
+    for nombre, gs in por_nombre.items():
+        for t in (tramo(g, terraplen=False) for g in unir(gs) if g.length > 30):
+            if nombre == "Avenida Ribereña":  # al norte del puente, las dos manos llevan la altura estimada por el video
+                t["z"] = np.round(np.fmax(t["z"], defensas.cota_por_video("B10_Camino_Norte", t["lon"], t["lat"])), 2).tolist()
+            calzadas.append(t)
     print(f"  Otras avenidas y rutas: {sum(len(t['z']) for t in calzadas) * PASO_M / 1000:.0f} km de calzada, "
           f"{sum(map(sum, (t['laser'] for t in calzadas)))} puntos con láser")
 

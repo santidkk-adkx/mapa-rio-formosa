@@ -256,7 +256,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h3>2. Altura del río</h3>
   <p>Al cero del hidrómetro del puerto se le asigna la cota 47,30 m del IGN, un valor provisorio. El agua se supone con una pendiente de 3,11 cm por kilómetro. El láser satelital sobre el río, en tres fechas de 2020 y 2021, dio un cero unos 24 cm más alto.</p>
   <h3>3. Defensas</h3>
-  <p>El trazado sale del Plano N° 5 de la Ordenanza 6959, ubicado sobre el mapa haciendo coincidir sus calles con las de OpenStreetMap (diferencia típica: unos 11 m), y se corrigió donde las imágenes aéreas y el láser muestran otra cosa. En San Antonio, San Juan, La Floresta y San Juan Bautista se dibujó lo que se ve construido, incluido un terraplén que no está en el plano. La altura no se midió en el lugar: sale de los cruces del láser satelital con cada terraplén y, entre un cruce y otro, se calcula una altura intermedia. Así están medidos unos 23 de los 29 km (línea llena). En el resto (línea punteada) se supuso una altura cercana a la oficial, de unos 11,5 m del puerto. Circuito Cinco no tiene terraplén propio en el plano ni en las imágenes, así que no se dibuja ninguno.</p>
+  <p>El trazado sale del Plano N° 5 de la Ordenanza 6959, ubicado sobre el mapa haciendo coincidir sus calles con las de OpenStreetMap (diferencia típica: unos 11 m), y se corrigió donde las imágenes aéreas y el láser muestran otra cosa. En San Antonio, San Juan, La Floresta y San Juan Bautista se dibujó lo que se ve construido, incluido un terraplén que no está en el plano. La altura no se midió en el lugar: sale de los cruces del láser satelital con cada terraplén y, entre un cruce y otro, se calcula una altura intermedia. Así están medidos unos 23 de los 29 km (línea llena). En el resto (línea punteada) se supuso una altura cercana a la oficial, de unos 11,5 m del puerto. La Av. Ribereña, al norte del puente del riacho, tampoco está medida: ahí se puso una altura de unos 9,9 m del puerto, estimada con un video del 23 de diciembre de 2026 en el que el agua se ve a entre 20 y 50 cm de la calzada. Circuito Cinco no tiene terraplén propio en el plano ni en las imágenes, así que no se dibuja ninguno.</p>
   <p><b>Avenidas elevadas.</b> Algunas avenidas tienen la calzada central más alta que las colectoras y frenan el agua. Donde las cruza el láser satelital, la Circunvalación (Ruta 11) está entre 1 y 2 m más alta que sus colectoras, y Gutnisky, unos 0,6 m. También se marcan partes de Constitución, Maradona y Frondizi. La Av. Napoleón Uriburu va por el borde alto de la barranca, unos 3 m arriba del terreno del sur. La Av. Costanera cruza el bañado sobre un terraplén de unos 11,8 m del puerto, medido desde la entrada hasta el puente del riacho y en la rotonda del final; en los 1,2 km del medio no hay mediciones y se supone la misma altura. Kirchner, Gendarmería, Pueyrredón, Los Pioneros e Italia no resultaron más altas donde se pudieron medir. El cálculo también tiene en cuenta la altura de la calzada en las demás avenidas y calles principales, aunque no se marquen en el mapa.</p>
   <p><b>Puntos débiles.</b> Son los cortes de la defensa y los puentes por donde el agua podría entrar aunque ningún terraplén falle. La altura de cada uno se calcula abriendo ese solo corte, con los demás cerrados. <b>Alertas.</b> El signo rojo marca los lugares por donde entraría agua con la altura elegida; el amarillo, los que quedan a menos de 40 cm. Son los puntos débiles y los demás pasos que encontró el cálculo: partes bajas de una defensa, una calle o el terreno, con al menos 3 hectáreas de barrio más bajo detrás. Puede haber alcantarillas o desagües que no figuran en ninguna fuente. Los avisos de la gente llegan por un formulario de Google que no pide nombre ni correo, y se revisan antes de cambiar el mapa.</p>
   <h3>4. Por dónde entra</h3>
@@ -321,7 +321,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261224"></script>
+<script src="datos_mapa_ciudad.js?v=20261224b"></script>
 <script>
 (async function () {
   "use strict";
@@ -518,7 +518,7 @@ python 04_exportar_paquete_web.py</pre>
     const p = f.properties;
     if (p.tipo === "barrera") {
       L.geoJSON(f, { style: { color: "#f0b75e", weight: 3, opacity: .9, dashArray: p.altura_supuesta ? "5 6" : null } })
-        .bindPopup(`<b>${p.nombre}</b><br>El agua la pasaría con unos ${rango(p.h_baja, p.h_alta)} en el puerto.<br>${p.altura_supuesta ? "Altura supuesta: el láser no midió este tramo." : "Altura medida con láser satelital."}`).addTo(gDefensas);
+        .bindPopup(`<b>${p.nombre}</b><br>El agua la pasaría con unos ${rango(p.h_baja, p.h_alta)} en el puerto.<br>${p.por_video ? "Altura estimada con un video del 23/12, sin medir: puede ser algo más alta o más baja." : p.altura_supuesta ? "Altura supuesta: el láser no midió este tramo." : "Altura medida con láser satelital."}`).addTo(gDefensas);
     } else if (p.tipo === "estacion_bombeo") {
       const [lon, lat] = f.geometry.coordinates;
       bombas.push(L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<span class="bomba">${p.codigo}</span>`, iconSize: [30, 16] }) }).bindPopup(`<b>${p.nombre}</b>`));

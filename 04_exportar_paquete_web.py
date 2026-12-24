@@ -218,13 +218,14 @@ def exportar_defensas(auditoria: dict) -> dict:
     for b in auditoria["barreras"]:
         p = auditoria["perfiles"][b["id"]]
         h = altura_en_puerto(p["z_real_reconstruida"], p["lon"], p["lat"])
-        cortes = [0, *(np.flatnonzero(np.diff(p["medido"])) + 1).tolist(), len(h)]
+        video = np.array(p.get("por_video", np.zeros(len(h), dtype=int)))
+        cortes = [0, *(np.flatnonzero(np.diff(np.array(p["medido"]) + 2 * video)) + 1).tolist(), len(h)]
         for i, j in zip(cortes[:-1], cortes[1:]):
             j2 = min(j + 1, len(h))  # un punto en común, para que la línea no se corte
             if j2 - i > 1:
                 features.append({
                     "type": "Feature",
-                    "properties": {"tipo": "barrera", "nombre": b["nombre"], "altura_supuesta": not p["medido"][i],
+                    "properties": {"tipo": "barrera", "nombre": b["nombre"], "altura_supuesta": not p["medido"][i], **({"por_video": True} if video[i] else {}),
                                    "h_baja": round(float(h[i:j].min()), 1), "h_alta": round(float(h[i:j].max()), 1)},
                     "geometry": {"type": "LineString", "coordinates": [[x, la] for x, la in zip(p["lon"][i:j2], p["lat"][i:j2])]},
                 })
