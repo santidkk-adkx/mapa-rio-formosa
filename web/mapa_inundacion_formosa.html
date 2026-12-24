@@ -40,6 +40,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--rio); outli
 .marca h1 { margin: 0; font: 400 23px/1.05 ui-serif, Georgia, "Times New Roman", serif; }
 .marca p { margin: 3px 0 0; font-size: 12px; color: #d3e0e1; }
 .botones { display: flex; gap: 8px; pointer-events: auto; }
+.irPronostico { position: absolute; left: 0; top: 46px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 12px; pointer-events: auto;
+  background: var(--sol); color: #1b1406; font-size: 14px; font-weight: 700; text-decoration: none; text-shadow: none; white-space: nowrap; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+.irPronostico:focus-visible { outline: 2px solid var(--rio); outline-offset: 2px; }
 .redondo { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: var(--panel);
   display: grid; place-items: center; padding: 0; }
 .redondo svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -180,7 +183,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   .panel { right: auto; width: 344px; max-height: calc(100dvh - 76px); }
   .hoja, .con-barrio .hoja, .hoja.alta { left: auto; right: 8px; width: 320px; max-height: calc(100dvh - 68px); border-radius: 18px 18px 0 0; }
 }
-@media (max-width: 429px) { .marca h1 { font-size: 18px; white-space: nowrap; } .marca .ancho { display: none; } }
+@media (max-width: 429px) { .marca h1 { font-size: 18px; white-space: nowrap; } .marca .ancho { display: none; } .creditos { top: 90px; } }
 @media (max-width: 349px) { .marca h1 { font-size: 16px; } }
 @media (min-width: 900px) {
   .panel { left: 16px; right: auto; bottom: 16px; width: 380px; }
@@ -193,7 +196,8 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 <div id="map"></div>
 
 <div class="cabeza">
-  <div class="marca"><h1>Por dónde entra el agua</h1><p>Mapa no oficial<span class="ancho"> de Formosa por barrios</span></p></div>
+  <div class="marca"><h1>Por dónde entra el agua</h1><p>Mapa no oficial<span class="ancho"> de Formosa por barrios</span></p>
+    <a class="irPronostico" href="https://santidkk-adkx.github.io/rio-formosa/">Ver el pronóstico del río <span aria-hidden="true">→</span></a></div>
   <div class="botones">
     <button class="redondo" id="btnCompartir" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 12h7M12.5 9l3 3-3 3"/></svg></button>
     <button class="redondo" id="btnGps" aria-label="Ir a mi ubicación"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
