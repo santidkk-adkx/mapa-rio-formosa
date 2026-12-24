@@ -42,6 +42,9 @@ COTA_SUPUESTA_M = 58.85
 ALCANCE_CRUCE_M = 800.0             # largo de defensa que representa cada cruce del láser
 # El plano dibuja un terraplén en Zambrini, pero el láser de 2019 mide ahí el borde del terreno natural, sin coronamiento
 SIN_CORONAMIENTO = {"B11_Zambrini": 57.90}
+# Av. Ribereña al norte del puente del riacho: ningún cruce del láser. En el video del 23/12/2026 a las 13 el agua está a
+# 20 a 50 cm de la calzada con 9,48 m en el puerto, así que el agua la pasaría con unos 9,9 m. Vale para la defensa y para la avenida (02b)
+ALTURA_POR_VIDEO = {"B10_Camino_Norte": (9.9, (-58.1568, -26.1608, -58.1535, -26.1544))}  # m en el puerto, recuadro (lon/lat)
 CORONAMIENTO_M = (56.5, 60.6)       # más bajo no es un terraplén; más alto son techos y copas
 HEADERS = {"User-Agent": "Mozilla/5.0 EstudioHidricoFormosaCiudad/1.0"}
 
@@ -140,6 +143,18 @@ def leer_fotones() -> pd.DataFrame:
     df["z_srvn16"] = df["h_elipsoidal"] - ONDULACION_GEOIDAL_SRVN16
     df["e_utm"], df["n_utm"] = to_utm.transform(df["lon"].to_numpy(), df["lat"].to_numpy())
     return df
+
+
+def cota_por_video(tid: str, lon, lat) -> np.ndarray:
+    """Metros IGN de los puntos cuya altura sale de un video; vacío en los demás."""
+    z = np.full(len(lon), np.nan)
+    if tid in ALTURA_POR_VIDEO:
+        h, (lon0, lat0, lon1, lat1) = ALTURA_POR_VIDEO[tid]
+        lon, lat = np.asarray(lon), np.asarray(lat)
+        dentro = (lon > lon0) & (lon < lon1) & (lat > lat0) & (lat < lat1)
+        z_rio = CERO_PUERTO_IGN + h + 0.0311 * (np.asarray(to_utm.transform(lon, lat)[1]) - Y_PUERTO) / 1000.0
+        z[dentro] = z_rio[dentro]
+    return z
 
 
 def cruces_laser(ln: sgeom.LineString, fotones: pd.DataFrame) -> list[tuple[float, float, int]]:
@@ -298,10 +313,17 @@ def analizar_todas_las_defensas():
     resumen_tramos, perfiles_ciudad = [], {}
     for tid, info in tramos.items():
         res = perfil_defensa(info["coords"], df_laser, SIN_CORONAMIENTO.get(tid))
+        z_video = cota_por_video(tid, res["lon"], res["lat"])
+        con_video = ~np.isnan(z_video)
+        if con_video.any():
+            z = np.where(con_video, z_video, res["z_real_reconstruida"]).round(2)
+            res.update(z_real_reconstruida=z.tolist(), medido=np.where(con_video, 0, res["medido"]).tolist(), por_video=con_video.astype(int).tolist(),
+                       cresta_minima_m=round(float(z.min()), 2), cresta_real_p25_m=round(float(np.percentile(z, 25)), 2),
+                       cresta_real_mediana_m=round(float(np.median(z)), 2))
         # Altura del puerto a la que el agua la pasa, con la pendiente del río (3,11 cm por km hacia el norte)
         dz_remanso = 0.0311 * (float(np.mean(to_utm.transform(res["lon"], res["lat"])[1])) - Y_PUERTO) / 1000.0
         al_puerto = [round(res[k] - CERO_PUERTO_IGN - dz_remanso, 2) for k in ("cresta_minima_m", "cresta_real_p25_m", "cresta_real_mediana_m")]
-        perfiles_ciudad[tid] = {k: res[k] for k in ("lon", "lat", "z_real_reconstruida", "medido", "cruces_laser")}
+        perfiles_ciudad[tid] = {k: res[k] for k in ("lon", "lat", "z_real_reconstruida", "medido", "por_video", "cruces_laser") if k in res}
         resumen_tramos.append({
             "id": tid,
             "nombre": info["nombre"],
