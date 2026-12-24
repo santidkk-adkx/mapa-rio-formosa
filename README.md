@@ -38,7 +38,7 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 
 ## Avisos de la gente
 
-Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
+Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). La ficha del video de la Av. Ribereña tiene otro, para decir cuánto le falta al agua o si ya pasó. Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
 
 ## Correrlo con Python
 
