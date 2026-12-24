@@ -51,6 +51,12 @@ AVENIDAS_BORDE = [
     ("uriburu", "Av. Napoleón Uriburu", ("Avenida Napoleón Uriburu", "Avenida Napoleón Uriburu Este"),
      lambda t: t["highway"] == "secondary", (-58.1820, -26.1980, -58.1560, -26.1880)),
 ]
+# Terraplén alto que cruza el bañado: el terreno de 30 m no lo ve (marca 6 a 9 m del puerto) y el láser mide 11,7 a 12,1 m
+# en sus dos extremos. Entre el puente del riacho y la rotonda no hay cruces y se supone parejo.
+AVENIDAS_BANADO = [
+    ("costanera", "Av. Costanera", ("Avenida Costanera",),
+     lambda t: t["highway"] in JERARQUIA, (-58.1630, -26.1772, -58.1445, -26.1712)),
+]
 
 
 def cargar_vias():
@@ -77,7 +83,7 @@ def mediana_movil(v, n=7):
     return np.array([np.median(v[max(0, i - n // 2): i + n // 2 + 1]) for i in range(len(v))])
 
 
-def laser_en_calzada(linea, d, z_terreno, fotones):
+def laser_en_calzada(linea, d, z_terreno, fotones, sobre_terreno=3.5):
     """Altura de la calzada en los puntos con cruce del láser; vacío en los demás."""
     z_laser = np.full(len(d), np.nan)
     cerca = fotones[shapely.dwithin(shapely.points(fotones[:, 0], fotones[:, 1]), linea, 7.0)]
@@ -85,23 +91,25 @@ def laser_en_calzada(linea, d, z_terreno, fotones):
         pos = shapely.line_locate_point(linea, shapely.points(cerca[:, 0], cerca[:, 1]))
         for i, di in enumerate(d):
             z = cerca[np.abs(pos - di) < RADIO_CRUCE_M, 2]
-            z = z[(z > z_terreno[i] - 1.0) & (z < z_terreno[i] + 3.5)]
+            z = z[(z > z_terreno[i] - 1.0) & (z < z_terreno[i] + sobre_terreno)]
             if len(z) >= MIN_FOTONES:
                 z_laser[i] = np.percentile(z, 60)
     return z_laser
 
 
-def perfil_calzada(linea, fotones, terreno, corregido, superficie=None, terraplen=True):
+def perfil_calzada(linea, fotones, terreno, corregido, superficie=None, terraplen=True, banado=False):
     """Altura de la calzada cada 20 m. En las avenidas con terraplén parejo, el láser vale entre cruces cercanos y,
     lejos, se le suma al terreno la diferencia medida; en la ruta (sin edificios encima) se usa también el modelo de
-    superficie Copernicus. En las demás, manda el terreno corregido y el láser solo cerca de cada cruce."""
+    superficie Copernicus. En el terraplén del bañado, el láser vale de punta a punta. En las demás, manda el terreno corregido y el láser solo cerca de cada cruce."""
     d = np.append(np.arange(0, linea.length, PASO_M), linea.length)
     p = shapely.line_interpolate_point(linea, d)
     x, y = shapely.get_x(p), shapely.get_y(p)
     z_terreno = muestrear(*terreno, x, y)
     z_corregido = mediana_movil(muestrear(*corregido, x, y))
-    z_laser = laser_en_calzada(linea, d, z_terreno, fotones)
+    z_laser = laser_en_calzada(linea, d, z_terreno, fotones, sobre_terreno=7.0 if banado else 3.5)
     medidos = np.flatnonzero(~np.isnan(z_laser))
+    if banado and len(medidos):
+        return x, y, np.maximum(z_corregido, np.interp(d, d[medidos], z_laser[medidos])), z_terreno, ~np.isnan(z_laser)
     if not terraplen:
         z = z_corregido
         if len(medidos):
@@ -150,8 +158,8 @@ def main():
 
     cauces = [(t.get("name", "Canal"), g) for t, g in vias if t.get("waterway") in ("river", "stream", "canal", "drain")]
     avenidas, pasos, usadas = [], [], []
-    borde = {a[0] for a in AVENIDAS_BORDE}
-    for aid, nombre, nombres_osm, filtro, (lo0, la0, lo1, la1) in AVENIDAS + AVENIDAS_BORDE:
+    borde, banado = {a[0] for a in AVENIDAS_BORDE}, {a[0] for a in AVENIDAS_BANADO}
+    for aid, nombre, nombres_osm, filtro, (lo0, la0, lo1, la1) in AVENIDAS + AVENIDAS_BORDE + AVENIDAS_BANADO:
         (x0, y0), (x1, y1) = to_utm.transform(lo0, la0), to_utm.transform(lo1, la1)
         zona = box(x0, y0, x1, y1)
         propias = [(t, g.intersection(zona)) for t, g in vias if t.get("name") in nombres_osm and "highway" in t and filtro(t) and g.intersects(zona)]
@@ -169,7 +177,7 @@ def main():
         for linea in elevadas:
             if linea.is_empty or linea.length < 30:
                 continue
-            tramos.append(tramo(linea, superficie=superficie if aid == "circunvalacion" else None, terraplen=aid not in borde))
+            tramos.append(tramo(linea, superficie=superficie if aid == "circunvalacion" else None, terraplen=aid not in borde, banado=aid in banado))
         z = np.concatenate([t["z"] for t in tramos])
         zt = np.concatenate([t["z_terreno"] for t in tramos])
         laser = np.concatenate([t["laser"] for t in tramos]).astype(bool)

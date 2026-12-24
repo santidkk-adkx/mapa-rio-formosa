@@ -257,7 +257,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <p>Al cero del hidrómetro del puerto se le asigna la cota 47,30 m del IGN, un valor provisorio. El agua se supone con una pendiente de 3,11 cm por kilómetro. El láser satelital sobre el río, en tres fechas de 2020 y 2021, dio un cero unos 24 cm más alto.</p>
   <h3>3. Defensas</h3>
   <p>El trazado sale del Plano N° 5 de la Ordenanza 6959, ubicado sobre el mapa haciendo coincidir sus calles con las de OpenStreetMap (diferencia típica: unos 11 m), y se corrigió donde las imágenes aéreas y el láser muestran otra cosa. En San Antonio, San Juan, La Floresta y San Juan Bautista se dibujó lo que se ve construido, incluido un terraplén que no está en el plano. La altura no se midió en el lugar: sale de los cruces del láser satelital con cada terraplén y, entre un cruce y otro, se calcula una altura intermedia. Así están medidos unos 23 de los 29 km (línea llena). En el resto (línea punteada) se supuso una altura cercana a la oficial, de unos 11,5 m del puerto. Circuito Cinco no tiene terraplén propio en el plano ni en las imágenes, así que no se dibuja ninguno.</p>
-  <p><b>Avenidas elevadas.</b> Algunas avenidas tienen la calzada central más alta que las colectoras y frenan el agua. Donde las cruza el láser satelital, la Circunvalación (Ruta 11) está entre 1 y 2 m más alta que sus colectoras, y Gutnisky, unos 0,6 m. También se marcan partes de Constitución, Maradona y Frondizi. La Av. Napoleón Uriburu va por el borde alto de la barranca, unos 3 m arriba del terreno del sur. Kirchner, Gendarmería, Pueyrredón, Los Pioneros e Italia no resultaron más altas donde se pudieron medir. El cálculo también tiene en cuenta la altura de la calzada en las demás avenidas y calles principales, aunque no se marquen en el mapa.</p>
+  <p><b>Avenidas elevadas.</b> Algunas avenidas tienen la calzada central más alta que las colectoras y frenan el agua. Donde las cruza el láser satelital, la Circunvalación (Ruta 11) está entre 1 y 2 m más alta que sus colectoras, y Gutnisky, unos 0,6 m. También se marcan partes de Constitución, Maradona y Frondizi. La Av. Napoleón Uriburu va por el borde alto de la barranca, unos 3 m arriba del terreno del sur. La Av. Costanera cruza el bañado sobre un terraplén de unos 11,8 m del puerto, medido desde la entrada hasta el puente del riacho y en la rotonda del final; en los 1,2 km del medio no hay mediciones y se supone la misma altura. Kirchner, Gendarmería, Pueyrredón, Los Pioneros e Italia no resultaron más altas donde se pudieron medir. El cálculo también tiene en cuenta la altura de la calzada en las demás avenidas y calles principales, aunque no se marquen en el mapa.</p>
   <p><b>Puntos débiles.</b> Son los cortes de la defensa y los puentes por donde el agua podría entrar aunque ningún terraplén falle. La altura de cada uno se calcula abriendo ese solo corte, con los demás cerrados. <b>Alertas.</b> El signo rojo marca los lugares por donde entraría agua con la altura elegida; el amarillo, los que quedan a menos de 40 cm. Son los puntos débiles y los demás pasos que encontró el cálculo: partes bajas de una defensa, una calle o el terreno, con al menos 3 hectáreas de barrio más bajo detrás. Puede haber alcantarillas o desagües que no figuran en ninguna fuente. Los avisos de la gente llegan por un formulario de Google que no pide nombre ni correo, y se revisan antes de cambiar el mapa.</p>
   <h3>4. Por dónde entra</h3>
   <p>Para cada punto se busca el camino más bajo desde el río. La altura más alta de ese camino es la que el río necesita para llegar. Así, un lugar bajo detrás de una defensa queda sin agua hasta que el río la pasa o la rodea.</p>
@@ -321,7 +321,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261223b"></script>
+<script src="datos_mapa_ciudad.js?v=20261224"></script>
 <script>
 (async function () {
   "use strict";
@@ -527,7 +527,7 @@ python 04_exportar_paquete_web.py</pre>
   map.on("zoomend", ordenarNombres);
 
   DATA.avenidas.forEach(a => a.lineas.forEach(l => L.polyline(l, { color: "#c3a6ff", weight: 4, opacity: .85 })
-    .bindPopup(`<b>${a.nombre}</b><br>${a.borde ? "Va por el borde alto de la barranca, varios metros arriba del bañado" : "La calzada está más alta que las calles vecinas"}, y frena el agua.<br>El agua la pasaría con unos ${rango(a.h_baja, a.h_alta)} en el puerto.`).addTo(gAvenidas)));
+    .bindPopup(`<b>${a.nombre}</b><br>${a.nombre === "Av. Costanera" ? "Cruza el bañado sobre un terraplén. Entre el puente del riacho y la rotonda no hay mediciones: puede haber partes más bajas." : `${a.borde ? "Va por el borde alto de la barranca, varios metros arriba del bañado" : "La calzada está más alta que las calles vecinas"}, y frena el agua.`}<br>El agua la pasaría con unos ${rango(a.h_baja, a.h_alta)} en el puerto.`).addTo(gAvenidas)));
 
   // ---------- Lugares por donde entraría el agua ----------
   // Los puntos débiles de la defensa y los demás pasos que calculó el modelo: umbrales con terreno más bajo detrás
