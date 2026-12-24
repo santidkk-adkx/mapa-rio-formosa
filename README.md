@@ -33,7 +33,7 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 
 ## Confirmado por noticias
 
-`reportes.json`, al lado de la página publicada (repositorio [rio-formosa](https://github.com/santidkk-adkx/rio-formosa), carpeta `mapa/`), lista barrios con agua y puntos críticos publicados por dos medios locales distintos o un organismo oficial. El mapa los dibuja en rosa, aparte de lo calculado, con fecha y enlaces. Se actualiza una vez por día y no está en este repositorio; sin él, el mapa muestra solo lo calculado. `python validar_reportes.py RUTA/reportes.json` revisa esas reglas y sale con error si alguna no se cumple. La página deja de mostrar un reporte a los 4 días sin noticias nuevas.
+`reportes.json`, al lado de la página publicada (repositorio [rio-formosa](https://github.com/santidkk-adkx/rio-formosa), carpeta `mapa/`), lista barrios con agua y puntos críticos publicados por dos medios locales distintos o un organismo oficial. El mapa los dibuja en rosa, aparte de lo calculado, con fecha y enlaces. Se actualiza una vez por día y no está en este repositorio; sin él, el mapa muestra solo lo calculado. `python validar_reportes.py RUTA/reportes.json` revisa esas reglas y sale con error si alguna no se cumple. La página deja de mostrar un reporte a los 4 días sin noticias nuevas. Los videos de redes (tipo `video`) se cargan solo a mano y salen aparte, con borde punteado y como sin confirmar.
 
 ## Avisos de la gente
 
