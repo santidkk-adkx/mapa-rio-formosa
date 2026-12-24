@@ -22,6 +22,7 @@ MEDIOS = {
     "Prensa Libre": "prensalibreformosa.com",
     "La Mañana": "xn--lamaanaonline-lkb.com.ar",
     "NEA Hoy": "neahoy.com",
+    "Radio Uno Formosa": "instagram.com",  # publica en Instagram: comprobar a mano que la cuenta sea @radiounofsa
 }
 OFICIALES = {
     "Gobierno de Formosa": "formosa.gob.ar",
