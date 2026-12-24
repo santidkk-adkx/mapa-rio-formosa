@@ -149,6 +149,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 .linea { display: inline-block; width: 26px; height: 0; border-top: 4px solid var(--c); vertical-align: middle; margin-right: 8px; }
 .linea.punteada { border-top-style: dashed; }
 .enlace + .enlace { margin-top: 8px; }
+.enlace:disabled { opacity: .45; }
 .enlace.lleno { width: 100%; margin-top: 10px; background: var(--rio); border-color: var(--rio); color: #08161a; }
 .bomba { white-space: nowrap; background: var(--sol); color: #1b1406; border-radius: 4px; font-size: 10px; font-weight: 700; padding: 1px 4px; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0f1d21; color: var(--txt); }
@@ -576,9 +577,11 @@ python 04_exportar_paquete_web.py</pre>
   const ultima = r => r.fuentes.map(f => f.fecha).sort().pop();
   function fichaReporte(r) {
     return `<div class="reporte"><b>${r.tipo === "video" ? "Según un video en redes, sin confirmar," : `${ROTULO[r.tipo]}, según noticias`} del ${fechaCorta(ultima(r))}</b>
-      <p>${limpio(r.que)}${r.tipo === "inundado" ? " El ícono marca el barrio, no el lugar exacto ni hasta dónde llega el agua." : ""}</p>${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.modelo ? `<p class="chico"><b>Lo que calcula el mapa:</b> ${limpio(r.modelo)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
+      <p>${limpio(r.que)}${r.tipo === "inundado" ? " El ícono marca el barrio, no el lugar exacto ni hasta dónde llega el agua." : ""}</p>${r.nombre === RIBERENA ? `<button class="enlace lleno avisarRiberena">Contá cómo está el agua ahí</button>` : ""}${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.modelo ? `<p class="chico"><b>Lo que calcula el mapa:</b> ${limpio(r.modelo)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
       ${r.fuentes.map(f => `<a class="chico" href="${limpio(f.url)}" target="_blank" rel="noopener">${limpio(f.medio)}, ${fechaCorta(f.fecha)}</a>`).join("")}</div>`;
   }
+  // La ficha se dibuja en varias hojas: el botón se atiende desde el contenedor
+  $("cuerpo").addEventListener("click", e => { if (e.target.closest(".avisarRiberena")) abrirAviso(RIBERENA, [5, 6, 7, 8, 9]); });
   function abrirReportes(solo) {
     est.barrio = null;
     titulo(solo ? solo.titulo : "Lo que se informó");
@@ -944,16 +947,21 @@ python 04_exportar_paquete_web.py</pre>
 
   // Avisos de la gente: formulario de Google, solo con opciones. El mapa lo abre con el lugar y lo que pasa ya elegidos.
   const FORMULARIO = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdR5ImcA51gwDTi0E3Sw9aEkubRdBxdjtwtSDvZd2JKvG0wbQ/viewform", lugar: "entry.1345453079", que: "entry.2037458999" };
-  const QUE_PASA = ["El corte ya está cerrado o rellenado", "El corte sigue abierto", "El puente tiene compuertas", "Falta marcar un corte", "Una barrera no existe o está mal dibujada"];
+  const QUE_PASA = ["El corte ya está cerrado o rellenado", "El corte sigue abierto", "El puente tiene compuertas", "Falta marcar un corte", "Una barrera no existe o está mal dibujada",
+    "Ribereña: el agua ya pasó por encima de la avenida", "Ribereña: el agua está al borde, a menos de 20 cm de pasar", "Ribereña: al agua le faltan entre 20 y 50 cm para pasar",
+    "Ribereña: al agua le falta más de 50 cm para pasar", "Ribereña: el video no es de este lugar"];
+  const RIBERENA = "Av. Ribereña, tramo norte"; // igual en reportes.json y en el formulario
   function abrirAviso(lugar, opciones) {
-    titulo("Avisar un cambio");
+    titulo(lugar === RIBERENA ? "¿Cómo está el agua ahí?" : "Avisar un cambio");
     $("cuerpo").innerHTML = `
       <p><b>${lugar.replace("Corte: ", "")}</b></p>
-      ${opciones.map((o, i) => `<label class="op"><input type="radio" name="aviso" value="${o}" ${i ? "" : "checked"} />${QUE_PASA[o]}</label>`).join("")}
-      <button class="enlace lleno" id="enviarAviso">Seguir en el formulario</button>
+      ${opciones.map((o, i) => `<label class="op"><input type="radio" name="aviso" value="${o}" ${i || lugar === RIBERENA ? "" : "checked"} />${QUE_PASA[o].replace(/^Ribereña: (.)/, (_, l) => l.toUpperCase())}</label>`).join("")}
+      <button class="enlace lleno" id="enviarAviso" ${lugar === RIBERENA ? "disabled" : ""}>Seguir en el formulario</button>
       <p class="chico">Se abre un formulario de Google con esto ya elegido. No pide tu nombre ni tu correo. El mapa no cambia solo: cada aviso se revisa antes. Si hay peligro, llamá al 103.</p>`;
     est.barrio = null;
     abrirHoja("aviso");
+    // En la Ribereña no hay nada elegido de antemano, para no inclinar la respuesta
+    document.querySelectorAll("[name=aviso]").forEach(o => o.addEventListener("change", () => { $("enviarAviso").disabled = false; }));
     $("enviarAviso").addEventListener("click", () => {
       const q = new URLSearchParams({ usp: "pp_url", [FORMULARIO.lugar]: lugar, [FORMULARIO.que]: QUE_PASA[document.querySelector("[name=aviso]:checked").value] });
       open(`${FORMULARIO.url}?${q}`, "_blank", "noopener");
