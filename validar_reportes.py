@@ -22,7 +22,7 @@ MEDIOS = {
     "Diario Opinión": "diariopinion.com.ar",
     "El Monterizo": "elmonterizo.com",
     "Prensa Libre": "prensalibreformosa.com",
-    "La Mañana": "xn--lamaanaonline-lkb.com.ar",
+    "La Mañana": ("xn--lamaanaonline-lkb.com.ar", "instagram.com"),  # en Instagram: comprobar a mano que la cuenta sea @diariolamanana
     "NEA Hoy": "neahoy.com",
     "Diario Ahora Litoral": "instagram.com",  # publica en Instagram: comprobar a mano que la cuenta sea @diarioahoralitoral
     "Radio Uno Formosa": "instagram.com",  # publica en Instagram: comprobar a mano que la cuenta sea @radiounofsa
@@ -60,9 +60,10 @@ def errores(datos, hoy):
             sal.append(f"{donde}: falta qué pasa")
         medios, oficial, fechas = set(), False, []
         for f in r.get("fuentes", []):
-            url, dominio = urlparse(f["url"]), ACEPTADOS.get(r.get("tipo"), {**MEDIOS, **OFICIALES}).get(f["medio"])
+            url, dominios = urlparse(f["url"]), ACEPTADOS.get(r.get("tipo"), {**MEDIOS, **OFICIALES}).get(f["medio"])
+            dominios = (dominios,) if isinstance(dominios, str) else dominios or ()
             host = url.hostname or ""
-            if url.scheme != "https" or not dominio or not (host == dominio or host.endswith("." + dominio)):
+            if url.scheme != "https" or not any(host == d or host.endswith("." + d) for d in dominios):
                 sal.append(f"{donde}: fuente no aceptada ({f['medio']}, {host})")
                 continue
             fecha = date.fromisoformat(f["fecha"])
