@@ -252,7 +252,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <p>No muestra agua de lluvia, desagües, lagunas internas, filtraciones, roturas de defensas ni bombas o compuertas que fallan. En diciembre de 2026 la prensa local informó casas con agua en Bernardino Rivadavia (Lote 4) por la laguna, la lluvia y el bombeo, con el río más bajo que la altura a la que este mapa calcula su entrada directa.</p>
 
   <h3>Lo confirmado por noticias</h3>
-  <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. El ícono marca el barrio, no el área con agua, que las noticias no precisan. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. Un video de redes no cuenta como confirmación: si se carga alguno, sale aparte, con borde punteado y como sin confirmar. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
+  <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. El ícono marca el barrio, no el área con agua, que las noticias no precisan. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. Un video de redes no cuenta como confirmación: si se carga alguno, sale aparte, con borde punteado y como sin confirmar. Un lugar que no es un barrio, como una avenida, puede cargarse a mano con un solo medio local si lo revisó el autor: en ese caso la ficha lo dice. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
 
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
@@ -571,16 +571,17 @@ python 04_exportar_paquete_web.py</pre>
   }
   map.on("zoomend", pintarLugares);
   // ---------- Confirmado por noticias ----------
-  // reportes.json lo escribe la tarea programada; validar_reportes.py exige dos medios distintos o una fuente oficial
+  // reportes.json lo escribe la tarea programada; validar_reportes.py exige dos medios distintos o una fuente oficial (tipo "lugar", a mano: uno)
   const DIAS_VIGENCIA = 4;
   const limpio = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const gConf = L.layerGroup().addTo(map);
   const DIBUJO = { inundado: '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6M7 10v5M17 10v5M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/></svg>', critico: "!", video: '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg>' };
-  const ROTULO = { inundado: "Con agua", critico: "Punto crítico", video: "Video sin confirmar" };
+  DIBUJO.lugar = DIBUJO.inundado; // un punto que no es barrio, cargado a mano
+  const ROTULO = { inundado: "Con agua", lugar: "Con agua", critico: "Punto crítico", video: "Video sin confirmar" };
   let reportes = [];
   const ultima = r => r.fuentes.map(f => f.fecha).sort().pop();
   function fichaReporte(r) {
-    return `<div class="reporte"><b>${r.tipo === "video" ? "Según un video en redes, sin confirmar," : `${ROTULO[r.tipo]}, según noticias`} del ${fechaCorta(ultima(r))}</b>
+    return `<div class="reporte"><b>${r.tipo === "video" ? "Según un video en redes, sin confirmar," : r.tipo === "lugar" ? "Con agua, según un medio local," : `${ROTULO[r.tipo]}, según noticias`} del ${fechaCorta(ultima(r))}</b>
       <p>${limpio(r.que)}${r.tipo === "inundado" ? " El ícono marca el barrio, no el lugar exacto ni hasta dónde llega el agua." : ""}</p>${r.nombre === RIBERENA ? `<button class="enlace lleno avisarRiberena">Contá cómo está el agua ahí</button>` : ""}${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.modelo ? `<p class="chico"><b>Lo que calcula el mapa:</b> ${limpio(r.modelo)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
       ${r.fuentes.map(f => `<a class="chico" href="${limpio(f.url)}" target="_blank" rel="noopener">${limpio(f.medio)}, ${fechaCorta(f.fecha)}</a>`).join("")}</div>`;
   }
@@ -590,7 +591,7 @@ python 04_exportar_paquete_web.py</pre>
     est.barrio = null;
     titulo(solo ? solo.titulo : "Lo que se informó");
     $("cuerpo").innerHTML = (solo ? [solo] : reportes).map(r => (solo ? "" : `<h3>${limpio(r.titulo)}</h3>`) + fichaReporte(r)).join("")
-      + `<p class="chico">Se marca solo lo que publican dos medios locales distintos o un organismo oficial. Los videos de redes van aparte, con borde punteado y como sin confirmar. Puede haber otros lugares con agua que todavía no salieron en las noticias.</p>`;
+      + `<p class="chico">Se marca solo lo que publican dos medios locales distintos o un organismo oficial; un lugar que no es barrio puede tener uno solo, revisado a mano. Los videos de redes van aparte, con borde punteado y como sin confirmar. Puede haber otros lugares con agua que todavía no salieron en las noticias.</p>`;
     abrirHoja("reportes");
     if (solo) map.fitBounds(solo.ll.toBounds(1300), { ...margen(), maxZoom: 15 });
   }
@@ -603,16 +604,16 @@ python 04_exportar_paquete_web.py</pre>
     } catch (_) { return; } // sin el archivo, el mapa muestra solo lo calculado
     reportes = datos.reportes.filter(r => (Date.now() - new Date(ultima(r) + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && r.fuentes.every(f => f.url.startsWith("https://"))).map(r => {
       const b = barrios.find(x => x.nombre === r.barrio), e = DATA.defensas.features.find(f => f.properties.codigo === r.punto && r.punto);
-      return { ...r, b, titulo: b ? b.nombre : r.nombre, ll: b ? L.latLng(b.p.label_lat, b.p.label_lon) : e ? L.latLng(e.geometry.coordinates[1], e.geometry.coordinates[0]) : r.tipo === "video" && L.latLng(r.lat, r.lon) };
+      return { ...r, b, titulo: b ? b.nombre : r.nombre, ll: b ? L.latLng(b.p.label_lat, b.p.label_lon) : e ? L.latLng(e.geometry.coordinates[1], e.geometry.coordinates[0]) : ["video", "lugar"].includes(r.tipo) && L.latLng(r.lat, r.lon) };
     }).filter(r => r.ll);
     gConf.clearLayers();
     reportes.forEach(r => {
       L.marker(r.ll, { zIndexOffset: 1200, alt: `${r.tipo === "video" ? "Video sin confirmar" : "Confirmado por noticias"}: ${r.titulo}`, icon: L.divIcon({ className: "", html: `<span class="conf ${r.tipo === "video" ? "video" : ""}"><i>${DIBUJO[r.tipo] || "!"}</i><em>${ROTULO[r.tipo]}, ${fechaCorta(ultima(r))}</em></span>`, iconSize: [44, 44], iconAnchor: [22, r.b ? 46 : 22] }) })
         .on("click", () => r.b ? abrirBarrio(r.b.id) : abrirReportes(r)).addTo(gConf);
     });
-    const n = reportes.filter(r => r.b).length, k = reportes.filter(r => r.tipo === "critico").length, v = reportes.filter(r => r.tipo === "video").length;
+    const n = reportes.filter(r => r.b).length, u = reportes.filter(r => r.tipo === "lugar").length, k = reportes.filter(r => r.tipo === "critico").length, v = reportes.filter(r => r.tipo === "video").length;
     $("btnConf").hidden = !reportes.length;
-    $("conf").textContent = [(n || k) && "Confirmado por noticias: " + [n && `${n} ${n === 1 ? "barrio" : "barrios"} con agua`, k && `${k} ${k === 1 ? "punto crítico" : "puntos críticos"}`].filter(Boolean).join(" y "), v && `${v} ${v === 1 ? "video" : "videos"} sin confirmar`].filter(Boolean).join(". ");
+    $("conf").textContent = [(n || u || k) && "Confirmado por noticias: " + [(n || u) && [n && `${n} ${n === 1 ? "barrio" : "barrios"}`, u && `${u} ${u === 1 ? "lugar" : "lugares"}`].filter(Boolean).join(" y ") + " con agua", k && `${k} ${k === 1 ? "punto crítico" : "puntos críticos"}`].filter(Boolean).join(", "), v && `${v} ${v === 1 ? "video" : "videos"} sin confirmar`].filter(Boolean).join(". ");
     if (est.hoja === "barrio") dibujarBarrio();
   }
   $("btnConf").addEventListener("click", () => abrirReportes());
