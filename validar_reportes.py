@@ -6,6 +6,8 @@ Reglas: cada reporte necesita dos medios distintos de la lista, o una fuente ofi
 del medio que dice; el barrio o la estación de bombeo tiene que existir en el mapa; y la noticia más nueva no
 puede tener más de DIAS_VIGENCIA días. Un video de redes (tipo "video") se carga solo a mano, con un lugar dentro de
 la ciudad, y el mapa lo muestra aparte, como sin confirmar: no necesita un segundo medio.
+Un punto que no es un barrio, como una avenida (tipo "lugar"), también se carga solo a mano: le alcanza un medio de la
+lista, si Santiago lo dio por confirmado, y puede sumar enlaces a redes.
 """
 import json
 import sys
@@ -22,6 +24,7 @@ MEDIOS = {
     "Prensa Libre": "prensalibreformosa.com",
     "La Mañana": "xn--lamaanaonline-lkb.com.ar",
     "NEA Hoy": "neahoy.com",
+    "Diario Ahora Litoral": "instagram.com",  # publica en Instagram: comprobar a mano que la cuenta sea @diarioahoralitoral
     "Radio Uno Formosa": "instagram.com",  # publica en Instagram: comprobar a mano que la cuenta sea @radiounofsa
 }
 OFICIALES = {
@@ -30,6 +33,7 @@ OFICIALES = {
     "Prefectura Naval": "argentina.gob.ar",
 }
 REDES = {"Instagram": "instagram.com"}
+ACEPTADOS = {"video": REDES, "lugar": {**MEDIOS, **OFICIALES, **REDES}}  # los demás: medios y oficiales
 CIUDAD = (-26.292, -58.308, -26.086, -58.122)  # sur, oeste, norte, este: lo que cubre el mapa
 
 
@@ -46,7 +50,7 @@ def errores(datos, hoy):
         elif r.get("tipo") == "critico":
             if r.get("punto") not in bombas or not r.get("nombre"):
                 sal.append(f"{donde}: falta el nombre o la estación no está en el mapa")
-        elif r.get("tipo") == "video":
+        elif r.get("tipo") in ("video", "lugar"):
             sur, oeste, norte, este = CIUDAD
             if not r.get("nombre") or not (sur < r.get("lat", 0) < norte and oeste < r.get("lon", 0) < este):
                 sal.append(f"{donde}: falta el nombre o el lugar no está en el mapa")
@@ -56,7 +60,7 @@ def errores(datos, hoy):
             sal.append(f"{donde}: falta qué pasa")
         medios, oficial, fechas = set(), False, []
         for f in r.get("fuentes", []):
-            url, dominio = urlparse(f["url"]), (REDES if r.get("tipo") == "video" else {**MEDIOS, **OFICIALES}).get(f["medio"])
+            url, dominio = urlparse(f["url"]), ACEPTADOS.get(r.get("tipo"), {**MEDIOS, **OFICIALES}).get(f["medio"])
             host = url.hostname or ""
             if url.scheme != "https" or not dominio or not (host == dominio or host.endswith("." + dominio)):
                 sal.append(f"{donde}: fuente no aceptada ({f['medio']}, {host})")
@@ -70,6 +74,9 @@ def errores(datos, hoy):
         if r.get("tipo") == "video":
             if not medios:
                 sal.append(f"{donde}: falta el enlace al video")
+        elif r.get("tipo") == "lugar":
+            if not medios - set(REDES):
+                sal.append(f"{donde}: hace falta un medio de la lista")
         elif len(medios) < 2 and not oficial:
             sal.append(f"{donde}: hacen falta dos medios distintos o una fuente oficial")
         if fechas and (hoy - max(fechas)).days > DIAS_VIGENCIA:

@@ -34,11 +34,11 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 
 ## Confirmado por noticias
 
-`reportes.json`, al lado de la página publicada (repositorio [rio-formosa](https://github.com/santidkk-adkx/rio-formosa), carpeta `mapa/`), lista barrios con agua y puntos críticos publicados por dos medios locales distintos o un organismo oficial. El mapa los dibuja en rosa, aparte de lo calculado, con fecha y enlaces. Se actualiza una vez por día y no está en este repositorio; sin él, el mapa muestra solo lo calculado. `python validar_reportes.py RUTA/reportes.json` revisa esas reglas y sale con error si alguna no se cumple. La página deja de mostrar un reporte a los 4 días sin noticias nuevas. Los videos de redes (tipo `video`) se cargan solo a mano y salen aparte, con borde punteado y como sin confirmar.
+`reportes.json`, al lado de la página publicada (repositorio [rio-formosa](https://github.com/santidkk-adkx/rio-formosa), carpeta `mapa/`), lista barrios con agua y puntos críticos publicados por dos medios locales distintos o un organismo oficial. El mapa los dibuja en rosa, aparte de lo calculado, con fecha y enlaces. Se actualiza una vez por día y no está en este repositorio; sin él, el mapa muestra solo lo calculado. `python validar_reportes.py RUTA/reportes.json` revisa esas reglas y sale con error si alguna no se cumple. La página deja de mostrar un reporte a los 4 días sin noticias nuevas. Los videos de redes (tipo `video`) se cargan solo a mano y salen aparte, con borde punteado y como sin confirmar. Un punto que no es un barrio, como una avenida (tipo `lugar`), también se carga a mano: le alcanza un medio de la lista si el autor lo dio por confirmado, y la ficha dice que es uno solo.
 
 ## Avisos de la gente
 
-Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). La ficha del video de la Av. Ribereña tiene otro, para decir cuánto le falta al agua o si ya pasó. Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
+Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). La ficha de la Av. Ribereña tiene otro, para decir cuánto le falta al agua o si ya pasó. Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
 
 ## Correrlo con Python
 
