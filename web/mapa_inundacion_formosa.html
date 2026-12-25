@@ -271,7 +271,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h3>6. Barrios</h3>
   <p>No encontramos límites oficiales publicados en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959) y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Son aproximados y no tienen valor legal ni catastral.</p>
   <h3>7. Altura de hoy y pronóstico</h3>
-  <p>Se leen al abrir el mapa, y cada media hora mientras está abierto, desde un <a href="https://santidkk-adkx.github.io/rio-formosa/" target="_blank" rel="noopener">pronóstico personal, también no oficial</a>. Su <a href="https://santidkk-adkx.github.io/rio-formosa/metodo/" target="_blank" rel="noopener">método y su nivel de confianza</a> están explicados aparte. El control por fecha usa el valor más probable de la última corrida. El río puede quedar arriba o abajo de ese valor: el rango que se muestra debería acertar unas 8 de cada 10 veces, y en esta crecida la confianza es menor.</p>
+  <p>Se leen al abrir el mapa, y cada media hora mientras está abierto, desde un <a href="https://santidkk-adkx.github.io/rio-formosa/" target="_blank" rel="noopener">pronóstico personal, también no oficial</a>. Su <a href="https://santidkk-adkx.github.io/rio-formosa/metodo/" target="_blank" rel="noopener">método y su nivel de confianza</a> están explicados aparte. La altura de hoy es la lectura de Prefectura, sin ajustes. El control por fecha usa el valor más probable de la última corrida, que está en la escala diaria del INA: en esta crecida da unos centímetros más que la lectura. El río puede quedar arriba o abajo de ese valor: el rango que se muestra debería acertar unas 8 de cada 10 veces, y en esta crecida la confianza es menor.</p>
 
   <h2>Límites conocidos</h2>
   <ul>
@@ -738,7 +738,7 @@ python 04_exportar_paquete_web.py</pre>
     const h = est.h / 100, d = est.modo === "fecha" && est.serie[est.dia];
     const nivel = h >= 11.7 ? "supera la altura oficial de la defensa (11,70)" : h >= 10.73 ? "supera la crecida de 1983 (10,73)" : h >= 8.3 ? "arriba del nivel de evacuación (8,30)" : h >= 7.8 ? "arriba del nivel de alerta (7,80)" : "debajo del nivel de alerta (7,80)";
     if (!d) return `Altura <b>supuesta</b>: ${nivel}${est.sinDato ? ". No se pudo leer el pronóstico." : ""}`;
-    if (d.medida) return d.viejo ? `Último dato medido: <b>${fechaCorta(d.fecha)}</b>. Todavía no hay lectura de hoy.` : "Altura medida hoy en el puerto";
+    if (d.medida) return d.viejo ? `Último dato medido: <b>${fechaCorta(d.fecha)}</b>. Todavía no hay lectura de hoy.` : /^\d\d:\d\d$/.test(d.hora) ? `Medida por Prefectura en el puerto a las ${d.hora}` : "Valor diario del INA para el puerto";
     return `<a href="https://santidkk-adkx.github.io/rio-formosa/" target="_blank" rel="noopener">Pronóstico del ${est.corrida}</a>. Entre <b>${m(d.lo / 100, 1)}</b> y <b>${m(d.hi / 100, 1)} m</b>; ${nivel}.`;
   }
 
@@ -1117,11 +1117,12 @@ python 04_exportar_paquete_web.py</pre>
     try {
       const r = await fetch(URL_PRONOSTICO, { cache: "no-cache", signal: AbortSignal.timeout(8000) });
       if (!r.ok) throw new Error(r.status);
-      const p = await r.json(), hoy = Number(p.actual.F), ultimo = String(p.ultimo_dato).slice(0, 10);
+      const p = await r.json(), lectura = p.lecturas?.F, hoy = Number(lectura ? lectura.valor : p.actual.F), ultimo = String(p.ultimo_dato).slice(0, 10);
       if (!(hoy > 0 && hoy < 15) || !/^\d{4}-\d\d-\d\d$/.test(ultimo)) throw new Error("dato inválido");
       if (p.generado === est.generado) return;
+      // "hoy" es la lectura de Prefectura sin ajustes; si falta, el valor diario del INA
       const hoyFsa = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), cm = Math.round(hoy * 100);
-      const serie = [{ fecha: ultimo, cm, lo: cm, hi: cm, medida: true, viejo: ultimo < hoyFsa }];
+      const serie = [{ fecha: ultimo, cm, lo: cm, hi: cm, medida: true, viejo: ultimo < hoyFsa, hora: lectura ? String(lectura.medido_en).slice(11, 16) : "" }];
       // El pronóstico se muestra solo si es de estos días
       if ((Date.now() - new Date(ultimo + "T12:00:00-03:00")) / 864e5 < 2.5) {
         p.pronostico.filter(d => d.fecha > ultimo && d.central > 0).forEach(d => serie.push({ fecha: d.fecha, cm: Math.round(d.central * 100), lo: Math.round(d.p10 * 100), hi: Math.round(d.p90 * 100) }));
