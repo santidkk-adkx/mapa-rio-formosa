@@ -319,7 +319,7 @@ python 04_exportar_paquete_web.py</pre>
   <p class="chico">FABDEM se produce con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto en el marco de COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus no asumen ninguna responsabilidad por el uso de Copernicus WorldDEM-30.</p>
 
   <h2>Tu ubicación</h2>
-  <p>Si tocás el botón de ubicación, tu posición se usa solo en tu dispositivo para centrar el mapa. Este mapa no la guarda ni la envía, no usa cookies y no pide datos. Como cualquier página, al cargar el pronóstico o la imagen satelital tu navegador se conecta con GitHub y con Esri, que ven tu dirección IP. Esri ve también qué zona del mapa se pide.</p>
+  <p>Si tocás el botón de ubicación, tu posición se usa solo en tu dispositivo para centrar el mapa. Este mapa no la guarda ni la envía, no usa cookies y no pide datos. Como cualquier página, al cargar el pronóstico o la imagen satelital tu navegador se conecta con GitHub y con Esri, que ven tu dirección IP. Esri ve también qué zona del mapa se pide. Además se cuenta cuántas veces se abre el mapa, con el servicio Abacus, que también ve tu dirección IP; no se le manda tu ubicación ni ningún otro dato.</p>
 
   <h2>Contacto</h2>
   <p>Por consultas o correcciones, escribime en X: <a href="https://x.com/Santiago8spo" target="_blank" rel="noopener">@Santiago8spo</a>. No es un canal de emergencias.</p>
@@ -1159,6 +1159,19 @@ python 04_exportar_paquete_web.py</pre>
   if (iUrl > 0) { est.dia = iUrl; est.tocado = true; ponerModo("fecha"); }
   const bUrl = params.get("barrio") && barrios.find(b => sinTildes(b.nombre).includes(sinTildes(params.get("barrio"))));
   if (bUrl) abrirBarrio(bUrl.id); else if (!est.hoja && !est.movido) map.fitBounds(CIUDAD, margen());
+})();
+
+// ---------- Contador de visitas ----------
+// Suma una apertura al día y al mes en Abacus (gratis, sin cuenta). No usa cookies ni guarda nada en el
+// dispositivo. No cuenta recargas ni copias de prueba, y si el servicio no responde la página sigue igual.
+// Los números se ven en https://santidkk-adkx.github.io/rio-formosa/visitas/
+(() => {
+  if (location.hostname !== "santidkk-adkx.github.io" || navigator.webdriver) return;
+  if (performance.getEntriesByType?.("navigation")[0]?.type === "reload") return;
+  const dia = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); // hora argentina
+  for (const clave of [dia, dia.slice(0, 7)])
+    fetch(`https://abacus.jasoncameron.dev/hit/rio-formosa/mapa-${clave}`,
+      { mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true }).catch(() => {});
 })();
 </script>
 </body>
