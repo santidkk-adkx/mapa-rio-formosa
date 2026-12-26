@@ -35,11 +35,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--rio); outli
 .cabeza { position: fixed; z-index: 500; top: calc(10px + var(--arriba)); left: 12px; right: 12px;
   display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
 .cabeza::before { content: ""; position: fixed; z-index: -1; top: 0; left: 0; right: 0; height: 96px; background: linear-gradient(rgba(11, 20, 22, .88), transparent); }
-.creditos { position: absolute; right: 0; top: 48px; font-size: 10px; color: #c5d3d5; text-shadow: 0 0 3px #000; }
+.creditos { position: absolute; right: 0; top: 90px; font-size: 10px; color: #c5d3d5; text-shadow: 0 0 3px #000; }
 .marca { text-shadow: 0 1px 6px #000, 0 0 2px #000; }
 .marca h1 { margin: 0; font: 400 23px/1.05 ui-serif, Georgia, "Times New Roman", serif; }
 .marca p { margin: 3px 0 0; font-size: 12px; color: #d3e0e1; }
 .botones { display: flex; gap: 8px; pointer-events: auto; }
+.reportar { position: absolute; right: 0; top: 46px; min-height: 40px; padding: 0 14px; border: 1px solid var(--linea); border-radius: 12px; background: rgba(15, 29, 33, .92); color: #fff; font-weight: 600; font-size: 14px; pointer-events: auto; }
 .irPronostico { position: absolute; left: 0; top: 46px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 12px; pointer-events: auto;
   background: var(--sol); color: #1b1406; font-size: 14px; font-weight: 700; text-decoration: none; text-shadow: none; white-space: nowrap; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
 .irPronostico:focus-visible { outline: 2px solid var(--rio); outline-offset: 2px; }
@@ -117,7 +118,9 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
 .dato { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--linea); }
 .dato b { white-space: nowrap; font-weight: 600; }
-#buscar { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: rgba(255, 255, 255, .05); padding: 0 14px; font-size: 16px; }
+.campo { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; }
+.campo input { margin-top: 6px; font-weight: 400; }
+#buscar, .campo input { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: rgba(255, 255, 255, .05); padding: 0 14px; font-size: 16px; }
 .fila { width: 100%; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left;
   border: 0; border-top: 1px solid var(--linea); background: none; padding: 8px 0; }
 .fila small { color: var(--suave); white-space: nowrap; font-size: 13px; }
@@ -146,7 +149,11 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 .conf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .conf em { position: absolute; top: 40px; font: 700 11px/1 system-ui, sans-serif; white-space: nowrap; color: #fff; background: var(--conf); border-radius: 5px; padding: 3px 5px; box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
 .conf.video i { background: #fff; color: var(--conf); border: 2px dashed var(--conf); }
+.conf.gente i { background: #fff; color: #17333a; border-radius: 50% 50% 50% 5px; }
+.conf.gente em { background: #fff; color: #17333a; }
 .sin-carteles .conf em { display: none; }
+.reportando .leaflet-marker-pane { pointer-events: none; }
+.reporte.gente { border-color: var(--suave); background: rgba(255, 255, 255, .06); }
 .reporte { border: 1px solid var(--conf); border-radius: 12px; background: color-mix(in srgb, var(--conf) 16%, transparent); padding: 8px 12px; margin: 8px 0; }
 .reporte a { color: var(--rio); display: inline-flex; align-items: center; min-height: 36px; margin-right: 14px; }
 .linea { display: inline-block; width: 26px; height: 0; border-top: 4px solid var(--c); vertical-align: middle; margin-right: 8px; }
@@ -183,8 +190,8 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   .panel { right: auto; width: 344px; max-height: calc(100dvh - 76px); }
   .hoja, .con-barrio .hoja, .hoja.alta { left: auto; right: 8px; width: 320px; max-height: calc(100dvh - 68px); border-radius: 18px 18px 0 0; }
 }
-@media (max-width: 429px) { .marca h1 { font-size: 18px; white-space: nowrap; } .marca .ancho { display: none; } .creditos { top: 90px; } }
-@media (max-width: 349px) { .marca h1 { font-size: 16px; } }
+@media (max-width: 429px) { .marca h1 { font-size: 18px; white-space: nowrap; } .cabeza .ancho { display: none; } }
+@media (max-width: 349px) { .irPronostico { padding: 0 8px; } .reportar { padding: 0 10px; } .marca h1 { font-size: 16px; } }
 @media (min-width: 900px) {
   .panel { left: 16px; right: auto; bottom: 16px; width: 380px; }
   .hoja { left: auto; right: 16px; bottom: 16px; width: 380px; max-height: calc(100dvh - 90px); border: 1px solid var(--linea); border-radius: 18px; }
@@ -203,6 +210,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     <button class="redondo" id="btnGps" aria-label="Ir a mi ubicación"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
     <button class="redondo" id="btnOpciones" aria-label="Opciones del mapa"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8.5 12 14l9.500-5.500zM3 13l9 5.200L21 13"/></svg></button>
   </div>
+  <button class="reportar" id="btnReportar" hidden><span aria-hidden="true">+</span> Reportar<span class="ancho"> agua</span></button>
   <span class="creditos">© OpenStreetMap · FABDEM · Esri</span>
 </div>
 
@@ -253,6 +261,9 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 
   <h3>Lo confirmado por noticias</h3>
   <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. El ícono marca el barrio, no el área con agua, que las noticias no precisan. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. Un video de redes no cuenta como confirmación: si se carga alguno, sale aparte, con borde punteado y como sin confirmar. Un lugar que no es un barrio, como una avenida, puede cargarse a mano con un solo medio local si lo revisó el autor: en ese caso la ficha lo dice. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
+
+  <h3>Los reportes de vecinos</h3>
+  <p>Los globos blancos son reportes que manda la gente, con el punto que marcó en el mapa y, a veces, un enlace a una publicación. Antes de publicarse se revisan con ayuda de una inteligencia artificial, para sacar publicidad, insultos, datos personales y lo que no tiene que ver con el agua. <b>Esa revisión no comprueba que sea cierto</b>: por eso salen aparte, como sin confirmar, y no cambian lo que calcula el mapa. Se borran solos a los 4 días. Si querés que saque uno, escribime por el contacto de abajo.</p>
 
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
@@ -319,7 +330,7 @@ python 04_exportar_paquete_web.py</pre>
   <p class="chico">FABDEM se produce con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto en el marco de COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus no asumen ninguna responsabilidad por el uso de Copernicus WorldDEM-30.</p>
 
   <h2>Tu ubicación</h2>
-  <p>Si tocás el botón de ubicación, tu posición se usa solo en tu dispositivo para centrar el mapa. Este mapa no la guarda ni la envía, no usa cookies y no pide datos. Como cualquier página, al cargar el pronóstico o la imagen satelital tu navegador se conecta con GitHub y con Esri, que ven tu dirección IP. Esri ve también qué zona del mapa se pide. Además se cuenta cuántas veces se abre el mapa, con el servicio Abacus, que también ve tu dirección IP; no se le manda tu ubicación ni ningún otro dato.</p>
+  <p>Si tocás el botón de ubicación, tu posición se usa solo en tu dispositivo para centrar el mapa. Este mapa no la guarda ni la envía, no usa cookies y no pide datos. La única excepción es si decidís mandar un reporte: el punto que marques, lo que elijas y lo que escribas se guardan en un formulario de Google y, si se aprueba, se publican en el mapa. No se pide tu nombre ni tu correo. Como cualquier página, al cargar el pronóstico o la imagen satelital tu navegador se conecta con GitHub y con Esri, que ven tu dirección IP. Esri ve también qué zona del mapa se pide. Además se cuenta cuántas veces se abre el mapa, con el servicio Abacus, que también ve tu dirección IP; no se le manda tu ubicación ni ningún otro dato.</p>
 
   <h2>Contacto</h2>
   <p>Por consultas o correcciones, escribime en X: <a href="https://x.com/Santiago8spo" target="_blank" rel="noopener">@Santiago8spo</a>. No es un canal de emergencias.</p>
@@ -587,6 +598,99 @@ python 04_exportar_paquete_web.py</pre>
   }
   // La ficha se dibuja en varias hojas: el botón se atiende desde el contenedor
   $("cuerpo").addEventListener("click", e => { if (e.target.closest(".avisarRiberena")) abrirAviso(RIBERENA, [5, 6, 7, 8, 9]); });
+  // ---------- Reportes de vecinos ----------
+  // reportes_gente.json lo escribe la tarea programada después de revisar cada envío (validar_reportes_gente.py).
+  // interruptor_reportes.json se cambia a mano y se lee directo del repositorio, así corta en minutos:
+  // recibir = botones para mandar un reporte; mostrar = reportes ya publicados. Si no se puede leer, quedan apagados.
+  const URL_INTERRUPTOR = "https://raw.githubusercontent.com/santidkk-adkx/rio-formosa/main/mapa/interruptor_reportes.json";
+  const PASA = ["Hay agua en la calle", "Hay agua en casas", "El agua está cerca, todavía no entró", "Se rompió o filtra una defensa", "No anda una bomba o un desagüe", "El agua ya bajó"];
+  const REDES = ["instagram.com", "facebook.com", "fb.watch", "tiktok.com", "youtube.com", "youtu.be", "x.com", "twitter.com", "threads.net", "threads.com"];
+  const FORM_REPORTE = { url: "https://docs.google.com/forms/d/e/1FAIpQLSePwJM28NbbuaPlaPim04eDCMv3-pvz4QgcoSIqw1eGh8tK4A/viewform", punto: "entry.727389016", pasa: "entry.1094242620", enlace: "entry.779957883", comentario: "entry.734673861" };
+  const gGente = L.layerGroup().addTo(map), gReporte = L.layerGroup().addTo(map);
+  let gente = [], recibir = false;
+  function enlaceDeRed(t) {
+    try {
+      const u = new URL(t);
+      return u.protocol === "https:" && REDES.some(d => u.hostname === d || u.hostname.endsWith("." + d));
+    } catch (_) { return false; }
+  }
+  const fichaGente = r => `<div class="reporte gente"><b>${limpio(r.pasa)}</b>
+      <p class="chico">Reporte de un vecino del ${fechaCorta(r.fecha)}, sin confirmar.</p>${r.comentario ? `<p>“${limpio(r.comentario)}”</p>` : ""}
+      ${r.enlace ? `<a class="chico" href="${limpio(r.enlace)}" target="_blank" rel="noopener noreferrer nofollow">Ver la publicación</a>` : ""}</div>`;
+  async function cargarGente() {
+    const leer = async u => { const r = await fetch(u, { cache: "no-cache", signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+    let llave = {}, datos = { reportes: [] };
+    try { llave = await leer(URL_INTERRUPTOR); if (llave.mostrar === true) datos = await leer("reportes_gente.json"); } catch (_) { /* queda apagado */ }
+    recibir = llave.recibir === true;
+    $("btnReportar").hidden = !recibir;
+    gente = datos.reportes.filter(r => PASA.includes(r.pasa) && r.lat && r.lon && (Date.now() - new Date(r.fecha + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && (!r.enlace || enlaceDeRed(r.enlace)))
+      .map(r => { const ll = L.latLng(r.lat, r.lon); return { ...r, ll, b: barrios.find(x => contiene(x.f.geometry, ll)) }; });
+    gGente.clearLayers();
+    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: `Reporte de un vecino, sin confirmar: ${r.pasa}`, icon: L.divIcon({ className: "", html: `<span class="conf gente"><i>${DIBUJO[r.enlace ? "video" : "inundado"]}</i><em>Vecino, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
+      .on("click", () => {
+        est.barrio = null;
+        titulo(r.b ? r.b.nombre : "Reporte de un vecino");
+        $("cuerpo").innerHTML = fichaGente(r) + `<p class="chico">Cada reporte se revisa antes de publicarse, para sacar lo que no corresponde, pero nadie comprobó en el lugar que sea cierto. Se borra solo a los ${DIAS_VIGENCIA} días.</p>`;
+        abrirHoja("reportes");
+        map.fitBounds(r.ll.toBounds(1300), { ...margen(), maxZoom: 15 });
+      }).addTo(gGente));
+    if (est.hoja === "barrio") dibujarBarrio();
+  }
+  setInterval(cargarGente, 30 * 6e4);
+
+  // El vecino toca el punto en el mapa, completa acá y lo manda desde un formulario de Google ya cargado
+  const enElMapa = ll => ll.lat > -26.292 && ll.lat < -26.086 && ll.lng > -58.308 && ll.lng < -58.122; // igual que CIUDAD en validar_reportes.py
+  function ponerPunto(ll) {
+    if (!enElMapa(ll)) { $("puntoReporte").textContent = "Ese punto queda fuera del mapa. Tocá uno dentro de la ciudad."; return; }
+    const b = barrios.find(x => contiene(x.f.geometry, ll));
+    est.reporte = `${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}${b ? ` (${b.nombre})` : ""}`;
+    gReporte.clearLayers();
+    L.circleMarker(ll, { radius: 9, color: "#fff", weight: 3, fillColor: "#e02d1b", fillOpacity: 1 }).addTo(gReporte);
+    $("puntoReporte").innerHTML = `<b>Punto marcado${b ? ` en ${b.nombre}` : ""}.</b> Si no es ahí, tocá otro lugar del mapa.`;
+    revisarReporte();
+  }
+  function revisarReporte() {
+    const enlace = $("enlaceReporte").value.trim(), mal = enlace && !enlaceDeRed(enlace);
+    $("enlaceMal").hidden = !mal;
+    $("enviarReporte").disabled = !est.reporte || !document.querySelector("[name=pasa]:checked") || mal;
+  }
+  function abrirReportar(ll) {
+    est.barrio = est.punto = est.reporte = null;
+    gRuta.clearLayers(); gReporte.clearLayers();
+    titulo("Sumá tu reporte");
+    $("cuerpo").innerHTML = `
+      <p id="puntoReporte" aria-live="polite"><b>Tocá en el mapa el lugar exacto.</b> Podés acercarlo con dos dedos.</p>
+      <button class="enlace" id="gpsReporte">Usar mi ubicación</button>
+      <h3>¿Qué pasa ahí?</h3>
+      ${PASA.map(t => `<label class="op"><input type="radio" name="pasa" value="${t}" />${t}</label>`).join("")}
+      <label class="campo">Enlace a la publicación con el video (opcional)<input id="enlaceReporte" type="url" inputmode="url" placeholder="https://www.instagram.com/…" autocomplete="off" /></label>
+      <p class="chico" id="enlaceMal" hidden>El enlace tiene que empezar con https:// y ser de Instagram, Facebook, TikTok, YouTube, X o Threads.</p>
+      <label class="campo">Comentario (opcional)<input id="comentarioReporte" type="text" maxlength="200" autocomplete="off" /></label>
+      <button class="enlace lleno" id="enviarReporte" disabled>Seguir en el formulario</button>
+      <p class="chico" id="faltaEnviar" role="status"></p>
+      <p class="chico">Se abre un formulario de Google con todo cargado: ahí tocá Enviar. El punto y lo que escribas van a ser públicos, así que no pongas nombres ni teléfonos. Se revisa antes de publicarse, puede tardar unas horas y sale como reporte sin confirmar. No es un canal de emergencias: si hay peligro, llamá al 103.</p>`;
+    abrirHoja("reportar");
+    $("cuerpo").querySelectorAll("input").forEach(i => i.addEventListener("input", revisarReporte));
+    $("gpsReporte").addEventListener("click", () => {
+      const aviso = t => { if ($("puntoReporte")) $("puntoReporte").textContent = t; };
+      if (!navigator.geolocation) return aviso("Este navegador no permite usar la ubicación. Tocá el lugar en el mapa.");
+      navigator.geolocation.getCurrentPosition(p => {
+        if (est.hoja !== "reportar") return;
+        const yo = L.latLng(p.coords.latitude, p.coords.longitude);
+        ponerPunto(yo);
+        if (enElMapa(yo)) map.fitBounds(yo.toBounds(600), { ...margen(), maxZoom: 16 });
+      }, () => aviso("No se pudo obtener tu ubicación. Tocá el lugar en el mapa."), { enableHighAccuracy: true, timeout: 10000 });
+    });
+    $("enviarReporte").addEventListener("click", () => {
+      const q = new URLSearchParams({ usp: "pp_url", [FORM_REPORTE.punto]: est.reporte, [FORM_REPORTE.pasa]: document.querySelector("[name=pasa]:checked").value,
+        [FORM_REPORTE.enlace]: $("enlaceReporte").value.trim(), [FORM_REPORTE.comentario]: $("comentarioReporte").value.trim() });
+      open(`${FORM_REPORTE.url}?${q}`, "_blank", "noopener");
+      $("faltaEnviar").innerHTML = "<b>Falta un paso: tocá Enviar en el formulario que se abrió.</b>";
+    });
+    if (ll) { ponerPunto(ll); map.fitBounds(ll.toBounds(600), { ...margen(), maxZoom: 16 }); }
+  }
+  $("btnReportar").addEventListener("click", () => abrirReportar());
+
   function abrirReportes(solo) {
     est.barrio = null;
     titulo(solo ? solo.titulo : "Lo que se informó");
@@ -834,8 +938,11 @@ python 04_exportar_paquete_web.py</pre>
     document.body.classList.toggle("con-barrio", conNivel);
     pintarLugares();
     $("cuerpo").scrollTop = 0;
+    $("map").classList.toggle("reportando", cual === "reportar");
+    if (cual !== "reportar") gReporte.clearLayers();
   }
   function cerrarHoja() {
+    $("map").classList.remove("reportando"); gReporte.clearLayers();
     est.hoja = est.barrio = est.punto = est.lugar = null;
     $("hoja").hidden = true; $("panel").hidden = false;
     document.body.classList.remove("con-barrio");
@@ -876,6 +983,7 @@ python 04_exportar_paquete_web.py</pre>
   }
 
   function abrirBarrio(id, punto) {
+    if (est.hoja === "reportar" && punto) return ponerPunto(punto); // está marcando el lugar de un reporte
     est.barrio = id; est.punto = punto || null; est.detalle = false;
     abrirHoja("barrio");
     actualizar();
@@ -980,23 +1088,27 @@ python 04_exportar_paquete_web.py</pre>
     return s.mecanismo_ingreso + (cerca && cerca.x < 600 ? `, cerca de este punto débil: ${nombreDebil(cerca.d)}` : "");
   }
 
+  const botonReportar = () => recibir ? `<button class="enlace lleno sumarReporte">${est.punto ? "Reportar lo que pasa en este punto" : "¿Viste agua acá? Sumá tu reporte"}</button>` : "";
+  $("cuerpo").addEventListener("click", e => { if (e.target.closest(".sumarReporte")) abrirReportar(est.punto); });
+
   function dibujarBarrio() {
     if (!est.barrio) {
       titulo("Fuera de los barrios");
-      $("cuerpo").innerHTML = textoPunto() || `<p class="chico">No hay datos en este punto.</p>`;
+      $("cuerpo").innerHTML = (textoPunto() || `<p class="chico">No hay datos en este punto.</p>`) + botonReportar();
       return;
     }
     const b = porId[est.barrio], x = situacion(b.id), s = x.s, h = est.h / 100;
     titulo(b.nombre);
     const abierto = $("cuerpo").querySelector("details")?.open && est.detalle;
-    const conf = reportes.filter(r => r.b === b);
+    const conf = reportes.filter(r => r.b === b), vecinos = gente.filter(r => r.b === b);
     $("cuerpo").innerHTML = `
-      ${conf.map(fichaReporte).join("")}${conf.length ? "<h3>Lo que calcula el mapa (solo agua del río)</h3>" : ""}
+      ${conf.map(fichaReporte).join("")}${vecinos.map(fichaGente).join("")}${conf.length || vecinos.length ? "<h3>Lo que calcula el mapa (solo agua del río)</h3>" : ""}
       <p class="estado" style="--c:${x.c}">${x.txt}${x.clave === "parte" ? ` (~${Math.round(x.pct)} %)` : ""}</p>
       <div class="dato"><span>El río empezaría a entrar con</span><b>${rango(desde(s), hasta(s))}</b></div>
       ${est.serie.length && x.clave !== "mucha" ? `<div class="dato"><span>Según el pronóstico más probable</span><b>${cuandoLlega({ cm: s.h_inicio_p05 * 100 })}</b></div>` : ""}
       ${textoPunto()}
       ${x.clave !== "mucha" && est.esc !== "E0" && h >= s.h_bloqueo_pluvial ? `<p class="chico">Con esta altura la lluvia no sale sola. Puede haber agua por lluvia, lagunas o bombas paradas aunque el río no entre.</p>` : ""}
+      ${botonReportar()}
       <details ${abierto ? "open" : ""}><summary>Más detalles</summary>
         <div class="dato"><span>Medio barrio con agua</span><b>${rango(Math.min(s.h_50_bajo, s.h_50pct), Math.max(s.h_50_alto, s.h_50pct))}</b></div>
         ${grafico(b.id)}
@@ -1036,20 +1148,21 @@ python 04_exportar_paquete_web.py</pre>
     dibujarLista();
   });
 
-  const capas = { agua: capaAgua, calles: capaCalles, barrios: gBarrios, nombres: gNombres, defensas: gDefensas, avenidas: gAvenidas, debiles: gDebiles, confirmado: gConf };
+  const capas = { agua: capaAgua, calles: capaCalles, barrios: gBarrios, nombres: gNombres, defensas: gDefensas, avenidas: gAvenidas, debiles: gDebiles, confirmado: gConf, gente: gGente };
   $("btnOpciones").addEventListener("click", () => {
     titulo("Opciones del mapa");
     const radio = (n, v, t, si) => `<label class="op"><input type="radio" name="${n}" value="${v}" ${si ? "checked" : ""} />${t}</label>`;
     $("cuerpo").innerHTML = `
       <h3>Defensas</h3>${Object.entries(ESCENARIOS).map(([k, t]) => radio("esc", k, t, k === est.esc)).join("")}<p class="chico" id="cargaEsc" role="status"></p>
       <h3>Fondo</h3>${radio("base", "relieve", "Relieve", est.base === "relieve")}${radio("base", "satelite", "Satélite (con internet)", est.base === "satelite")}
-      <h3>Mostrar</h3>${[["agua", "Agua"], ["calles", "Calles"], ["barrios", "Límites de barrios"], ["nombres", "Nombres"], ["defensas", "Defensas y bombas"], ["avenidas", "Avenidas elevadas"], ["debiles", "Entradas de agua y puntos débiles"], ["confirmado", "Confirmado por noticias"]].map(([k, t]) => `<label class="op"><input type="checkbox" value="${k}" ${map.hasLayer(capas[k]) ? "checked" : ""} />${t}</label>`).join("")}
+      <h3>Mostrar</h3>${[["agua", "Agua"], ["calles", "Calles"], ["barrios", "Límites de barrios"], ["nombres", "Nombres"], ["defensas", "Defensas y bombas"], ["avenidas", "Avenidas elevadas"], ["debiles", "Entradas de agua y puntos débiles"], ["confirmado", "Confirmado por noticias"], ["gente", "Reportes de vecinos"]].map(([k, t]) => `<label class="op"><input type="checkbox" value="${k}" ${map.hasLayer(capas[k]) ? "checked" : ""} />${t}</label>`).join("")}
       <h3>Referencias</h3>
       <p class="chico"><span class="linea" style="--c:#f0b75e"></span>Terraplén con altura medida por láser</p>
       <p class="chico"><span class="linea punteada" style="--c:#f0b75e"></span>Terraplén con altura supuesta</p>
       <p class="chico"><span class="linea" style="--c:#c3a6ff"></span>Avenida más alta que lo que la rodea</p>
       <p class="chico"><span class="linea punteada" style="--c:#ff5a43"></span>Corte en la defensa</p>
       <p class="estado chico" style="--c:#ff6bb5">Confirmado por noticias (cuadrado rosa) o video sin confirmar (borde punteado)</p><br>
+      <p class="estado chico" style="--c:#fff">Reporte de un vecino, sin confirmar (globo blanco)</p><br>
       <p class="estado chico" style="--c:#e02d1b">Por acá entraría agua con la altura elegida</p><br>
       <p class="estado chico" style="--c:#ecd46a">Podría entrar: faltan menos de 40 cm</p><br>
       <p class="estado chico" style="--c:#5d6f74">Punto débil al que todavía no llega</p>
@@ -1154,6 +1267,7 @@ python 04_exportar_paquete_web.py</pre>
   ordenarNombres();
   capaCalles.addTo(map);
   cargarReportes();
+  cargarGente();
   await cargarPronostico();
   const iUrl = est.serie.findIndex(d => d.fecha === params.get("fecha"));
   if (iUrl > 0) { est.dia = iUrl; est.tocado = true; ponerModo("fecha"); }
