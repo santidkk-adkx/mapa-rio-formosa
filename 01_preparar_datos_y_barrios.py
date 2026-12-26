@@ -185,6 +185,38 @@ CONTORNO_FIJO = {
 }
 
 
+# Los planos municipales rotulan "Dr. R. Balbín" y "Facundo Quiroga" sobre la misma franja, al norte de la Circunvalación.
+# Un vecino avisó el 26/12/2026 que toda esa franja es Facundo Quiroga (antes se llamaba Balbín) y que el Ricardo Balbín
+# actual está cerca de la Circunvalación y Av. Néstor Kirchner. Hasta conocer sus límites, Ricardo Balbín no se publica.
+CIRCUNVALACION_NORTE = [(-58.1990, -26.1645), (-58.1969, -26.1622), (-58.1959, -26.1615), (-58.1944, -26.1607), (-58.1931, -26.1602),
+                        (-58.1902, -26.1590), (-58.1875, -26.15775), (-58.1860, -26.1572), (-58.1835, -26.1562)]
+
+
+def corregir_facundo_quiroga(fc: dict) -> None:
+    """Pasa a Facundo Quiroga la parte de "Ricardo Balbín" al norte de la Circunvalación y saca el resto."""
+    por_nombre = {f["properties"]["nombre"]: f for f in fc["features"]}
+    viejo, nuevo = por_nombre.get("Ricardo Balbín"), por_nombre["Facundo Quiroga"]
+    if viejo is None:
+        return
+
+    def a_utm(f):
+        return shapely.transform(sgeom.shape(f["geometry"]), lambda p: np.column_stack(to_utm.transform(p[:, 0], p[:, 1])))
+
+    eje = [to_utm.transform(x, y) for x, y in CIRCUNVALACION_NORTE]
+    norte = sgeom.Polygon(eje + [(eje[-1][0], eje[-1][1] + 3000.0), (eje[0][0], eje[0][1] + 3000.0)])
+    # +2 y -2 m: cierra las rendijas que dejó redondear las coordenadas
+    geom = unary_union([a_utm(viejo).intersection(norte), a_utm(nuevo)]).buffer(2.0, join_style="mitre").buffer(-2.0, join_style="mitre")
+    geom = unary_union([p for p in shapely.get_parts(geom) if p.area >= 5_000])
+    centro = geom.representative_point()
+    lon, lat = to_wgs.transform(centro.x, centro.y)
+    nuevo["properties"].update(area_ha=round(geom.area / 10_000.0, 2), label_lon=round(float(lon), 6), label_lat=round(float(lat), 6))
+    en_grados = shapely.transform(geom, lambda p: np.round(np.column_stack(to_wgs.transform(p[:, 0], p[:, 1])), 6))
+    nuevo["geometry"] = json.loads(json.dumps(sgeom.mapping(en_grados)))
+    fc["features"].remove(viejo)
+    for i, f in enumerate(fc["features"], start=1):
+        f["properties"]["id"] = i
+
+
 def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras) -> list:
     """Reparte manzanas enteras entre los barrios de una zona (no hay límites oficiales publicados).
 
@@ -608,9 +640,10 @@ def construir_capa_barrios_formosa():
     for idx, f in enumerate(features, start=1):
         f["properties"]["id"] = idx
 
+    fc = {"type": "FeatureCollection", "features": features}
+    corregir_facundo_quiroga(fc)
     print(f"  Total de barrios construidos: {len(features)}", flush=True)
 
-    fc = {"type": "FeatureCollection", "features": features}
     out_gj = DESTINO / "barrios_formosa_capital.geojson"
     out_gj.write_text(json.dumps(fc, ensure_ascii=False, indent=2), encoding="utf-8")
 
