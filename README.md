@@ -40,6 +40,12 @@ Las calles (OpenStreetMap) van dentro del archivo: las avenidas se ven siempre y
 
 Cada punto débil y cada barrio tienen un botón que abre un formulario de Google con el lugar y lo que pasa ya elegidos (`FORMULARIO` en la página). La ficha de la Av. Ribereña tiene otro, para decir cuánto le falta al agua o si ya pasó. Las opciones del formulario tienen que decir lo mismo que el mapa: si cambia el nombre de un punto débil o de un barrio, hay que cambiarlo también en el formulario.
 
+## Reportes de vecinos
+
+Quien mira el mapa puede marcar un punto, decir qué pasa y sumar el enlace a una publicación con video. Lo manda desde un formulario de Google (`FORM_REPORTE` en la página), que guarda todo en una planilla privada. Nada se publica solo: cada envío se revisa y los aprobados se escriben en `reportes_gente.json`, al lado de la página publicada. `python validar_reportes_gente.py RUTA/reportes_gente.json` controla lugar, fecha, enlace, repetidos y que no haya teléfonos ni correos. En el mapa salen como globos blancos, sin confirmar, y se borran a los 4 días.
+
+Se apagan con `interruptor_reportes.json`, en la misma carpeta de [rio-formosa](https://github.com/santidkk-adkx/rio-formosa/blob/main/mapa/interruptor_reportes.json): `recibir` en `false` saca los botones para mandar reportes y `mostrar` en `false` esconde los publicados. El mapa lo lee directo de la rama `main`, así que el cambio se ve en unos minutos. Si no lo puede leer, quedan apagados.
+
 ## Correrlo con Python
 
 El terreno ya corregido, las defensas y los barrios vienen en `datos/`, así que el cálculo se puede repetir sin descargar nada más:
