@@ -5,13 +5,13 @@
   "cauce": "Riacho Formosa",
   "lon": -58.172043,
   "lat": -26.155232,
-  "h_entrada": 7.05,
-  "ha": 1773,
+  "h_entrada": 6.86,
+  "ha": 1767,
   "barrios": [
    "Urbanización San Isidro",
    "El Porvenir",
-   "Facundo Quiroga",
    "La Floresta",
+   "Facundo Quiroga",
    "1º de Mayo",
    "Virgen de Itatí",
    "Namqom",
@@ -21,6 +21,7 @@
    "San Andrés II",
    "San Antonio",
    "Divino Niño Jesús",
+   "Nuestra Señora de Luján",
    "Ricardo Balbín"
   ]
  },
@@ -30,16 +31,26 @@
   "cauce": "Riacho Formosa",
   "lon": -58.156716,
   "lat": -26.160794,
-  "h_entrada": 7.05,
-  "ha": 894,
+  "h_entrada": 6.86,
+  "ha": 939,
   "barrios": [
    "Ribera San Agustín (Extramuros)",
    "El Palomar",
    "Urbanización San Isidro",
    "El Porvenir",
-   "Facundo Quiroga",
-   "La Floresta"
+   "La Floresta",
+   "Facundo Quiroga"
   ]
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Av. Doctor Esteban Maradona",
+  "cauce": "Canal",
+  "lon": -58.137862,
+  "lat": -26.14436,
+  "h_entrada": 7.15,
+  "ha": 8,
+  "barrios": []
  },
  {
   "tipo": "puente",
@@ -47,7 +58,7 @@
   "cauce": "Arroyo El Pucú",
   "lon": -58.220959,
   "lat": -26.200411,
-  "h_entrada": 7.46,
+  "h_entrada": 7.39,
   "ha": 136,
   "barrios": [
    "16 de Julio",
@@ -68,12 +79,24 @@
     -26.15498
    ]
   ],
-  "h_entrada": 9.76,
+  "h_entrada": 9.04,
   "ha": 11,
-  "lon": -58.174888,
-  "lat": -26.154687,
+  "lon": -58.174746,
+  "lat": -26.154644,
   "barrios": [
    "La Floresta"
+  ]
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Av. Néstor Kirchner",
+  "cauce": "Arroyo El Pucú",
+  "lon": -58.231732,
+  "lat": -26.194316,
+  "h_entrada": 9.62,
+  "ha": 34,
+  "barrios": [
+   "12 de Octubre"
   ]
  },
  {
@@ -101,8 +124,8 @@
     -26.16555
    ]
   ],
-  "h_entrada": 9.97,
-  "ha": 252,
+  "h_entrada": 9.77,
+  "ha": 297,
   "lon": -58.205226,
   "lat": -26.165605,
   "barrios": [
@@ -116,35 +139,13 @@
   ]
  },
  {
-  "tipo": "hueco",
-  "nombre": "San Juan Bautista – Parque Industrial",
-  "linea": [
-   [
-    -58.2108,
-    -26.2066
-   ],
-   [
-    -58.205945,
-    -26.214826
-   ]
-  ],
-  "h_entrada": 10.21,
-  "ha": 55,
-  "lon": -58.207273,
-  "lat": -26.212577,
-  "barrios": [
-   "Parque Tecnológico",
-   "Parque Industrial"
-  ]
- },
- {
-  "tipo": "puente",
-  "nombre": "Av. Néstor Kirchner",
-  "cauce": "Arroyo El Pucú",
-  "lon": -58.231732,
-  "lat": -26.194316,
-  "h_entrada": 10.23,
-  "ha": 7,
+  "tipo": "alcantarilla",
+  "nombre": "Av. Ana Elías de Cánepa",
+  "cauce": "Canal",
+  "lon": -58.147694,
+  "lat": -26.137504,
+  "h_entrada": 10.56,
+  "ha": 4,
   "barrios": []
  },
  {
@@ -153,7 +154,7 @@
   "cauce": "Riacho San Hilario",
   "lon": -58.265612,
   "lat": -26.264117,
-  "h_entrada": 10.78,
+  "h_entrada": 10.59,
   "ha": 7,
   "barrios": []
  },
@@ -163,19 +164,59 @@
   "cauce": "Canal",
   "lon": -58.240688,
   "lat": -26.105553,
-  "h_entrada": 10.86,
+  "h_entrada": 10.68,
   "ha": 12,
   "barrios": []
  },
  {
-  "tipo": "viaducto",
-  "nombre": "Av. Circunvalación (RN 11)",
-  "cauce": null,
-  "lon": -58.215191,
-  "lat": -26.189205,
-  "h_entrada": 11.94,
-  "ha": 6,
-  "barrios": []
+  "tipo": "sin confirmar",
+  "nombre": "Explanada del puerto de cargas",
+  "lon": -58.147785,
+  "lat": -26.199616,
+  "h_entrada": 11.1,
+  "ha": 479,
+  "barrios": [
+   "Bernardino Rivadavia (Lote 4)",
+   "San José Obrero",
+   "San Martín"
+  ]
+ },
+ {
+  "tipo": "avenida",
+  "nombre": "San Juan Bautista – Parque Industrial",
+  "linea": [
+   [
+    -58.2108,
+    -26.2066
+   ],
+   [
+    -58.20913,
+    -26.20614
+   ],
+   [
+    -58.2083,
+    -26.20819
+   ],
+   [
+    -58.20673,
+    -26.21219
+   ],
+   [
+    -58.20572,
+    -26.21483
+   ],
+   [
+    -58.205945,
+    -26.214826
+   ]
+  ],
+  "h_entrada": 11.5,
+  "ha": 61,
+  "lon": -58.206985,
+  "lat": -26.211541,
+  "barrios": [
+   "Parque Tecnológico"
+  ]
  },
  {
   "tipo": "hueco",
@@ -190,10 +231,70 @@
     -26.194981
    ]
   ],
-  "h_entrada": 11.96,
-  "ha": 7,
+  "h_entrada": 11.7,
+  "ha": 9,
   "lon": -58.172824,
   "lat": -26.195102,
+  "barrios": []
+ },
+ {
+  "tipo": "viaducto",
+  "nombre": "Av. Circunvalación (RN 11)",
+  "cauce": null,
+  "lon": -58.215191,
+  "lat": -26.189205,
+  "h_entrada": 11.76,
+  "ha": 6,
+  "barrios": []
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "Costanera, entre 9 de Julio y Zambrini",
+  "linea": [
+   [
+    -58.1567,
+    -26.1895
+   ],
+   [
+    -58.16,
+    -26.1885
+   ],
+   [
+    -58.1645,
+    -26.1845
+   ],
+   [
+    -58.166,
+    -26.18
+   ],
+   [
+    -58.166317,
+    -26.1754
+   ]
+  ],
+  "h_entrada": 12.08,
+  "ha": 6,
+  "lon": -58.16628,
+  "lat": -26.175942,
+  "barrios": []
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "La Floresta – San Juan",
+  "linea": [
+   [
+    -58.18542,
+    -26.15551
+   ],
+   [
+    -58.19503,
+    -26.16037
+   ]
+  ],
+  "h_entrada": 12.13,
+  "ha": 3,
+  "lon": -58.185682,
+  "lat": -26.155642,
   "barrios": []
  }
 ]

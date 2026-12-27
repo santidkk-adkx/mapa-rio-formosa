@@ -164,7 +164,7 @@ def exportar_avenidas() -> list[dict]:
     return salida
 
 
-def exportar_puntos_debiles() -> list[dict]:
+def exportar_puntos_debiles(auditoria: dict) -> list[dict]:
     """Solo los que alcanzan a algún barrio; de los puentes sobre un mismo cauce queda el que el río pasa primero."""
     salida, cauces = [], set()
     puntos = json.loads((DATOS / "puntos_debiles.json").read_text(encoding="utf-8"))
@@ -174,8 +174,12 @@ def exportar_puntos_debiles() -> list[dict]:
         if p.get("cauce"):
             cauces.add(p["cauce"])
         salida.append({k: p[k] for k in ("tipo", "nombre", "cauce", "lon", "lat", "h_entrada", "barrios") if p.get(k)})
-        if "linea" in p and len(p["linea"]) == 2:  # los más largos se marcan solo con el punto
+        if "linea" in p and (len(p["linea"]) == 2 or p["tipo"] == "avenida"):  # los más largos se marcan solo con el punto
             salida[-1]["linea"] = [[y, x] for x, y in p["linea"]]
+        if p["tipo"] == "sin confirmar":  # si está cerrado, el agua entraría recién con la altura supuesta para la defensa
+            perfil = auditoria["perfiles"][auditoria["paso_sin_confirmar"]["defensa"]]
+            h = altura_en_puerto(perfil["z_real_reconstruida"], perfil["lon"], perfil["lat"])
+            salida[-1]["h_cerrado"] = round(float(h[np.array(perfil["sin_confirmar"]) == 1].min()), 2)
     return salida
 
 
@@ -185,6 +189,11 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, auditoria: dict)
     En el escenario actual, un paso pegado a un punto débil es el mismo lugar: queda el punto débil."""
     def linea_utm(lon, lat):
         return sgeom.LineString(np.column_stack(to_utm.transform(lon, lat)))
+
+    def mismo(d, p, q):
+        lugar = linea_utm(*np.array(d["linea"])[:, ::-1].T) if "linea" in d else sgeom.Point(to_utm.transform(d["lon"], d["lat"]))
+        parecida = abs(d["h_entrada"] - p["h_entrada"]) < 0.6 or d["tipo"] == "sin confirmar" and p["tipo"] == "defensa"
+        return parecida and q.distance(lugar) < 250
 
     trazas = [(b["nombre"], linea_utm(auditoria["perfiles"][b["id"]]["lon"], auditoria["perfiles"][b["id"]]["lat"])) for b in auditoria["barreras"]]
     vias = []
@@ -198,8 +207,7 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, auditoria: dict)
         lista = []
         for p in pasos:
             q = sgeom.Point(to_utm.transform(p["lon"], p["lat"]))
-            debil = next((d for d in puntos_debiles if abs(d["h_entrada"] - p["h_entrada"]) < 0.6
-                          and q.distance(sgeom.Point(to_utm.transform(d["lon"], d["lat"]))) < 250), None) if esc == "E2" else None
+            debil = next((d for d in puntos_debiles if mismo(d, p, q)), None) if esc == "E2" else None
             if debil:
                 debil["barrios"] += [n for n in p["barrios"] if n not in debil["barrios"]]
                 continue
@@ -218,15 +226,16 @@ def exportar_defensas(auditoria: dict) -> dict:
     for b in auditoria["barreras"]:
         p = auditoria["perfiles"][b["id"]]
         h = altura_en_puerto(p["z_real_reconstruida"], p["lon"], p["lat"])
-        video = np.array(p.get("por_video", np.zeros(len(h), dtype=int)))
-        cortes = [0, *(np.flatnonzero(np.diff(np.array(p["medido"]) + 2 * video)) + 1).tolist(), len(h)]
+        video, paso = (np.array(p.get(k, np.zeros(len(h), dtype=int))) for k in ("por_video", "sin_confirmar"))
+        cortes = [0, *(np.flatnonzero(np.diff(np.array(p["medido"]) + 2 * video + 4 * paso)) + 1).tolist(), len(h)]
         for i, j in zip(cortes[:-1], cortes[1:]):
             j2 = min(j + 1, len(h))  # un punto en común, para que la línea no se corte
             if j2 - i > 1:
                 features.append({
                     "type": "Feature",
-                    "properties": {"tipo": "barrera", "nombre": b["nombre"], "altura_supuesta": not p["medido"][i], **({"por_video": True} if video[i] else {}),
-                                   "h_baja": round(float(h[i:j].min()), 1), "h_alta": round(float(h[i:j].max()), 1)},
+                    "properties": {"tipo": "barrera", "nombre": b["nombre"], "altura_supuesta": not p["medido"][i],
+                                   **({"por_video": True} if video[i] else {}), **({"sin_confirmar": True} if paso[i] else {}),
+                                   "h_baja": round(auditoria["paso_sin_confirmar"]["h_puerto"] if paso[i] else float(h[i:j].min()), 1), "h_alta": round(float(h[i:j].max()), 1)},
                     "geometry": {"type": "LineString", "coordinates": [[x, la] for x, la in zip(p["lon"][i:j2], p["lat"][i:j2])]},
                 })
     for e in auditoria["estaciones_bombeo"]:
@@ -281,7 +290,7 @@ def exportar_paquete():
     metricas = json.loads((DATOS / "metricas_barrios_escenarios.json").read_text(encoding="utf-8"))
     auditoria = json.loads((DATOS / "auditoria_defensas_ciudad.json").read_text(encoding="utf-8"))
 
-    avenidas, puntos_debiles, calles = exportar_avenidas(), exportar_puntos_debiles(), exportar_calles()
+    avenidas, puntos_debiles, calles = exportar_avenidas(), exportar_puntos_debiles(auditoria), exportar_calles()
     entradas = exportar_entradas(puntos_debiles, calles, auditoria)
 
     paquete = {

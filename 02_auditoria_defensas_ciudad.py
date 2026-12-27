@@ -33,19 +33,31 @@ from plano5 import a_utm, ejes_terraplenes
 DATOS = Path(__file__).resolve().parent / "datos"
 BBOX_LASER = (-58.25, -26.235, -58.13, -26.11)
 RANGO_ELIPSOIDAL_M = (61.4, 95.0)
-ONDULACION_GEOIDAL_SRVN16 = 17.423  # m (calibrada en Formosa Capital contra 974 segs planos + 28 pilares IGN)
+ONDULACION_GEOIDAL_SRVN16 = 17.611  # m: altura elipsoidal menos cota oficial en el punto NODAL 202 del IGN, en el centro de Formosa
+# Hasta el 27/12/2026 se usó 17,423, que deja todo lo medido con láser 19 cm alto. FABDEM y Copernicus se calibraron con ese valor
+AJUSTE_MODELOS_M = 17.423 - ONDULACION_GEOIDAL_SRVN16
 CERO_PUERTO_IGN = 47.30
 Y_PUERTO = 7103508.7  # norte UTM del hidrómetro
-# Donde no hay un cruce del láser cerca se supone esta altura: apenas menor que la oficial (59,00) y que casi todo
-# lo medido (59,2 a 59,8), porque puede haber un sector bajo que nadie vio.
-COTA_SUPUESTA_M = 58.85
+PENDIENTE_RIO_M_POR_KM = 0.0311
+# Donde no hay un cruce del láser cerca se supone esta altura del puerto: cuatro de cada cinco cruces dan eso o más
+ALTURA_SUPUESTA_M = 11.85
 ALCANCE_CRUCE_M = 800.0             # largo de defensa que representa cada cruce del láser
 # El plano dibuja un terraplén en Zambrini, pero el láser de 2019 mide ahí el borde del terreno natural, sin coronamiento
-SIN_CORONAMIENTO = {"B11_Zambrini": 57.90}
+SIN_CORONAMIENTO = {"B11_Zambrini": 57.71}
+# Cruces que no miden el coronamiento, revisados de a uno sobre la imagen aérea (metros desde el inicio de la traza)
+CRUCES_DESCARTADOS = {
+    "B2_B1_Rivadavia": (6143, 6374),  # explanada y calle del puerto de cargas (ver PASO_SIN_CONFIRMAR)
+    "B12_Parque_Industrial": (831,),  # la pasada mide el terreno de al lado
+    "B9_B10_San_Agustin": (1475,),    # ídem
+}
+# La traza cruza la explanada del puerto de cargas. El láser la midió en 2021, 2023 y febrero de 2026 entre 11,0 y 11,3 m del
+# puerto, casi un metro menos que el terraplén de los dos lados. No hay medición ni imagen que muestre si hoy está cerrada: el
+# perfil lleva la altura del terraplén y el paso 03 repite la mitad de las corridas del ensamble con la explanada abierta.
+PASO_SIN_CONFIRMAR = {"defensa": "B2_B1_Rivadavia", "nombre": "Explanada del puerto de cargas", "desde_m": 6093.0, "hasta_m": 6473.0, "h_puerto": 11.1}
 # Av. Ribereña al norte del puente del riacho: ningún cruce del láser. En el video del 23/12/2026 a las 13 el agua está a
 # 20 a 50 cm de la calzada con 9,48 m en el puerto, así que el agua la pasaría con unos 9,9 m. Vale para la defensa y para la avenida (02b)
 ALTURA_POR_VIDEO = {"B10_Camino_Norte": (9.9, (-58.1568, -26.1608, -58.1535, -26.1544))}  # m en el puerto, recuadro (lon/lat)
-CORONAMIENTO_M = (56.5, 60.6)       # más bajo no es un terraplén; más alto son techos y copas
+CORONAMIENTO_M = (56.3, 60.4)       # más bajo no es un terraplén; más alto son techos y copas
 HEADERS = {"User-Agent": "Mozilla/5.0 EstudioHidricoFormosaCiudad/1.0"}
 
 to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32721", always_xy=True)
@@ -145,6 +157,11 @@ def leer_fotones() -> pd.DataFrame:
     return df
 
 
+def cota_ign(h_puerto, y_utm):
+    """Metros IGN a los que llega el río en cada punto con esa altura en el puerto."""
+    return CERO_PUERTO_IGN + h_puerto + PENDIENTE_RIO_M_POR_KM * (np.asarray(y_utm) - Y_PUERTO) / 1000.0
+
+
 def cota_por_video(tid: str, lon, lat) -> np.ndarray:
     """Metros IGN de los puntos cuya altura sale de un video; vacío en los demás."""
     z = np.full(len(lon), np.nan)
@@ -152,7 +169,7 @@ def cota_por_video(tid: str, lon, lat) -> np.ndarray:
         h, (lon0, lat0, lon1, lat1) = ALTURA_POR_VIDEO[tid]
         lon, lat = np.asarray(lon), np.asarray(lat)
         dentro = (lon > lon0) & (lon < lon1) & (lat > lat0) & (lat < lat1)
-        z_rio = CERO_PUERTO_IGN + h + 0.0311 * (np.asarray(to_utm.transform(lon, lat)[1]) - Y_PUERTO) / 1000.0
+        z_rio = cota_ign(h, to_utm.transform(lon, lat)[1])
         z[dentro] = z_rio[dentro]
     return z
 
@@ -161,7 +178,7 @@ def cruces_laser(ln: sgeom.LineString, fotones: pd.DataFrame) -> list[tuple[floa
     """Altura del coronamiento donde lo cruza el láser: (distancia desde el inicio, metros IGN, pasadas).
 
     En cada cruce se mide el suelo cada 5 m y se toma lo más alto a menos de 14 m del eje. Se descarta si no sobresale
-    de los costados ni llega a 58 m: el láser muchas veces pierde los fotones justo en un terraplén angosto."""
+    de los costados ni llega a 57,8 m: el láser muchas veces pierde los fotones justo en un terraplén angosto."""
     x0, y0, x1, y1 = ln.buffer(45).bounds
     q = fotones[fotones.e_utm.between(x0, x1) & fotones.n_utm.between(y0, y1)]
     puntos = shapely.points(q.e_utm, q.n_utm)
@@ -180,7 +197,7 @@ def cruces_laser(ln: sgeom.LineString, fotones: pd.DataFrame) -> list[tuple[floa
                     suelo.append((np.median(z[candidatos[0]:candidatos[0] + juntos[candidatos[0]]]), w.d.min()))
             eje = [z for z, d in suelo if d < 14 and z <= CORONAMIENTO_M[1]]
             lados = [z for z, d in suelo if d > 22]
-            if eje and max(eje) >= CORONAMIENTO_M[0] and (max(eje) >= 58.0 or lados and max(eje) >= min(lados) + 1.0):
+            if eje and max(eje) >= CORONAMIENTO_M[0] and (max(eje) >= 57.8 or lados and max(eje) >= min(lados) + 1.0):
                 crudos.append((float(u.s[u.d.idxmin()]), float(max(eje))))
     # Pasadas a menos de 60 m entre sí miden lo mismo
     juntas: list[list[tuple[float, float]]] = []
@@ -192,26 +209,31 @@ def cruces_laser(ln: sgeom.LineString, fotones: pd.DataFrame) -> list[tuple[floa
     return [(float(np.median([c[0] for c in g])), round(float(np.median([c[1] for c in g])), 2), len(g)) for g in juntas]
 
 
-def perfil_defensa(linea_wgs: list[tuple[float, float]], fotones: pd.DataFrame, cota_fija: float | None = None, paso_m: float = 20.0) -> dict:
-    """Altura del coronamiento cada 20 m: láser entre cruces cercanos y, lejos de ellos, la cota supuesta."""
+def perfil_defensa(tid: str, linea_wgs: list[tuple[float, float]], fotones: pd.DataFrame, paso_m: float = 20.0) -> dict:
+    """Altura del coronamiento cada 20 m: láser entre cruces cercanos y, lejos de ellos, la altura supuesta."""
     ln = sgeom.LineString([to_utm.transform(x, y) for x, y in linea_wgs])
     d = np.linspace(0.0, ln.length, max(2, int(ln.length // paso_m) + 1))
     puntos = shapely.line_interpolate_point(ln, d)
     lon, lat = to_wgs.transform(shapely.get_x(puntos), shapely.get_y(puntos))
-    cruces = cruces_laser(ln, fotones)
-    z, medido = np.full(len(d), COTA_SUPUESTA_M), np.zeros(len(d), dtype=bool)
+    cruces = [c for c in cruces_laser(ln, fotones) if all(abs(c[0] - s) > 40 for s in CRUCES_DESCARTADOS.get(tid, ()))]
+    z, medido = cota_ign(ALTURA_SUPUESTA_M, shapely.get_y(puntos)), np.zeros(len(d), dtype=bool)
     if cruces:
         s, alturas = np.array([c[0] for c in cruces]), np.array([c[1] for c in cruces])
         medido = np.abs(d[:, None] - s[None]).min(axis=1) <= ALCANCE_CRUCE_M
         z = np.where(medido, np.interp(d, s, alturas), z)
-    if cota_fija is not None:
-        z[:], medido[:] = cota_fija, True
+    if tid in SIN_CORONAMIENTO:
+        z[:], medido[:] = SIN_CORONAMIENTO[tid], True
+    sin_confirmar = np.zeros(len(d), dtype=bool)
+    if tid == PASO_SIN_CONFIRMAR["defensa"]:
+        sin_confirmar = (d >= PASO_SIN_CONFIRMAR["desde_m"]) & (d <= PASO_SIN_CONFIRMAR["hasta_m"])
+        medido &= ~sin_confirmar
     return {
         "longitud_m": round(float(ln.length), 1),
         "lon": np.round(lon, 6).tolist(),
         "lat": np.round(lat, 6).tolist(),
         "z_real_reconstruida": np.round(z, 2).tolist(),
         "medido": medido.astype(int).tolist(),
+        **({"sin_confirmar": sin_confirmar.astype(int).tolist()} if sin_confirmar.any() else {}),
         "cruces_laser": [{"a_m": round(c[0]), "z": c[1], "pasadas": c[2]} for c in cruces],
         "cresta_real_p25_m": round(float(np.percentile(z, 25)), 2),
         "cresta_real_mediana_m": round(float(np.median(z)), 2),
@@ -283,7 +305,6 @@ def armar_trazas(osm: dict) -> dict:
         "B4_San_Juan_Bautista": ("Defensa B4 San Juan Bautista", "Sudoeste", imagen["B4_San_Juan_Bautista"]),
         "B12_Parque_Industrial": ("Defensa B12 Parque Industrial", "Sur", parte(b12, extremo(-58.2059, -26.2148), siam[0])),
         "B3_Laguna_Siam": ("Defensa B3 Laguna Siam", "Sur", siam + parte(villa_hermosa, siam[-1], extremo(-58.1757, -26.1953))),
-        "B3_Santa_Rosa": ("Defensa interior Santa Rosa", "Sur", list(eje(-58.1873, -26.1992).coords)),
         "B2_B1_Rivadavia": ("Defensa B2 San José Obrero – B1 Bernardino Rivadavia", "Sudeste",
                             parte(b1_b2, extremo(-58.1705, -26.195), rivadavia_sur[0]) + rivadavia_sur + rivadavia_este
                             + rivadavia_norte + imagen["B1_norte"]),
@@ -312,7 +333,7 @@ def analizar_todas_las_defensas():
 
     resumen_tramos, perfiles_ciudad = [], {}
     for tid, info in tramos.items():
-        res = perfil_defensa(info["coords"], df_laser, SIN_CORONAMIENTO.get(tid))
+        res = perfil_defensa(tid, info["coords"], df_laser)
         z_video = cota_por_video(tid, res["lon"], res["lat"])
         con_video = ~np.isnan(z_video)
         if con_video.any():
@@ -321,9 +342,9 @@ def analizar_todas_las_defensas():
                        cresta_minima_m=round(float(z.min()), 2), cresta_real_p25_m=round(float(np.percentile(z, 25)), 2),
                        cresta_real_mediana_m=round(float(np.median(z)), 2))
         # Altura del puerto a la que el agua la pasa, con la pendiente del río (3,11 cm por km hacia el norte)
-        dz_remanso = 0.0311 * (float(np.mean(to_utm.transform(res["lon"], res["lat"])[1])) - Y_PUERTO) / 1000.0
+        dz_remanso = PENDIENTE_RIO_M_POR_KM * (float(np.mean(to_utm.transform(res["lon"], res["lat"])[1])) - Y_PUERTO) / 1000.0
         al_puerto = [round(res[k] - CERO_PUERTO_IGN - dz_remanso, 2) for k in ("cresta_minima_m", "cresta_real_p25_m", "cresta_real_mediana_m")]
-        perfiles_ciudad[tid] = {k: res[k] for k in ("lon", "lat", "z_real_reconstruida", "medido", "por_video", "cruces_laser") if k in res}
+        perfiles_ciudad[tid] = {k: res[k] for k in ("lon", "lat", "z_real_reconstruida", "medido", "por_video", "sin_confirmar", "cruces_laser") if k in res}
         resumen_tramos.append({
             "id": tid,
             "nombre": info["nombre"],
@@ -363,7 +384,8 @@ def analizar_todas_las_defensas():
     # Guardar JSON, CSV y GeoJSON para el motor hidráulico y la aplicación web
     out_json = DATOS / "auditoria_defensas_ciudad.json"
     out_json.write_text(
-        json.dumps({"barreras": resumen_tramos, "estaciones_bombeo": estaciones_bombeo, "perfiles": perfiles_ciudad}, ensure_ascii=False, indent=2),
+        json.dumps({"barreras": resumen_tramos, "estaciones_bombeo": estaciones_bombeo, "perfiles": perfiles_ciudad,
+                    "paso_sin_confirmar": PASO_SIN_CONFIRMAR}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     pd.DataFrame(resumen_tramos).to_csv(DATOS / "auditoria_defensas_ciudad.csv", index=False, encoding="utf-8")

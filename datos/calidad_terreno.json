@@ -4,7 +4,7 @@
    "sesgo_m": 0.04,
    "rmse_m": 0.85,
    "sigma_robusto_m": 0.5,
-   "n": 46500
+   "n": 46526
   },
   "barrios": {
    "sesgo_m": 0.3,
@@ -23,40 +23,60 @@
   "suelo": {
    "sesgo_m": -0.01,
    "rmse_m": 0.68,
-   "sigma_robusto_m": 0.4,
-   "n": 46500
+   "sigma_robusto_m": 0.38,
+   "n": 46526
   },
   "barrios": {
-   "sesgo_m": -0.1,
-   "rmse_m": 0.83,
-   "sigma_robusto_m": 0.47,
+   "sesgo_m": -0.08,
+   "rmse_m": 0.82,
+   "sigma_robusto_m": 0.45,
    "n": 9944
   },
   "avenidas": {
-   "sesgo_m": -0.13,
-   "rmse_m": 0.73,
-   "sigma_robusto_m": 0.42,
+   "sesgo_m": -0.11,
+   "rmse_m": 0.72,
+   "sigma_robusto_m": 0.4,
    "n": 1664
   }
  },
  "cerca_del_laser": {
   "suelo": {
-   "sesgo_m": -0.02,
-   "rmse_m": 0.6,
-   "sigma_robusto_m": 0.26,
-   "n": 46500
+   "sesgo_m": -0.0,
+   "rmse_m": 0.59,
+   "sigma_robusto_m": 0.22,
+   "n": 46526
   },
   "barrios": {
-   "sesgo_m": -0.07,
-   "rmse_m": 0.74,
-   "sigma_robusto_m": 0.34,
+   "sesgo_m": -0.02,
+   "rmse_m": 0.72,
+   "sigma_robusto_m": 0.27,
    "n": 9944
   },
   "avenidas": {
-   "sesgo_m": -0.09,
-   "rmse_m": 0.59,
-   "sigma_robusto_m": 0.29,
+   "sesgo_m": -0.02,
+   "rmse_m": 0.56,
+   "sigma_robusto_m": 0.27,
    "n": 1664
+  }
+ },
+ "a_menos_de_60_m": {
+  "suelo": {
+   "sesgo_m": -0.0,
+   "rmse_m": 0.56,
+   "sigma_robusto_m": 0.2,
+   "n": 42057
+  },
+  "barrios": {
+   "sesgo_m": -0.02,
+   "rmse_m": 0.68,
+   "sigma_robusto_m": 0.26,
+   "n": 8855
+  },
+  "avenidas": {
+   "sesgo_m": -0.01,
+   "rmse_m": 0.51,
+   "sigma_robusto_m": 0.25,
+   "n": 1487
   }
  },
  "pasadas": 140,
