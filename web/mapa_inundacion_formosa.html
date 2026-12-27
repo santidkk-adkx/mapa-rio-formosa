@@ -263,7 +263,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <p>Lo rosa no es un cálculo: son barrios con agua y puntos críticos que publicaron <b>al menos dos medios locales distintos, o un organismo oficial</b>. El ícono marca el barrio, no el área con agua, que las noticias no precisan. Cada uno lleva fecha, enlaces y, si las hay, las versiones que no coinciden. Un video de redes no cuenta como confirmación: si se carga alguno, sale aparte, con borde punteado y como sin confirmar. Un lugar que no es un barrio, como una avenida, puede cargarse a mano con un solo medio local si lo revisó el autor: en ese caso la ficha lo dice. Se saca a los 4 días sin noticias nuevas, lo que no quiere decir que el agua se haya ido. Lo busca y resume un programa de inteligencia artificial, así que puede haber errores o demoras: abrí la nota original.</p>
 
   <h3>Los reportes de vecinos</h3>
-  <p>Los globos blancos son reportes que manda la gente, con el punto que marcó en el mapa y, a veces, un enlace a una publicación. Antes de publicarse se revisan con ayuda de una inteligencia artificial, para sacar publicidad, insultos, datos personales y lo que no tiene que ver con el agua. <b>Esa revisión no comprueba que sea cierto</b>: por eso salen aparte, como sin confirmar, y no cambian lo que calcula el mapa. Se borran solos a los 4 días. Si querés que saque uno, escribime por el contacto de abajo.</p>
+  <p>Los globos blancos son reportes que manda la gente, con el punto que marcó en el mapa y, a veces, un enlace a una publicación. Antes de publicarse se revisan con ayuda de una inteligencia artificial, para sacar publicidad, insultos, datos personales y lo que no tiene que ver con el agua. <b>Esa revisión no comprueba que sea cierto</b>. Un aviso de rotura o filtración en una defensa se publica solo si hay otra fuente que diga lo mismo, y nunca como confirmado. Por eso salen aparte, como sin confirmar, y no cambian lo que calcula el mapa. Se borran solos a los 4 días. Si querés que saque uno, escribime por el contacto de abajo.</p>
 
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
@@ -333,7 +333,7 @@ python 04_exportar_paquete_web.py</pre>
   <p>Si tocás el botón de ubicación, tu posición se usa solo en tu dispositivo para centrar el mapa. Este mapa no la guarda ni la envía, no usa cookies y no pide datos. La única excepción es si decidís mandar un reporte: el punto que marques, lo que elijas y lo que escribas se guardan en un formulario de Google y, si se aprueba, se publican en el mapa. No se pide tu nombre ni tu correo. Como cualquier página, al cargar el pronóstico o la imagen satelital tu navegador se conecta con GitHub y con Esri, que ven tu dirección IP. Esri ve también qué zona del mapa se pide. Además se cuenta cuántas veces se abre el mapa, con el servicio Abacus, que también ve tu dirección IP; no se le manda tu ubicación ni ningún otro dato.</p>
 
   <h2>Correcciones y descargos</h2>
-  <p>Si un dato está mal, o si un vecino, una institución o un organismo quiere dar su versión, escribime en X: <a href="https://x.com/Santiago8spo" target="_blank" rel="noopener">@Santiago8spo</a>. Mandá el dato con su fuente. Lo reviso y, si corresponde, lo corrijo o publico la aclaración con su fecha. No es un canal de emergencias.</p>
+  <p>Si un dato está mal, o si un vecino, una institución o un organismo quiere dar su versión, escribime por Instagram: <a href="https://www.instagram.com/rioformosahoy/" target="_blank" rel="noopener">@rioformosahoy</a>. Mandá el dato con su fuente. Lo reviso y, si corresponde, lo corrijo o publico la aclaración con su fecha. No es un canal de emergencias.</p>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
@@ -614,8 +614,11 @@ python 04_exportar_paquete_web.py</pre>
       return u.protocol === "https:" && REDES.some(d => u.hostname === d || u.hostname.endsWith("." + d));
     } catch (_) { return false; }
   }
-  const fichaGente = r => `<div class="reporte gente"><b>${limpio(r.pasa)}</b>
-      <p class="chico">Reporte de un vecino del ${fechaCorta(r.fecha)}, sin confirmar.</p>${r.comentario ? `<p>“${limpio(r.comentario)}”</p>` : ""}
+  // Una rotura no se da por hecha con el aviso de un vecino: en el mapa va con otras palabras que en el formulario
+  const ROTURA = "Se rompió o filtra una defensa";
+  const loQuePasa = r => r.pasa === ROTURA ? "Posible filtración en una defensa, sin confirmación oficial" : r.pasa;
+  const fichaGente = r => `<div class="reporte gente"><b>${limpio(loQuePasa(r))}</b>
+      <p class="chico">Reporte de un vecino del ${fechaCorta(r.fecha)}, sin confirmar.${r.pasa === ROTURA ? " Para saber qué pasa ahí, consultá a Defensa Civil (103)." : ""}</p>${r.comentario ? `<p>“${limpio(r.comentario)}”</p>` : ""}
       ${r.enlace ? `<a class="chico" href="${limpio(r.enlace)}" target="_blank" rel="noopener noreferrer nofollow">Ver la publicación</a>` : ""}</div>`;
   async function cargarGente() {
     const leer = async u => { const r = await fetch(u, { cache: "no-cache", signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
@@ -626,7 +629,7 @@ python 04_exportar_paquete_web.py</pre>
     gente = datos.reportes.filter(r => PASA.includes(r.pasa) && r.lat && r.lon && (Date.now() - new Date(r.fecha + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && (!r.enlace || enlaceDeRed(r.enlace)))
       .map(r => { const ll = L.latLng(r.lat, r.lon); return { ...r, ll, b: barrios.find(x => contiene(x.f.geometry, ll)) }; });
     gGente.clearLayers();
-    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: `Reporte de un vecino, sin confirmar: ${r.pasa}`, icon: L.divIcon({ className: "", html: `<span class="conf gente"><i>${DIBUJO[r.enlace ? "video" : "inundado"]}</i><em>Vecino, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
+    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: `Reporte de un vecino, sin confirmar: ${loQuePasa(r)}`, icon: L.divIcon({ className: "", html: `<span class="conf gente"><i>${DIBUJO[r.enlace ? "video" : "inundado"]}</i><em>Vecino, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
       .on("click", () => {
         est.barrio = null;
         titulo(r.b ? r.b.nombre : "Reporte de un vecino");
@@ -722,6 +725,9 @@ python 04_exportar_paquete_web.py</pre>
   }
   $("btnConf").addEventListener("click", () => abrirReportes());
   setInterval(cargarReportes, 30 * 6e4);
+
+  // Después de una semana casi no hay antecedentes en esta crecida: esos días se muestran, pero avisando
+  const INCIERTO = 7, incierto = d => est.serie.indexOf(d) > INCIERTO;
 
   // Primer día del pronóstico en que el río llega a esa altura
   const llega = cm => est.serie.find(d => d.cm >= cm);
@@ -853,7 +859,7 @@ python 04_exportar_paquete_web.py</pre>
     pintarAgua();
     $("cifra").textContent = m(est.h / 100);
     $("dia").textContent = d ? (d.medida && !d.viejo ? `Hoy, ${fechaLarga(d.fecha)}` : fechaLarga(d.fecha)) : "Otra altura";
-    $("tipo").textContent = d ? (!d.medida ? ", pronóstico" : d.viejo ? ", último dato" : "") : est.sinDato ? ", sin pronóstico" : "";
+    $("tipo").textContent = d ? (!d.medida ? incierto(d) ? ", muy incierto" : ", pronóstico" : d.viejo ? ", último dato" : "") : est.sinDato ? ", sin pronóstico" : "";
     $("nivel").value = porFecha ? est.dia : est.h;
     $("nivel").setAttribute("aria-valuetext", `${d ? fechaLarga(d.fecha) + ", " : ""}${m(est.h / 100)} metros`);
     $("origen").innerHTML = textoNivel();
@@ -1033,7 +1039,7 @@ python 04_exportar_paquete_web.py</pre>
   }
   const cuandoLlega = q => {
     const d = llega(q.cm);
-    return !est.serie.length ? "" : !d ? "No llega en estos 14 días" : d === est.serie[0] ? "Ya está a esa altura" : fechaLarga(d.fecha);
+    return !est.serie.length ? "" : !d ? "No llega en estos 14 días" : d === est.serie[0] ? "Ya está a esa altura" : `Hacia el ${fechaLarga(d.fecha)}${incierto(d) ? ", muy incierto" : ""}`;
   };
   function dibujarLugar() {
     const q = est.lugar, e = estadoLugar(q), b = q.barrios;
