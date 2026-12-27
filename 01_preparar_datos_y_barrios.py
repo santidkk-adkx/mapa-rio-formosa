@@ -187,9 +187,11 @@ CONTORNO_FIJO = {
 
 # Los planos municipales rotulan "Dr. R. Balbín" y "Facundo Quiroga" sobre la misma franja, al norte de la Circunvalación.
 # Un vecino avisó el 26/12/2026 que toda esa franja es Facundo Quiroga (antes se llamaba Balbín) y que el Ricardo Balbín
-# actual está cerca de la Circunvalación y Av. Néstor Kirchner. Hasta conocer sus límites, Ricardo Balbín no se publica.
+# actual está cerca de la Circunvalación y Av. Néstor Kirchner. El plano que publicó GEOFOR (Asociación de Geógrafos de
+# Formosa) ese día ubica a Ricardo Balbín en la punta este de la franja; el corte es la calle Madariaga.
 CIRCUNVALACION_NORTE = [(-58.1990, -26.1645), (-58.1969, -26.1622), (-58.1959, -26.1615), (-58.1944, -26.1607), (-58.1931, -26.1602),
                         (-58.1902, -26.1590), (-58.1875, -26.15775), (-58.1860, -26.1572), (-58.1835, -26.1562)]
+MADARIAGA = [(-58.18903, -26.15531), (-58.18804, -26.15774)]
 
 
 def corregir_facundo_quiroga(fc: dict) -> None:
@@ -213,6 +215,29 @@ def corregir_facundo_quiroga(fc: dict) -> None:
     en_grados = shapely.transform(geom, lambda p: np.round(np.column_stack(to_wgs.transform(p[:, 0], p[:, 1])), 6))
     nuevo["geometry"] = json.loads(json.dumps(sgeom.mapping(en_grados)))
     fc["features"].remove(viejo)
+    for i, f in enumerate(fc["features"], start=1):
+        f["properties"]["id"] = i
+
+
+def separar_ricardo_balbin(fc: dict) -> None:
+    """Separa de Facundo Quiroga las manzanas al este de la calle Madariaga, que son Ricardo Balbín."""
+    entero = next(f for f in fc["features"] if f["properties"]["nombre"] == "Facundo Quiroga")
+    geom = shapely.transform(sgeom.shape(entero["geometry"]), lambda p: np.column_stack(to_utm.transform(p[:, 0], p[:, 1])))
+    (x0, y0), (x1, y1) = (to_utm.transform(*p) for p in MADARIAGA)
+    dx, dy = x1 - x0, y1 - y0  # la calle, prolongada para los dos lados
+    a, b = (x0 - dx, y0 - dy), (x1 + dx, y1 + dy)
+    este = sgeom.Polygon([a, b, (b[0] + 2000.0, b[1]), (a[0] + 2000.0, a[1])])
+
+    balbin = json.loads(json.dumps(entero))
+    balbin["properties"].update(nombre="Ricardo Balbín", fuente="Plano de GEOFOR (26/12/2026) + calles de OSM")
+    for f, parte in ((entero, geom.difference(este)), (balbin, geom.intersection(este))):
+        centro = parte.representative_point()
+        lon, lat = to_wgs.transform(centro.x, centro.y)
+        f["properties"].update(area_ha=round(parte.area / 10_000.0, 2), label_lon=round(float(lon), 6), label_lat=round(float(lat), 6))
+        en_grados = shapely.transform(parte, lambda p: np.round(np.column_stack(to_wgs.transform(p[:, 0], p[:, 1])), 6))
+        f["geometry"] = json.loads(json.dumps(sgeom.mapping(en_grados)))
+    fc["features"].append(balbin)
+    fc["features"].sort(key=lambda f: (f["properties"]["sector"], f["properties"]["nombre"]))
     for i, f in enumerate(fc["features"], start=1):
         f["properties"]["id"] = i
 
@@ -642,6 +667,7 @@ def construir_capa_barrios_formosa():
 
     fc = {"type": "FeatureCollection", "features": features}
     corregir_facundo_quiroga(fc)
+    separar_ricardo_balbin(fc)
     print(f"  Total de barrios construidos: {len(features)}", flush=True)
 
     out_gj = DESTINO / "barrios_formosa_capital.geojson"
