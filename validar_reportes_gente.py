@@ -19,6 +19,7 @@ PASA = {  # igual que en la página y en el formulario
     "Hay agua en la calle", "Hay agua en casas", "El agua está cerca, todavía no entró",
     "Se rompió o filtra una defensa", "No anda una bomba o un desagüe", "El agua ya bajó",
 }
+SIN_AGUA = "Dicen que acá no hay agua"  # no está en el formulario: se carga a mano
 REDES = ("instagram.com", "facebook.com", "fb.watch", "tiktok.com", "youtube.com", "youtu.be", "x.com", "twitter.com", "threads.net", "threads.com")
 CAMPOS = {"lat", "lon", "pasa", "fecha", "comentario", "enlace"}
 NO_VA = re.compile(r"https?:|www\.|@|\.com\b|(?:\d[\s().-]*){7,}", re.I)  # enlaces, correos, cuentas y teléfonos
@@ -37,7 +38,7 @@ def errores(datos, hoy):
         if not all(isinstance(v, (int, float)) for v in (lat, lon)) or not (sur < lat < norte and oeste < lon < este):
             sal.append(f"{donde}: el punto no está en el mapa")
             continue
-        if r.get("pasa") not in PASA:
+        if r.get("pasa") not in PASA | {SIN_AGUA}:
             sal.append(f"{donde}: 'pasa' no es una de las opciones")
         try:
             dias = (hoy - date.fromisoformat(r.get("fecha", ""))).days
