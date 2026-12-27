@@ -2,23 +2,23 @@
  "E2": [
   {
    "tipo": "terreno",
-   "lon": -58.1567,
-   "lat": -26.15973,
-   "h_entrada": 7.05,
-   "ha": 22.5,
+   "lon": -58.15699,
+   "lat": -26.15932,
+   "h_entrada": 6.86,
+   "ha": 21.7,
    "barrios": [
     "Urbanización San Isidro",
     "Ribera San Agustín (Extramuros)",
-    "El Palomar",
-    "El Porvenir"
+    "El Porvenir",
+    "El Palomar"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.21619,
-   "lat": -26.20948,
-   "h_entrada": 7.46,
-   "ha": 14.8,
+   "lon": -58.21666,
+   "lat": -26.21164,
+   "h_entrada": 7.39,
+   "ha": 16.3,
    "barrios": [
     "San Jorge",
     "Laura Vicuña",
@@ -27,20 +27,20 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21164,
-   "lat": -26.21954,
-   "h_entrada": 9.58,
-   "ha": 4.5,
+   "lon": -58.21135,
+   "lat": -26.22022,
+   "h_entrada": 9.25,
+   "ha": 4.0,
    "barrios": [
     "San Jorge"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22703,
-   "lat": -26.19788,
-   "h_entrada": 9.74,
-   "ha": 16.4,
+   "lon": -58.22702,
+   "lat": -26.19734,
+   "h_entrada": 9.62,
+   "ha": 24.8,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
@@ -49,20 +49,10 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.17571,
-   "lat": -26.15524,
-   "h_entrada": 9.76,
-   "ha": 3.9,
-   "barrios": [
-    "La Floresta"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.2553,
    "lat": -26.27212,
-   "h_entrada": 10.23,
-   "ha": 34.1,
+   "h_entrada": 10.04,
+   "ha": 34.0,
    "barrios": [
     "Villa del Carmen",
     "Nueva Pompeya"
@@ -70,31 +60,10 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.22836,
-   "lat": -26.19556,
-   "h_entrada": 10.23,
-   "ha": 8.1,
-   "barrios": [
-    "12 de Octubre",
-    "Sagrado Corazón de María"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.23356,
-   "lat": -26.19051,
-   "h_entrada": 10.45,
-   "ha": 12.3,
-   "barrios": [
-    "12 de Octubre"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.26266,
    "lat": -26.2581,
-   "h_entrada": 10.66,
-   "ha": 24.1,
+   "h_entrada": 10.48,
+   "ha": 24.8,
    "barrios": [
     "Villa del Carmen"
    ]
@@ -103,18 +72,18 @@
    "tipo": "calle",
    "lon": -58.20343,
    "lat": -26.1653,
-   "h_entrada": 10.73,
-   "ha": 10.9,
+   "h_entrada": 10.5,
+   "ha": 10.5,
    "barrios": [
     "San Juan"
    ]
   },
   {
-   "tipo": "terreno",
-   "lon": -58.21186,
-   "lat": -26.16848,
-   "h_entrada": 10.97,
-   "ha": 44.4,
+   "tipo": "calle",
+   "lon": -58.21204,
+   "lat": -26.17146,
+   "h_entrada": 10.78,
+   "ha": 45.1,
    "barrios": [
     "San Andrés II",
     "Lisbel Rivira",
@@ -125,41 +94,18 @@
    "tipo": "terreno",
    "lon": -58.20115,
    "lat": -26.16234,
-   "h_entrada": 11.11,
-   "ha": 9.4,
+   "h_entrada": 10.87,
+   "ha": 9.2,
    "barrios": [
     "San Juan"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.14792,
-   "lat": -26.1984,
-   "h_entrada": 11.32,
-   "ha": 167.4,
-   "barrios": [
-    "Bernardino Rivadavia (Lote 4)",
-    "San José Obrero"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.21407,
-   "lat": -26.2076,
-   "h_entrada": 11.5,
-   "ha": 114.3,
-   "barrios": [
-    "Virgen del Rosario",
-    "Liborsi",
-    "San Juan Bautista"
    ]
   },
   {
    "tipo": "calle",
    "lon": -58.2316,
    "lat": -26.20407,
-   "h_entrada": 11.5,
-   "ha": 41.8,
+   "h_entrada": 11.28,
+   "ha": 35.1,
    "barrios": [
     "16 de Julio",
     "La Nueva Formosa",
@@ -167,95 +113,85 @@
    ]
   },
   {
+   "tipo": "defensa",
+   "lon": -58.21347,
+   "lat": -26.20761,
+   "h_entrada": 11.29,
+   "ha": 121.1,
+   "barrios": [
+    "Virgen del Rosario",
+    "San Juan Bautista",
+    "Liborsi"
+   ]
+  },
+  {
    "tipo": "calle",
    "lon": -58.24023,
    "lat": -26.19709,
-   "h_entrada": 11.51,
-   "ha": 4.3,
+   "h_entrada": 11.35,
+   "ha": 5.4,
    "barrios": [
-    "Sagrado Corazón de María"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.20253,
-   "lat": -26.19456,
-   "h_entrada": 11.54,
-   "ha": 76.0,
-   "barrios": [
-    "La Alborada",
-    "San Cayetano",
-    "Incone",
-    "Cono Sur",
-    "Santa Lucía",
-    "7 de Noviembre"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.16666,
-   "lat": -26.16547,
-   "h_entrada": 11.54,
-   "ha": 43.9,
-   "barrios": [
-    "San Agustín",
-    "Barrio Militar",
-    "Ribera San Agustín (Extramuros)"
+    "Sagrado Corazón de María",
+    "12 de Octubre",
+    "La Nueva Formosa"
    ]
   },
   {
    "tipo": "defensa",
-   "lon": -58.17463,
-   "lat": -26.19723,
-   "h_entrada": 11.6,
-   "ha": 32.3,
+   "lon": -58.16515,
+   "lat": -26.16494,
+   "h_entrada": 11.44,
+   "ha": 48.8,
    "barrios": [
-    "Santa Rosa",
-    "Villa Hermosa",
-    "Obrero"
+    "San Agustín",
+    "Barrio Militar",
+    "Ribera San Agustín (Extramuros)",
+    "Belgrano"
    ]
   },
   {
    "tipo": "calle",
-   "lon": -58.17337,
-   "lat": -26.16068,
+   "lon": -58.20588,
+   "lat": -26.21417,
+   "h_entrada": 11.5,
+   "ha": 16.3,
+   "barrios": [
+    "Parque Tecnológico",
+    "Parque Industrial"
+   ]
+  },
+  {
+   "tipo": "calle",
+   "lon": -58.24877,
+   "lat": -26.20934,
    "h_entrada": 11.61,
-   "ha": 4.5,
-   "barrios": [
-    "Belgrano",
-    "El Resguardo"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.20019,
-   "lat": -26.18646,
-   "h_entrada": 11.67,
-   "ha": 37.2,
-   "barrios": [
-    "Libertad",
-    "Parque Urbano",
-    "Guadalupe",
-    "Evita"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.24892,
-   "lat": -26.20947,
-   "h_entrada": 11.79,
-   "ha": 10.4,
+   "ha": 11.8,
    "barrios": [
     "Nueva Italia",
     "La Nueva Formosa"
    ]
   },
   {
+   "tipo": "calle",
+   "lon": -58.20915,
+   "lat": -26.19654,
+   "h_entrada": 11.63,
+   "ha": 194.6,
+   "barrios": [
+    "La Alborada",
+    "Parque Urbano",
+    "Libertad",
+    "Guadalupe",
+    "Incone",
+    "San Cayetano"
+   ]
+  },
+  {
    "tipo": "terreno",
    "lon": -58.27193,
    "lat": -26.26804,
-   "h_entrada": 11.83,
-   "ha": 5.3,
+   "h_entrada": 11.64,
+   "ha": 5.2,
    "barrios": [
     "Nueva Pompeya"
    ]
@@ -264,102 +200,116 @@
    "tipo": "calle",
    "lon": -58.20484,
    "lat": -26.17098,
-   "h_entrada": 11.91,
-   "ha": 11.5,
+   "h_entrada": 11.73,
+   "ha": 12.6,
    "barrios": [
     "Virgen de Itatí",
+    "Venezuela",
     "8 de Marzo"
    ]
   },
   {
-   "tipo": "terreno",
-   "lon": -58.20629,
-   "lat": -26.18126,
-   "h_entrada": 12.02,
-   "ha": 3.8,
+   "tipo": "defensa",
+   "lon": -58.19509,
+   "lat": -26.20167,
+   "h_entrada": 11.84,
+   "ha": 58.3,
    "barrios": [
-    "San Isidro Labrador"
+    "Santa Rosa",
+    "Villa Hermosa",
+    "Obrero",
+    "Don Bosco"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.14941,
+   "lat": -26.1973,
+   "h_entrada": 11.85,
+   "ha": 92.8,
+   "barrios": [
+    "Bernardino Rivadavia (Lote 4)"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.16909,
+   "lat": -26.1989,
+   "h_entrada": 11.85,
+   "ha": 52.8,
+   "barrios": [
+    "San José Obrero",
+    "Bernardino Rivadavia (Lote 4)"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.14691,
+   "lat": -26.20179,
+   "h_entrada": 11.85,
+   "ha": 23.6,
+   "barrios": [
+    "Bernardino Rivadavia (Lote 4)"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.1898,
-   "lat": -26.18343,
-   "h_entrada": 12.03,
-   "ha": 5.7,
-   "barrios": [
-    "Fontana",
-    "Guadalupe"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15002,
+   "lon": -58.14987,
    "lat": -26.13649,
-   "h_entrada": 12.14,
-   "ha": 3.8,
+   "h_entrada": 11.96,
+   "ha": 7.9,
    "barrios": [
-    "Simón Bolívar"
+    "Simón Bolívar",
+    "8 de Octubre"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17399,
-   "lat": -26.13277,
-   "h_entrada": 12.18,
-   "ha": 3.2,
+   "lon": -58.17398,
+   "lat": -26.13183,
+   "h_entrada": 12.01,
+   "ha": 3.4,
    "barrios": [
-    "Don Joaquín"
+    "Don Joaquín",
+    "La Esperanza"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16126,
-   "lat": -26.15102,
-   "h_entrada": 12.28,
-   "ha": 6.1,
-   "barrios": [
-    "Urbanización Maradona",
-    "República Argentina",
-    "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.1994,
-   "lat": -26.19689,
-   "h_entrada": 12.28,
-   "ha": 3.8,
+   "lon": -58.19311,
+   "lat": -26.19898,
+   "h_entrada": 12.08,
+   "ha": 9.5,
    "barrios": [
     "Mariano Moreno"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17209,
-   "lat": -26.1378,
-   "h_entrada": 12.3,
-   "ha": 3.1,
+   "lon": -58.18733,
+   "lat": -26.176,
+   "h_entrada": 12.11,
+   "ha": 3.8,
    "barrios": [
-    "El Mirador"
+    "San Francisco"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16479,
-   "lat": -26.14382,
-   "h_entrada": 12.32,
-   "ha": 18.7,
+   "lon": -58.16817,
+   "lat": -26.13607,
+   "h_entrada": 12.13,
+   "ha": 20.6,
    "barrios": [
     "República Argentina"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17345,
-   "lat": -26.16921,
-   "h_entrada": 12.37,
-   "ha": 6.3,
+   "lon": -58.17227,
+   "lat": -26.17166,
+   "h_entrada": 12.13,
+   "ha": 11.5,
    "barrios": [
     "San Miguel",
     "Fleming"
@@ -367,29 +317,39 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.18468,
-   "lat": -26.18144,
-   "h_entrada": 12.42,
-   "ha": 7.6,
-   "barrios": [
-    "Independencia"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15127,
-   "lat": -26.14162,
-   "h_entrada": 12.42,
-   "ha": 5.4,
+   "lon": -58.15157,
+   "lat": -26.14176,
+   "h_entrada": 12.24,
+   "ha": 6.5,
    "barrios": [
     "Eva Perón"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22556,
-   "lat": -26.18679,
-   "h_entrada": 12.45,
+   "lon": -58.18468,
+   "lat": -26.18144,
+   "h_entrada": 12.27,
+   "ha": 8.5,
+   "barrios": [
+    "Independencia"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.21902,
+   "lat": -26.16423,
+   "h_entrada": 12.29,
+   "ha": 4.7,
+   "barrios": [
+    "España"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.22527,
+   "lat": -26.18747,
+   "h_entrada": 12.29,
    "ha": 3.6,
    "barrios": [
     "Divino Niño Jesús"
@@ -397,99 +357,56 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21872,
-   "lat": -26.16409,
-   "h_entrada": 12.51,
-   "ha": 6.3,
-   "barrios": [
-    "España"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.18509,
    "lat": -26.13309,
-   "h_entrada": 12.6,
-   "ha": 4.5,
+   "h_entrada": 12.39,
+   "ha": 3.0,
    "barrios": [
     "Nuestra Señora de Luján"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.18229,
-   "lat": -26.16765,
-   "h_entrada": 12.71,
-   "ha": 3.9,
+   "lon": -58.17929,
+   "lat": -26.18243,
+   "h_entrada": 12.46,
+   "ha": 13.1,
    "barrios": [
-    "Vial"
+    "San Martín",
+    "Independencia"
    ]
   },
   {
    "tipo": "calle",
-   "lon": -58.17261,
-   "lat": -26.17504,
-   "h_entrada": 12.77,
-   "ha": 4.9,
-   "barrios": [
-    "Independencia",
-    "San Miguel",
-    "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17479,
-   "lat": -26.18288,
-   "h_entrada": 12.79,
-   "ha": 3.8,
+   "lon": -58.17304,
+   "lat": -26.18804,
+   "h_entrada": 12.55,
+   "ha": 4.0,
    "barrios": [
     "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17888,
-   "lat": -26.18718,
-   "h_entrada": 12.86,
-   "ha": 4.8,
-   "barrios": [
-    "Independencia",
-    "Don Bosco"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.20384,
-   "lat": -26.13253,
-   "h_entrada": 12.98,
-   "ha": 3.4,
-   "barrios": [
-    "Doña Valentina",
-    "Namqom"
    ]
   }
  ],
  "E0": [
   {
    "tipo": "terreno",
-   "lon": -58.1567,
-   "lat": -26.15973,
-   "h_entrada": 7.05,
-   "ha": 22.5,
+   "lon": -58.15699,
+   "lat": -26.15932,
+   "h_entrada": 6.86,
+   "ha": 21.7,
    "barrios": [
     "Urbanización San Isidro",
     "Ribera San Agustín (Extramuros)",
-    "El Palomar",
-    "El Porvenir"
+    "El Porvenir",
+    "El Palomar"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.21619,
-   "lat": -26.20948,
-   "h_entrada": 7.46,
-   "ha": 14.8,
+   "lon": -58.21666,
+   "lat": -26.21164,
+   "h_entrada": 7.39,
+   "ha": 16.3,
    "barrios": [
     "San Jorge",
     "Laura Vicuña",
@@ -500,8 +417,8 @@
    "tipo": "terreno",
    "lon": -58.16313,
    "lat": -26.20315,
-   "h_entrada": 7.85,
-   "ha": 57.4,
+   "h_entrada": 7.49,
+   "ha": 52.7,
    "barrios": [
     "Bernardino Rivadavia (Lote 4)",
     "San José Obrero"
@@ -509,20 +426,20 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21164,
-   "lat": -26.21954,
-   "h_entrada": 9.58,
-   "ha": 4.6,
+   "lon": -58.21135,
+   "lat": -26.22022,
+   "h_entrada": 9.25,
+   "ha": 4.0,
    "barrios": [
     "San Jorge"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22703,
-   "lat": -26.19788,
-   "h_entrada": 9.74,
-   "ha": 16.4,
+   "lon": -58.22702,
+   "lat": -26.19734,
+   "h_entrada": 9.62,
+   "ha": 24.8,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
@@ -533,40 +450,19 @@
    "tipo": "terreno",
    "lon": -58.2553,
    "lat": -26.27212,
-   "h_entrada": 10.23,
-   "ha": 34.1,
+   "h_entrada": 10.04,
+   "ha": 34.0,
    "barrios": [
     "Villa del Carmen",
     "Nueva Pompeya"
    ]
   },
   {
-   "tipo": "terreno",
-   "lon": -58.22836,
-   "lat": -26.19556,
-   "h_entrada": 10.23,
-   "ha": 8.1,
-   "barrios": [
-    "12 de Octubre",
-    "Sagrado Corazón de María"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.23356,
-   "lat": -26.19051,
-   "h_entrada": 10.45,
-   "ha": 12.3,
-   "barrios": [
-    "12 de Octubre"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.19946,
-   "lat": -26.20299,
-   "h_entrada": 10.61,
-   "ha": 4.7,
+   "tipo": "calle",
+   "lon": -58.19961,
+   "lat": -26.20258,
+   "h_entrada": 10.38,
+   "ha": 11.5,
    "barrios": [
     "Virgen del Rosario"
    ]
@@ -575,18 +471,18 @@
    "tipo": "terreno",
    "lon": -58.26266,
    "lat": -26.2581,
-   "h_entrada": 10.66,
-   "ha": 24.1,
+   "h_entrada": 10.48,
+   "ha": 24.0,
    "barrios": [
     "Villa del Carmen"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.2122,
-   "lat": -26.17173,
-   "h_entrada": 10.82,
-   "ha": 25.4,
+   "lon": -58.21235,
+   "lat": -26.17159,
+   "h_entrada": 10.63,
+   "ha": 27.3,
    "barrios": [
     "San Andrés II",
     "Lisbel Rivira",
@@ -594,31 +490,24 @@
    ]
   },
   {
-   "tipo": "terreno",
-   "lon": -58.20557,
-   "lat": -26.19901,
-   "h_entrada": 10.84,
-   "ha": 6.5,
+   "tipo": "calle",
+   "lon": -58.20313,
+   "lat": -26.19456,
+   "h_entrada": 11.17,
+   "ha": 49.8,
    "barrios": [
-    "Virgen del Rosario"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.20486,
-   "lat": -26.20253,
-   "h_entrada": 11.01,
-   "ha": 3.6,
-   "barrios": [
-    "Virgen del Rosario"
+    "La Alborada",
+    "Incone",
+    "San Cayetano",
+    "Illia II"
    ]
   },
   {
    "tipo": "calle",
-   "lon": -58.23145,
-   "lat": -26.20393,
-   "h_entrada": 11.35,
-   "ha": 22.5,
+   "lon": -58.2316,
+   "lat": -26.20407,
+   "h_entrada": 11.28,
+   "ha": 35.1,
    "barrios": [
     "16 de Julio",
     "La Nueva Formosa",
@@ -627,22 +516,10 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.20723,
-   "lat": -26.1845,
-   "h_entrada": 11.43,
-   "ha": 52.7,
-   "barrios": [
-    "La Alborada",
-    "Incone",
-    "San Cayetano"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.2017,
+   "lon": -58.20185,
    "lat": -26.18685,
-   "h_entrada": 11.47,
-   "ha": 19.8,
+   "h_entrada": 11.32,
+   "ha": 25.1,
    "barrios": [
     "Libertad",
     "Parque Urbano",
@@ -651,20 +528,34 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.24009,
-   "lat": -26.19831,
-   "h_entrada": 11.49,
-   "ha": 3.3,
+   "lon": -58.24127,
+   "lat": -26.19613,
+   "h_entrada": 11.32,
+   "ha": 4.4,
    "barrios": [
-    "Sagrado Corazón de María"
+    "Sagrado Corazón de María",
+    "12 de Octubre"
+   ]
+  },
+  {
+   "tipo": "calle",
+   "lon": -58.19279,
+   "lat": -26.18178,
+   "h_entrada": 11.41,
+   "ha": 11.7,
+   "barrios": [
+    "Parque Urbano",
+    "San Pedro",
+    "Guadalupe",
+    "Fontana"
    ]
   },
   {
    "tipo": "terreno",
    "lon": -58.24579,
-   "lat": -26.21153,
-   "h_entrada": 11.77,
-   "ha": 7.7,
+   "lat": -26.2118,
+   "h_entrada": 11.58,
+   "ha": 7.6,
    "barrios": [
     "Nueva Italia",
     "La Nueva Formosa"
@@ -674,91 +565,71 @@
    "tipo": "terreno",
    "lon": -58.27193,
    "lat": -26.26804,
-   "h_entrada": 11.83,
-   "ha": 5.3,
+   "h_entrada": 11.64,
+   "ha": 5.2,
    "barrios": [
     "Nueva Pompeya"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.20629,
-   "lat": -26.18126,
-   "h_entrada": 12.02,
-   "ha": 3.8,
-   "barrios": [
-    "San Isidro Labrador"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.1898,
-   "lat": -26.18343,
-   "h_entrada": 12.03,
-   "ha": 5.7,
-   "barrios": [
-    "Fontana",
-    "Guadalupe"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15002,
+   "lon": -58.14987,
    "lat": -26.13649,
-   "h_entrada": 12.14,
-   "ha": 3.8,
+   "h_entrada": 11.96,
+   "ha": 7.9,
    "barrios": [
-    "Simón Bolívar"
+    "Simón Bolívar",
+    "8 de Octubre"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17399,
-   "lat": -26.13277,
-   "h_entrada": 12.18,
-   "ha": 3.2,
+   "lon": -58.17398,
+   "lat": -26.13183,
+   "h_entrada": 12.01,
+   "ha": 3.4,
    "barrios": [
-    "Don Joaquín"
+    "Don Joaquín",
+    "La Esperanza"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16126,
-   "lat": -26.15102,
-   "h_entrada": 12.28,
-   "ha": 6.1,
-   "barrios": [
-    "Urbanización Maradona",
-    "República Argentina",
-    "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.1994,
-   "lat": -26.19689,
-   "h_entrada": 12.28,
-   "ha": 3.8,
+   "lon": -58.19311,
+   "lat": -26.19898,
+   "h_entrada": 12.08,
+   "ha": 9.5,
    "barrios": [
     "Mariano Moreno"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16479,
-   "lat": -26.14382,
-   "h_entrada": 12.32,
-   "ha": 18.7,
+   "lon": -58.18733,
+   "lat": -26.176,
+   "h_entrada": 12.11,
+   "ha": 3.8,
    "barrios": [
-    "República Argentina"
+    "San Francisco"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17345,
-   "lat": -26.16921,
-   "h_entrada": 12.37,
-   "ha": 6.3,
+   "lon": -58.16817,
+   "lat": -26.13607,
+   "h_entrada": 12.13,
+   "ha": 22.3,
+   "barrios": [
+    "República Argentina",
+    "El Mirador"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.17227,
+   "lat": -26.17166,
+   "h_entrada": 12.13,
+   "ha": 11.5,
    "barrios": [
     "San Miguel",
     "Fleming"
@@ -766,119 +637,96 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.18468,
-   "lat": -26.18144,
-   "h_entrada": 12.42,
-   "ha": 7.6,
-   "barrios": [
-    "Independencia"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15127,
-   "lat": -26.14162,
-   "h_entrada": 12.42,
-   "ha": 5.0,
+   "lon": -58.15157,
+   "lat": -26.14176,
+   "h_entrada": 12.24,
+   "ha": 6.2,
    "barrios": [
     "Eva Perón"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22556,
-   "lat": -26.18679,
-   "h_entrada": 12.45,
-   "ha": 3.6,
+   "lon": -58.18468,
+   "lat": -26.18144,
+   "h_entrada": 12.27,
+   "ha": 8.5,
    "barrios": [
-    "Divino Niño Jesús"
+    "Independencia"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.21872,
-   "lat": -26.16409,
-   "h_entrada": 12.51,
-   "ha": 6.3,
+   "lon": -58.21902,
+   "lat": -26.16423,
+   "h_entrada": 12.29,
+   "ha": 4.7,
    "barrios": [
     "España"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.18229,
-   "lat": -26.16765,
-   "h_entrada": 12.71,
-   "ha": 3.9,
-   "barrios": [
-    "Vial"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.17261,
-   "lat": -26.17504,
-   "h_entrada": 12.77,
-   "ha": 5.0,
-   "barrios": [
-    "Independencia",
-    "San Miguel",
-    "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17479,
-   "lat": -26.18288,
-   "h_entrada": 12.79,
+   "lon": -58.22527,
+   "lat": -26.18747,
+   "h_entrada": 12.29,
    "ha": 3.8,
    "barrios": [
+    "Divino Niño Jesús"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.18509,
+   "lat": -26.13309,
+   "h_entrada": 12.39,
+   "ha": 3.0,
+   "barrios": [
+    "Nuestra Señora de Luján"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.17929,
+   "lat": -26.18243,
+   "h_entrada": 12.46,
+   "ha": 13.1,
+   "barrios": [
+    "San Martín",
+    "Independencia"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.17351,
+   "lat": -26.17503,
+   "h_entrada": 12.46,
+   "ha": 3.0,
+   "barrios": [
     "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17888,
-   "lat": -26.18718,
-   "h_entrada": 12.86,
-   "ha": 4.9,
-   "barrios": [
-    "Independencia",
-    "Don Bosco"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.2058,
-   "lat": -26.13387,
-   "h_entrada": 12.97,
-   "ha": 3.8,
-   "barrios": [
-    "Doña Valentina",
-    "Namqom"
    ]
   }
  ],
  "E2B": [
   {
    "tipo": "terreno",
-   "lon": -58.1567,
-   "lat": -26.15973,
-   "h_entrada": 7.05,
-   "ha": 22.5,
+   "lon": -58.15699,
+   "lat": -26.15932,
+   "h_entrada": 6.86,
+   "ha": 21.7,
    "barrios": [
     "Urbanización San Isidro",
     "Ribera San Agustín (Extramuros)",
-    "El Palomar",
-    "El Porvenir"
+    "El Porvenir",
+    "El Palomar"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.21619,
-   "lat": -26.20948,
-   "h_entrada": 7.46,
-   "ha": 14.8,
+   "lon": -58.21666,
+   "lat": -26.21164,
+   "h_entrada": 7.39,
+   "ha": 16.3,
    "barrios": [
     "San Jorge",
     "Laura Vicuña",
@@ -887,20 +735,20 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21164,
-   "lat": -26.21954,
-   "h_entrada": 9.58,
-   "ha": 4.5,
+   "lon": -58.21135,
+   "lat": -26.22022,
+   "h_entrada": 9.25,
+   "ha": 4.0,
    "barrios": [
     "San Jorge"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22703,
-   "lat": -26.19788,
-   "h_entrada": 9.74,
-   "ha": 16.4,
+   "lon": -58.22702,
+   "lat": -26.19734,
+   "h_entrada": 9.62,
+   "ha": 24.8,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
@@ -911,8 +759,8 @@
    "tipo": "terreno",
    "lon": -58.2553,
    "lat": -26.27212,
-   "h_entrada": 10.23,
-   "ha": 34.1,
+   "h_entrada": 10.04,
+   "ha": 34.0,
    "barrios": [
     "Villa del Carmen",
     "Nueva Pompeya"
@@ -920,78 +768,20 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.22836,
-   "lat": -26.19556,
-   "h_entrada": 10.23,
-   "ha": 8.1,
-   "barrios": [
-    "12 de Octubre",
-    "Sagrado Corazón de María"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.23356,
-   "lat": -26.19051,
-   "h_entrada": 10.45,
-   "ha": 12.3,
-   "barrios": [
-    "12 de Octubre"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.26266,
    "lat": -26.2581,
-   "h_entrada": 10.66,
-   "ha": 24.1,
+   "h_entrada": 10.48,
+   "ha": 24.8,
    "barrios": [
     "Villa del Carmen"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.14792,
-   "lat": -26.1984,
-   "h_entrada": 11.32,
-   "ha": 167.4,
-   "barrios": [
-    "Bernardino Rivadavia (Lote 4)",
-    "San José Obrero"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.19584,
-   "lat": -26.15765,
-   "h_entrada": 11.46,
-   "ha": 141.8,
-   "barrios": [
-    "San Andrés II",
-    "Virgen de Itatí",
-    "San Juan",
-    "Lisbel Rivira",
-    "España"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.21407,
-   "lat": -26.2076,
-   "h_entrada": 11.5,
-   "ha": 114.3,
-   "barrios": [
-    "Virgen del Rosario",
-    "Liborsi",
-    "San Juan Bautista"
    ]
   },
   {
    "tipo": "calle",
    "lon": -58.2316,
    "lat": -26.20407,
-   "h_entrada": 11.5,
-   "ha": 41.8,
+   "h_entrada": 11.28,
+   "ha": 35.1,
    "barrios": [
     "16 de Julio",
     "La Nueva Formosa",
@@ -999,96 +789,58 @@
    ]
   },
   {
+   "tipo": "defensa",
+   "lon": -58.21347,
+   "lat": -26.20761,
+   "h_entrada": 11.29,
+   "ha": 121.1,
+   "barrios": [
+    "Virgen del Rosario",
+    "San Juan Bautista",
+    "Liborsi"
+   ]
+  },
+  {
    "tipo": "calle",
    "lon": -58.24023,
    "lat": -26.19709,
-   "h_entrada": 11.51,
-   "ha": 4.3,
+   "h_entrada": 11.35,
+   "ha": 5.4,
    "barrios": [
-    "Sagrado Corazón de María"
+    "Sagrado Corazón de María",
+    "12 de Octubre",
+    "La Nueva Formosa"
    ]
   },
   {
-   "tipo": "calle",
-   "lon": -58.20253,
-   "lat": -26.19456,
-   "h_entrada": 11.54,
-   "ha": 76.0,
-   "barrios": [
-    "La Alborada",
-    "San Cayetano",
-    "Incone",
-    "Cono Sur",
-    "Santa Lucía",
-    "7 de Noviembre"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.16666,
-   "lat": -26.16547,
-   "h_entrada": 11.54,
-   "ha": 43.9,
+   "tipo": "defensa",
+   "lon": -58.16515,
+   "lat": -26.16494,
+   "h_entrada": 11.44,
+   "ha": 48.8,
    "barrios": [
     "San Agustín",
     "Barrio Militar",
-    "Ribera San Agustín (Extramuros)"
+    "Ribera San Agustín (Extramuros)",
+    "Belgrano"
    ]
   },
   {
-   "tipo": "defensa",
-   "lon": -58.17463,
-   "lat": -26.19723,
+   "tipo": "calle",
+   "lon": -58.17467,
+   "lat": -26.1562,
    "h_entrada": 11.6,
-   "ha": 32.3,
+   "ha": 10.2,
    "barrios": [
-    "Santa Rosa",
-    "Villa Hermosa",
-    "Obrero"
+    "La Floresta"
    ]
   },
   {
    "tipo": "calle",
-   "lon": -58.17337,
-   "lat": -26.16068,
+   "lon": -58.24877,
+   "lat": -26.20934,
    "h_entrada": 11.61,
-   "ha": 4.5,
-   "barrios": [
-    "Belgrano",
-    "El Resguardo"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.20088,
-   "lat": -26.20975,
-   "h_entrada": 11.64,
-   "ha": 21.4,
-   "barrios": [
-    "Parque Tecnológico",
-    "Parque Industrial",
-    "San Jorge"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.20019,
-   "lat": -26.18646,
-   "h_entrada": 11.67,
-   "ha": 37.2,
-   "barrios": [
-    "Libertad",
-    "Parque Urbano",
-    "Guadalupe",
-    "Evita"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.24892,
-   "lat": -26.20947,
-   "h_entrada": 11.79,
-   "ha": 10.4,
+   "ha": 11.8,
    "barrios": [
     "Nueva Italia",
     "La Nueva Formosa"
@@ -1096,31 +848,40 @@
   },
   {
    "tipo": "calle",
-   "lon": -58.17482,
-   "lat": -26.1562,
-   "h_entrada": 11.79,
-   "ha": 9.9,
+   "lon": -58.20915,
+   "lat": -26.19654,
+   "h_entrada": 11.63,
+   "ha": 194.6,
    "barrios": [
-    "La Floresta"
+    "La Alborada",
+    "Parque Urbano",
+    "Libertad",
+    "Guadalupe",
+    "Incone",
+    "San Cayetano"
    ]
   },
   {
-   "tipo": "terreno",
-   "lon": -58.22371,
-   "lat": -26.18233,
-   "h_entrada": 11.83,
-   "ha": 6.8,
+   "tipo": "calle",
+   "lon": -58.21109,
+   "lat": -26.18109,
+   "h_entrada": 11.64,
+   "ha": 183.4,
    "barrios": [
+    "San Andrés II",
+    "Virgen de Itatí",
+    "San Juan",
+    "Lisbel Rivira",
     "Divino Niño Jesús",
-    "Procrear"
+    "España"
    ]
   },
   {
    "tipo": "terreno",
    "lon": -58.27193,
    "lat": -26.26804,
-   "h_entrada": 11.83,
-   "ha": 5.3,
+   "h_entrada": 11.64,
+   "ha": 5.2,
    "barrios": [
     "Nueva Pompeya"
    ]
@@ -1129,102 +890,127 @@
    "tipo": "calle",
    "lon": -58.20484,
    "lat": -26.17098,
-   "h_entrada": 11.91,
-   "ha": 11.5,
+   "h_entrada": 11.73,
+   "ha": 12.6,
    "barrios": [
     "Virgen de Itatí",
+    "Venezuela",
     "8 de Marzo"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.20629,
-   "lat": -26.18126,
-   "h_entrada": 12.02,
-   "ha": 3.8,
+   "lon": -58.20701,
+   "lat": -26.20699,
+   "h_entrada": 11.78,
+   "ha": 30.2,
    "barrios": [
-    "San Isidro Labrador"
+    "Parque Tecnológico",
+    "Parque Industrial"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.19509,
+   "lat": -26.20167,
+   "h_entrada": 11.84,
+   "ha": 58.3,
+   "barrios": [
+    "Santa Rosa",
+    "Villa Hermosa",
+    "Obrero",
+    "Don Bosco"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.14941,
+   "lat": -26.1973,
+   "h_entrada": 11.85,
+   "ha": 92.7,
+   "barrios": [
+    "Bernardino Rivadavia (Lote 4)"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.16909,
+   "lat": -26.1989,
+   "h_entrada": 11.85,
+   "ha": 52.8,
+   "barrios": [
+    "San José Obrero",
+    "Bernardino Rivadavia (Lote 4)"
+   ]
+  },
+  {
+   "tipo": "defensa",
+   "lon": -58.14691,
+   "lat": -26.20179,
+   "h_entrada": 11.85,
+   "ha": 23.6,
+   "barrios": [
+    "Bernardino Rivadavia (Lote 4)"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.1898,
-   "lat": -26.18343,
-   "h_entrada": 12.03,
-   "ha": 5.7,
-   "barrios": [
-    "Fontana",
-    "Guadalupe"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15002,
+   "lon": -58.14987,
    "lat": -26.13649,
-   "h_entrada": 12.14,
-   "ha": 3.8,
+   "h_entrada": 11.96,
+   "ha": 7.9,
    "barrios": [
-    "Simón Bolívar"
+    "Simón Bolívar",
+    "8 de Octubre"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17399,
-   "lat": -26.13277,
-   "h_entrada": 12.18,
-   "ha": 3.2,
+   "lon": -58.17398,
+   "lat": -26.13183,
+   "h_entrada": 12.01,
+   "ha": 3.4,
    "barrios": [
-    "Don Joaquín"
+    "Don Joaquín",
+    "La Esperanza"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16126,
-   "lat": -26.15102,
-   "h_entrada": 12.28,
-   "ha": 6.1,
-   "barrios": [
-    "Urbanización Maradona",
-    "República Argentina",
-    "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.1994,
-   "lat": -26.19689,
-   "h_entrada": 12.28,
-   "ha": 3.8,
+   "lon": -58.19311,
+   "lat": -26.19898,
+   "h_entrada": 12.08,
+   "ha": 9.5,
    "barrios": [
     "Mariano Moreno"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17209,
-   "lat": -26.1378,
-   "h_entrada": 12.3,
-   "ha": 3.1,
+   "lon": -58.18733,
+   "lat": -26.176,
+   "h_entrada": 12.11,
+   "ha": 3.8,
    "barrios": [
-    "El Mirador"
+    "San Francisco"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16479,
-   "lat": -26.14382,
-   "h_entrada": 12.32,
-   "ha": 18.7,
+   "lon": -58.16817,
+   "lat": -26.13607,
+   "h_entrada": 12.13,
+   "ha": 20.6,
    "barrios": [
     "República Argentina"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17345,
-   "lat": -26.16921,
-   "h_entrada": 12.37,
-   "ha": 6.3,
+   "lon": -58.17227,
+   "lat": -26.17166,
+   "h_entrada": 12.13,
+   "ha": 11.5,
    "barrios": [
     "San Miguel",
     "Fleming"
@@ -1232,29 +1018,49 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.18468,
-   "lat": -26.18144,
-   "h_entrada": 12.42,
-   "ha": 7.6,
+   "lon": -58.1701,
+   "lat": -26.19402,
+   "h_entrada": 12.13,
+   "ha": 3.8,
    "barrios": [
-    "Independencia"
+    "Don Bosco"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.15127,
-   "lat": -26.14162,
-   "h_entrada": 12.42,
-   "ha": 5.4,
+   "lon": -58.15157,
+   "lat": -26.14176,
+   "h_entrada": 12.24,
+   "ha": 6.5,
    "barrios": [
     "Eva Perón"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22556,
-   "lat": -26.18679,
-   "h_entrada": 12.45,
+   "lon": -58.18468,
+   "lat": -26.18144,
+   "h_entrada": 12.27,
+   "ha": 8.5,
+   "barrios": [
+    "Independencia"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.21872,
+   "lat": -26.16423,
+   "h_entrada": 12.29,
+   "ha": 7.9,
+   "barrios": [
+    "España"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.22527,
+   "lat": -26.18747,
+   "h_entrada": 12.29,
    "ha": 3.6,
    "barrios": [
     "Divino Niño Jesús"
@@ -1262,99 +1068,56 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21872,
-   "lat": -26.16409,
-   "h_entrada": 12.51,
-   "ha": 6.3,
-   "barrios": [
-    "España"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.18509,
    "lat": -26.13309,
-   "h_entrada": 12.6,
-   "ha": 4.5,
+   "h_entrada": 12.39,
+   "ha": 3.0,
    "barrios": [
     "Nuestra Señora de Luján"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.18229,
-   "lat": -26.16765,
-   "h_entrada": 12.71,
-   "ha": 3.9,
+   "lon": -58.17929,
+   "lat": -26.18243,
+   "h_entrada": 12.46,
+   "ha": 13.1,
    "barrios": [
-    "Vial"
+    "San Martín",
+    "Independencia"
    ]
   },
   {
    "tipo": "calle",
-   "lon": -58.17261,
-   "lat": -26.17504,
-   "h_entrada": 12.77,
-   "ha": 4.9,
-   "barrios": [
-    "Independencia",
-    "San Miguel",
-    "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17479,
-   "lat": -26.18288,
-   "h_entrada": 12.79,
-   "ha": 3.8,
+   "lon": -58.17304,
+   "lat": -26.18804,
+   "h_entrada": 12.55,
+   "ha": 4.0,
    "barrios": [
     "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17888,
-   "lat": -26.18718,
-   "h_entrada": 12.86,
-   "ha": 4.8,
-   "barrios": [
-    "Independencia",
-    "Don Bosco"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.20384,
-   "lat": -26.13253,
-   "h_entrada": 12.98,
-   "ha": 3.4,
-   "barrios": [
-    "Doña Valentina",
-    "Namqom"
    ]
   }
  ],
  "E3B": [
   {
    "tipo": "terreno",
-   "lon": -58.1567,
-   "lat": -26.15973,
-   "h_entrada": 7.05,
-   "ha": 22.5,
+   "lon": -58.15699,
+   "lat": -26.15932,
+   "h_entrada": 6.86,
+   "ha": 21.7,
    "barrios": [
     "Urbanización San Isidro",
     "Ribera San Agustín (Extramuros)",
-    "El Palomar",
-    "El Porvenir"
+    "El Porvenir",
+    "El Palomar"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.21619,
-   "lat": -26.20948,
-   "h_entrada": 7.46,
-   "ha": 14.8,
+   "lon": -58.21666,
+   "lat": -26.21164,
+   "h_entrada": 7.39,
+   "ha": 16.3,
    "barrios": [
     "San Jorge",
     "Laura Vicuña",
@@ -1363,20 +1126,20 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21164,
-   "lat": -26.21954,
-   "h_entrada": 9.58,
-   "ha": 4.5,
+   "lon": -58.21135,
+   "lat": -26.22022,
+   "h_entrada": 9.25,
+   "ha": 4.0,
    "barrios": [
     "San Jorge"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22703,
-   "lat": -26.19788,
-   "h_entrada": 9.74,
-   "ha": 16.4,
+   "lon": -58.22702,
+   "lat": -26.19734,
+   "h_entrada": 9.62,
+   "ha": 24.8,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
@@ -1387,8 +1150,8 @@
    "tipo": "terreno",
    "lon": -58.2553,
    "lat": -26.27212,
-   "h_entrada": 10.23,
-   "ha": 34.1,
+   "h_entrada": 10.04,
+   "ha": 34.0,
    "barrios": [
     "Villa del Carmen",
     "Nueva Pompeya"
@@ -1396,31 +1159,10 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.22836,
-   "lat": -26.19556,
-   "h_entrada": 10.23,
-   "ha": 8.1,
-   "barrios": [
-    "12 de Octubre",
-    "Sagrado Corazón de María"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.23356,
-   "lat": -26.19051,
-   "h_entrada": 10.45,
-   "ha": 12.3,
-   "barrios": [
-    "12 de Octubre"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.26266,
    "lat": -26.2581,
-   "h_entrada": 10.66,
-   "ha": 24.1,
+   "h_entrada": 10.48,
+   "ha": 24.8,
    "barrios": [
     "Villa del Carmen"
    ]
@@ -1429,8 +1171,8 @@
    "tipo": "calle",
    "lon": -58.2316,
    "lat": -26.20407,
-   "h_entrada": 11.5,
-   "ha": 41.8,
+   "h_entrada": 11.28,
+   "ha": 35.1,
    "barrios": [
     "16 de Julio",
     "La Nueva Formosa",
@@ -1441,28 +1183,34 @@
    "tipo": "calle",
    "lon": -58.24023,
    "lat": -26.19709,
-   "h_entrada": 11.51,
-   "ha": 4.3,
+   "h_entrada": 11.35,
+   "ha": 5.4,
    "barrios": [
-    "Sagrado Corazón de María"
+    "Sagrado Corazón de María",
+    "12 de Octubre",
+    "La Nueva Formosa"
    ]
   },
   {
    "tipo": "defensa",
-   "lon": -58.17571,
-   "lat": -26.1547,
+   "lon": -58.17421,
+   "lat": -26.15525,
    "h_entrada": 11.6,
-   "ha": 5.0,
+   "ha": 58.3,
    "barrios": [
-    "La Floresta"
+    "San Agustín",
+    "Barrio Militar",
+    "Ribera San Agustín (Extramuros)",
+    "La Floresta",
+    "Belgrano"
    ]
   },
   {
    "tipo": "defensa",
-   "lon": -58.1978,
-   "lat": -26.1579,
+   "lon": -58.19585,
+   "lat": -26.15805,
    "h_entrada": 11.61,
-   "ha": 154.3,
+   "ha": 172.4,
    "barrios": [
     "San Andrés II",
     "Virgen de Itatí",
@@ -1473,26 +1221,49 @@
    ]
   },
   {
-   "tipo": "defensa",
-   "lon": -58.16134,
-   "lat": -26.15834,
+   "tipo": "calle",
+   "lon": -58.24877,
+   "lat": -26.20934,
    "h_entrada": 11.61,
-   "ha": 44.4,
+   "ha": 11.8,
    "barrios": [
-    "San Agustín",
-    "Barrio Militar",
-    "Ribera San Agustín (Extramuros)"
+    "Nueva Italia",
+    "La Nueva Formosa"
    ]
   },
   {
-   "tipo": "defensa",
-   "lon": -58.17409,
-   "lat": -26.15823,
-   "h_entrada": 11.61,
-   "ha": 4.8,
+   "tipo": "calle",
+   "lon": -58.21124,
+   "lat": -26.18108,
+   "h_entrada": 11.64,
+   "ha": 356.4,
    "barrios": [
-    "Belgrano",
-    "El Resguardo"
+    "Virgen del Rosario",
+    "La Alborada",
+    "Liborsi",
+    "San Juan Bautista",
+    "Parque Urbano"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.22372,
+   "lat": -26.18287,
+   "h_entrada": 11.64,
+   "ha": 7.1,
+   "barrios": [
+    "Divino Niño Jesús",
+    "Procrear"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.27193,
+   "lat": -26.26804,
+   "h_entrada": 11.64,
+   "ha": 5.2,
+   "barrios": [
+    "Nueva Pompeya"
    ]
   },
   {
@@ -1500,24 +1271,22 @@
    "lon": -58.15595,
    "lat": -26.19021,
    "h_entrada": 11.72,
-   "ha": 170.1,
+   "ha": 172.2,
    "barrios": [
     "Bernardino Rivadavia (Lote 4)",
     "San José Obrero"
    ]
   },
   {
-   "tipo": "defensa",
-   "lon": -58.2249,
-   "lat": -26.19559,
-   "h_entrada": 11.74,
-   "ha": 282.8,
+   "tipo": "calle",
+   "lon": -58.20484,
+   "lat": -26.17098,
+   "h_entrada": 11.73,
+   "ha": 12.6,
    "barrios": [
-    "Virgen del Rosario",
-    "La Alborada",
-    "Liborsi",
-    "San Juan Bautista",
-    "Libertad"
+    "Virgen de Itatí",
+    "Venezuela",
+    "8 de Marzo"
    ]
   },
   {
@@ -1525,43 +1294,20 @@
    "lon": -58.17463,
    "lat": -26.19723,
    "h_entrada": 11.75,
-   "ha": 35.8,
+   "ha": 53.0,
    "barrios": [
     "Santa Rosa",
     "Villa Hermosa",
-    "Obrero",
-    "Don Bosco"
+    "Don Bosco",
+    "Obrero"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.20869,
-   "lat": -26.21036,
-   "h_entrada": 11.79,
-   "ha": 13.2,
-   "barrios": [
-    "Parque Industrial",
-    "Parque Tecnológico",
-    "San Jorge"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.24892,
-   "lat": -26.20947,
-   "h_entrada": 11.79,
-   "ha": 10.4,
-   "barrios": [
-    "Nueva Italia",
-    "La Nueva Formosa"
-   ]
-  },
-  {
-   "tipo": "defensa",
-   "lon": -58.20074,
-   "lat": -26.21029,
-   "h_entrada": 11.79,
-   "ha": 14.0,
+   "lon": -58.20701,
+   "lat": -26.20699,
+   "h_entrada": 11.78,
+   "ha": 30.2,
    "barrios": [
     "Parque Tecnológico",
     "Parque Industrial"
@@ -1569,114 +1315,62 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.27193,
-   "lat": -26.26804,
-   "h_entrada": 11.83,
-   "ha": 5.3,
-   "barrios": [
-    "Nueva Pompeya"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.20484,
-   "lat": -26.17098,
-   "h_entrada": 11.91,
-   "ha": 11.5,
-   "barrios": [
-    "Virgen de Itatí",
-    "8 de Marzo"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.20629,
-   "lat": -26.18126,
-   "h_entrada": 12.02,
-   "ha": 3.8,
-   "barrios": [
-    "San Isidro Labrador"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.1898,
-   "lat": -26.18343,
-   "h_entrada": 12.03,
-   "ha": 5.7,
-   "barrios": [
-    "Fontana",
-    "Guadalupe"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15002,
+   "lon": -58.14987,
    "lat": -26.13649,
-   "h_entrada": 12.14,
-   "ha": 3.8,
+   "h_entrada": 11.96,
+   "ha": 7.9,
    "barrios": [
-    "Simón Bolívar"
+    "Simón Bolívar",
+    "8 de Octubre"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17399,
-   "lat": -26.13277,
-   "h_entrada": 12.18,
-   "ha": 3.2,
+   "lon": -58.17398,
+   "lat": -26.13183,
+   "h_entrada": 12.01,
+   "ha": 3.4,
    "barrios": [
-    "Don Joaquín"
+    "Don Joaquín",
+    "La Esperanza"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16126,
-   "lat": -26.15102,
-   "h_entrada": 12.28,
-   "ha": 6.1,
-   "barrios": [
-    "Urbanización Maradona",
-    "República Argentina",
-    "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.1994,
-   "lat": -26.19689,
-   "h_entrada": 12.28,
-   "ha": 3.8,
+   "lon": -58.19311,
+   "lat": -26.19898,
+   "h_entrada": 12.08,
+   "ha": 9.5,
    "barrios": [
     "Mariano Moreno"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17209,
-   "lat": -26.1378,
-   "h_entrada": 12.3,
-   "ha": 3.1,
+   "lon": -58.18733,
+   "lat": -26.176,
+   "h_entrada": 12.11,
+   "ha": 3.8,
    "barrios": [
-    "El Mirador"
+    "San Francisco"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.16479,
-   "lat": -26.14382,
-   "h_entrada": 12.32,
-   "ha": 18.7,
+   "lon": -58.16817,
+   "lat": -26.13607,
+   "h_entrada": 12.13,
+   "ha": 20.6,
    "barrios": [
     "República Argentina"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.17345,
-   "lat": -26.16921,
-   "h_entrada": 12.37,
-   "ha": 6.3,
+   "lon": -58.17227,
+   "lat": -26.17166,
+   "h_entrada": 12.13,
+   "ha": 11.5,
    "barrios": [
     "San Miguel",
     "Fleming"
@@ -1684,29 +1378,39 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.18468,
-   "lat": -26.18144,
-   "h_entrada": 12.42,
-   "ha": 7.6,
-   "barrios": [
-    "Independencia"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.15127,
-   "lat": -26.14162,
-   "h_entrada": 12.42,
-   "ha": 5.4,
+   "lon": -58.15157,
+   "lat": -26.14176,
+   "h_entrada": 12.24,
+   "ha": 6.5,
    "barrios": [
     "Eva Perón"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.22556,
-   "lat": -26.18679,
-   "h_entrada": 12.45,
+   "lon": -58.18468,
+   "lat": -26.18144,
+   "h_entrada": 12.27,
+   "ha": 8.5,
+   "barrios": [
+    "Independencia"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.21902,
+   "lat": -26.16423,
+   "h_entrada": 12.29,
+   "ha": 4.7,
+   "barrios": [
+    "España"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.22527,
+   "lat": -26.18747,
+   "h_entrada": 12.29,
    "ha": 3.6,
    "barrios": [
     "Divino Niño Jesús"
@@ -1714,76 +1418,33 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21872,
-   "lat": -26.16409,
-   "h_entrada": 12.51,
-   "ha": 6.3,
-   "barrios": [
-    "España"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.18509,
    "lat": -26.13309,
-   "h_entrada": 12.6,
-   "ha": 4.5,
+   "h_entrada": 12.39,
+   "ha": 3.0,
    "barrios": [
     "Nuestra Señora de Luján"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.18229,
-   "lat": -26.16765,
-   "h_entrada": 12.71,
-   "ha": 3.9,
+   "lon": -58.17929,
+   "lat": -26.18243,
+   "h_entrada": 12.46,
+   "ha": 13.1,
    "barrios": [
-    "Vial"
+    "San Martín",
+    "Independencia"
    ]
   },
   {
    "tipo": "calle",
-   "lon": -58.17261,
-   "lat": -26.17504,
-   "h_entrada": 12.77,
-   "ha": 4.9,
-   "barrios": [
-    "Independencia",
-    "San Miguel",
-    "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17479,
-   "lat": -26.18288,
-   "h_entrada": 12.79,
-   "ha": 3.8,
+   "lon": -58.17304,
+   "lat": -26.18804,
+   "h_entrada": 12.55,
+   "ha": 4.0,
    "barrios": [
     "San Martín"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.17888,
-   "lat": -26.18718,
-   "h_entrada": 12.86,
-   "ha": 4.8,
-   "barrios": [
-    "Independencia",
-    "Don Bosco"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.20384,
-   "lat": -26.13253,
-   "h_entrada": 12.98,
-   "ha": 3.4,
-   "barrios": [
-    "Doña Valentina",
-    "Namqom"
    ]
   }
  ]

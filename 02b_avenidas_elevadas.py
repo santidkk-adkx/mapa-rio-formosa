@@ -3,7 +3,8 @@
 El modelo de terreno (30 m) las aplana: en la Circunvalación marca entre 1,3 y 2,3 m menos que el láser ICESat-2 y en
 Napoleón Uriburu 1,6 m menos. Acá se arma el perfil de cada calzada con el láser donde la cruza y, en el resto, con el
 terreno corregido del paso 01b suavizado a lo largo (una calzada no tiene pozos de un metro). Se anotan también los
-pasos por donde el agua puede atravesarlas: viaductos, puentes, alcantarillas y bajo nivel de OpenStreetMap.
+pasos por donde el agua puede atravesarlas (viaductos, puentes, alcantarillas y bajo nivel de OpenStreetMap) y los cauces
+que el terreno muestra tapados.
 
 Salida: datos/avenidas_elevadas.json, que usa el paso 03.
 """
@@ -18,7 +19,7 @@ import rasterio
 import shapely
 from pyproj import Transformer
 from shapely.geometry import LineString, box
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 
 DATOS = Path(__file__).resolve().parent / "datos"
 CERO_PUERTO_IGN = 47.30
@@ -29,6 +30,15 @@ DISTANCIA_INTERPOLA_M = 1200.0
 AJUSTE_SIN_LASER_M = 1.3    # menor diferencia láser - terreno medida en la Circunvalación
 ALCANCE_LASER_M = 300.0     # hasta dónde vale un cruce del láser en una avenida sin terraplén parejo
 JERARQUIA = ("trunk", "primary", "secondary", "tertiary")
+# Sin cruces del láser y con el terreno de 30 m alisado. Vialidad Provincial informó 11,50 m para la defensa en San Jorge y
+# Parque Industrial (3/4/2016), la cifra oficial más baja de ese sector. Metros en el puerto
+ALTURA_OFICIAL = {"Avellaneda": 11.50}
+# Cauces abiertos que el terreno de 30 m tapa: id de OpenStreetMap, nombre y altura del fondo en metros del puerto por tramo
+# (hasta qué distancia del comienzo), medida con el láser
+CAUCES = [
+    ((762133923,), "Arroyo El Pucú", ((650, 9.6), (1000, 9.3), (1300, 8.8), (1700, 8.1), (4200, 7.4))),
+    ((158621296, 565904846, 565904838, 565904840, 565904848), "Canal de 8 de Octubre y 20 de Julio", ((9999, 7.15),)),
+]
 
 to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32721", always_xy=True)
 to_wgs = Transformer.from_crs("EPSG:32721", "EPSG:4326", always_xy=True)
@@ -59,12 +69,26 @@ AVENIDAS_BANADO = [
 ]
 
 
-def cargar_vias():
+def cargar_vias(ids=None):
     elementos = json.loads((DATOS / "osm_formosa_ciudad_completa.json").read_text(encoding="utf-8"))["elements"]
     for w in elementos:
-        if w.get("type") == "way" and len(w.get("geometry") or []) > 1:
+        if w.get("type") == "way" and len(w.get("geometry") or []) > 1 and (ids is None or w["id"] in ids):
             lon, lat = [p["lon"] for p in w["geometry"]], [p["lat"] for p in w["geometry"]]
             yield w.get("tags", {}), LineString(np.column_stack(to_utm.transform(lon, lat)))
+
+
+def cauces_abiertos():
+    """Tramos de cauce con la altura del fondo, para que el paso 03 los abra en el terreno."""
+    salida = []
+    for ids, nombre, fondos in CAUCES:
+        for _, linea in cargar_vias(ids):
+            desde = 0.0
+            for hasta, h in fondos:
+                if desde < linea.length:
+                    lon, lat = to_wgs.transform(*np.array(substring(linea, desde, min(hasta, linea.length)).coords).T)
+                    salida.append({"nombre": nombre, "h_fondo": h, "linea": np.round(np.column_stack([lon, lat]), 6).tolist()})
+                desde = hasta
+    return salida
 
 
 def muestrear(ds, banda, x, y, radio=0):
@@ -97,7 +121,7 @@ def laser_en_calzada(linea, d, z_terreno, fotones, sobre_terreno=3.5):
     return z_laser
 
 
-def perfil_calzada(linea, fotones, terreno, corregido, superficie=None, terraplen=True, banado=False):
+def perfil_calzada(linea, fotones, terreno, corregido, superficie=None, terraplen=True, banado=False, sobre_terreno=3.5):
     """Altura de la calzada cada 20 m. En las avenidas con terraplén parejo, el láser vale entre cruces cercanos y,
     lejos, se le suma al terreno la diferencia medida; en la ruta (sin edificios encima) se usa también el modelo de
     superficie Copernicus. En el terraplén del bañado, el láser vale de punta a punta. En las demás, manda el terreno corregido y el láser solo cerca de cada cruce."""
@@ -106,7 +130,7 @@ def perfil_calzada(linea, fotones, terreno, corregido, superficie=None, terraple
     x, y = shapely.get_x(p), shapely.get_y(p)
     z_terreno = muestrear(*terreno, x, y)
     z_corregido = mediana_movil(muestrear(*corregido, x, y))
-    z_laser = laser_en_calzada(linea, d, z_terreno, fotones, sobre_terreno=7.0 if banado else 3.5)
+    z_laser = laser_en_calzada(linea, d, z_terreno, fotones, sobre_terreno)
     medidos = np.flatnonzero(~np.isnan(z_laser))
     if banado and len(medidos):
         return x, y, np.maximum(z_corregido, np.interp(d, d[medidos], z_laser[medidos])), z_terreno, ~np.isnan(z_laser)
@@ -143,9 +167,9 @@ def main():
     calles = shapely.STRtree([g for t, g in vias if t.get("highway") in JERARQUIA])
     fotones = fotones[np.unique(calles.query(shapely.points(fotones[:, :2]), predicate="dwithin", distance=7.0)[0])]
     with rasterio.open(DATOS / "dem_formosa_calibrado_srvn16.tif") as ds:
-        terreno = (ds, ds.read(1))
+        terreno = (ds, ds.read(1) + defensas.AJUSTE_MODELOS_M)
     with rasterio.open(DATOS / "dsm_copernicus_calibrado_srvn16.tif") as ds:
-        superficie = (ds, ds.read(1))
+        superficie = (ds, ds.read(1) + defensas.AJUSTE_MODELOS_M)
     with rasterio.open(DATOS / "utm_terreno_laser.tif") as ds:
         corregido = (ds, ds.read(1))
 
@@ -178,7 +202,9 @@ def main():
         for linea in elevadas:
             if linea.is_empty or linea.length < 30:
                 continue
-            tramos.append(tramo(linea, superficie=superficie if aid == "circunvalacion" else None, terraplen=aid not in borde, banado=aid in banado))
+            # Los terraplenes del bañado y el de la ruta en el valle de El Pucú pasan 4 m o más por arriba del terreno
+            sobre = {"costanera": 7.0, "circunvalacion": 5.0}.get(aid, 3.5)
+            tramos.append(tramo(linea, superficie=superficie if aid == "circunvalacion" else None, terraplen=aid not in borde, banado=aid in banado, sobre_terreno=sobre))
         z = np.concatenate([t["z"] for t in tramos])
         zt = np.concatenate([t["z_terreno"] for t in tramos])
         laser = np.concatenate([t["laser"] for t in tramos]).astype(bool)
@@ -202,6 +228,9 @@ def main():
         for t in (tramo(g, terraplen=False) for g in unir(gs) if g.length > 30):
             if nombre == "Avenida Ribereña":  # al norte del puente, las dos manos llevan la altura estimada por el video
                 t["z"] = np.round(np.fmax(t["z"], defensas.cota_por_video("B10_Camino_Norte", t["lon"], t["lat"])), 2).tolist()
+            if nombre in ALTURA_OFICIAL:
+                y = to_utm.transform(t["lon"], t["lat"])[1]
+                t["z"] = np.round(np.maximum(t["z"], defensas.cota_ign(ALTURA_OFICIAL[nombre], y)), 2).tolist()
             calzadas.append(t)
     print(f"  Otras avenidas y rutas: {sum(len(t['z']) for t in calzadas) * PASO_M / 1000:.0f} km de calzada, "
           f"{sum(map(sum, (t['laser'] for t in calzadas)))} puntos con láser")
@@ -241,7 +270,7 @@ def main():
         lon, lat = np.concatenate(q["lineas"]).mean(axis=0)
         q["centro"] = [round(float(lon), 6), round(float(lat), 6)]
         print(f"  paso: {q['nombre']}, {q['tipo']}, {q.get('cauce', '-')}, en {lat:.4f}, {lon:.4f}")
-    salida = {"avenidas": avenidas, "calzadas": calzadas, "pasos": grupos}
+    salida = {"avenidas": avenidas, "calzadas": calzadas, "pasos": grupos, "cauces_abiertos": cauces_abiertos()}
     (DATOS / "avenidas_elevadas.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
 
 

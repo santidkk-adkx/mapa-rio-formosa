@@ -10,16 +10,16 @@
         "sector": "Anillo Principal Sudoeste",
         "longitud_m": 1002.0,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.85,
-        "cresta_real_p25_m": 59.45,
-        "cresta_real_mediana_m": 59.45,
-        "diferencia_vs_oficial_m": 0.45,
+        "cresta_minima_m": 59.11,
+        "cresta_real_p25_m": 59.26,
+        "cresta_real_mediana_m": 59.26,
+        "diferencia_vs_oficial_m": 0.26,
         "cruces_laser": 1,
         "largo_medido_pct": 82,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 11.6,
-        "h_puerto_rebalse_p25_m": 12.2,
-        "h_puerto_rebalse_mediana_m": 12.2
+        "h_puerto_rebalse_minima_m": 11.86,
+        "h_puerto_rebalse_p25_m": 12.01,
+        "h_puerto_rebalse_mediana_m": 12.01
       },
       "geometry": {
         "type": "LineString",
@@ -240,16 +240,16 @@
         "sector": "Anillo Principal Sudoeste",
         "longitud_m": 1922.7,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.69,
-        "cresta_real_p25_m": 58.88,
-        "cresta_real_mediana_m": 59.01,
-        "diferencia_vs_oficial_m": 0.01,
+        "cresta_minima_m": 58.5,
+        "cresta_real_p25_m": 58.69,
+        "cresta_real_mediana_m": 58.82,
+        "diferencia_vs_oficial_m": -0.18,
         "cruces_laser": 4,
         "largo_medido_pct": 100,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 11.47,
-        "h_puerto_rebalse_p25_m": 11.66,
-        "h_puerto_rebalse_mediana_m": 11.79
+        "h_puerto_rebalse_minima_m": 11.28,
+        "h_puerto_rebalse_p25_m": 11.47,
+        "h_puerto_rebalse_mediana_m": 11.6
       },
       "geometry": {
         "type": "LineString",
@@ -654,16 +654,16 @@
         "sector": "Anillo Principal Sur",
         "longitud_m": 3605.4,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.85,
-        "cresta_real_p25_m": 59.27,
-        "cresta_real_mediana_m": 59.56,
-        "diferencia_vs_oficial_m": 0.56,
-        "cruces_laser": 5,
+        "cresta_minima_m": 59.05,
+        "cresta_real_p25_m": 59.08,
+        "cresta_real_mediana_m": 59.38,
+        "diferencia_vs_oficial_m": 0.38,
+        "cruces_laser": 4,
         "largo_medido_pct": 78,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 11.65,
-        "h_puerto_rebalse_p25_m": 12.07,
-        "h_puerto_rebalse_mediana_m": 12.36
+        "h_puerto_rebalse_minima_m": 11.85,
+        "h_puerto_rebalse_p25_m": 11.88,
+        "h_puerto_rebalse_mediana_m": 12.18
       },
       "geometry": {
         "type": "LineString",
@@ -1404,16 +1404,16 @@
         "sector": "Anillo Principal Sur",
         "longitud_m": 2611.9,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.85,
-        "cresta_real_p25_m": 59.32,
-        "cresta_real_mediana_m": 59.38,
-        "diferencia_vs_oficial_m": 0.38,
+        "cresta_minima_m": 59.1,
+        "cresta_real_p25_m": 59.13,
+        "cresta_real_mediana_m": 59.19,
+        "diferencia_vs_oficial_m": 0.19,
         "cruces_laser": 3,
         "largo_medido_pct": 87,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 11.61,
-        "h_puerto_rebalse_p25_m": 12.08,
-        "h_puerto_rebalse_mediana_m": 12.14
+        "h_puerto_rebalse_minima_m": 11.86,
+        "h_puerto_rebalse_p25_m": 11.89,
+        "h_puerto_rebalse_mediana_m": 11.95
       },
       "geometry": {
         "type": "LineString",
@@ -1949,299 +1949,21 @@
       "type": "Feature",
       "properties": {
         "tipo": "barrera",
-        "id": "B3_Santa_Rosa",
-        "nombre": "Defensa interior Santa Rosa",
-        "sector": "Anillo Principal Sur",
-        "longitud_m": 1241.3,
-        "cota_oficial_m": 59.0,
-        "cresta_minima_m": 57.73,
-        "cresta_real_p25_m": 58.49,
-        "cresta_real_mediana_m": 58.91,
-        "diferencia_vs_oficial_m": -0.09,
-        "cruces_laser": 3,
-        "largo_medido_pct": 100,
-        "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 10.49,
-        "h_puerto_rebalse_p25_m": 11.25,
-        "h_puerto_rebalse_mediana_m": 11.67
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -58.178621,
-            -26.201871
-          ],
-          [
-            -58.178678,
-            -26.201698
-          ],
-          [
-            -58.178736,
-            -26.201525
-          ],
-          [
-            -58.178793,
-            -26.201352
-          ],
-          [
-            -58.17885,
-            -26.201179
-          ],
-          [
-            -58.178908,
-            -26.201006
-          ],
-          [
-            -58.178965,
-            -26.200832
-          ],
-          [
-            -58.179022,
-            -26.200659
-          ],
-          [
-            -58.17908,
-            -26.200486
-          ],
-          [
-            -58.179137,
-            -26.200313
-          ],
-          [
-            -58.179195,
-            -26.20014
-          ],
-          [
-            -58.179252,
-            -26.199967
-          ],
-          [
-            -58.179309,
-            -26.199793
-          ],
-          [
-            -58.179367,
-            -26.19962
-          ],
-          [
-            -58.179424,
-            -26.199447
-          ],
-          [
-            -58.179592,
-            -26.199472
-          ],
-          [
-            -58.17978,
-            -26.199533
-          ],
-          [
-            -58.179969,
-            -26.199595
-          ],
-          [
-            -58.180157,
-            -26.199656
-          ],
-          [
-            -58.180346,
-            -26.199718
-          ],
-          [
-            -58.180534,
-            -26.199779
-          ],
-          [
-            -58.180723,
-            -26.199789
-          ],
-          [
-            -58.180914,
-            -26.199733
-          ],
-          [
-            -58.181104,
-            -26.199677
-          ],
-          [
-            -58.181295,
-            -26.199621
-          ],
-          [
-            -58.181486,
-            -26.199565
-          ],
-          [
-            -58.181676,
-            -26.199509
-          ],
-          [
-            -58.181867,
-            -26.199454
-          ],
-          [
-            -58.182057,
-            -26.199398
-          ],
-          [
-            -58.182246,
-            -26.199415
-          ],
-          [
-            -58.182435,
-            -26.199477
-          ],
-          [
-            -58.182623,
-            -26.199538
-          ],
-          [
-            -58.182812,
-            -26.1996
-          ],
-          [
-            -58.183,
-            -26.199661
-          ],
-          [
-            -58.183189,
-            -26.199723
-          ],
-          [
-            -58.183377,
-            -26.199784
-          ],
-          [
-            -58.183565,
-            -26.199846
-          ],
-          [
-            -58.183754,
-            -26.199907
-          ],
-          [
-            -58.183942,
-            -26.199969
-          ],
-          [
-            -58.184131,
-            -26.20003
-          ],
-          [
-            -58.184319,
-            -26.200092
-          ],
-          [
-            -58.184507,
-            -26.200153
-          ],
-          [
-            -58.184696,
-            -26.200214
-          ],
-          [
-            -58.184884,
-            -26.200276
-          ],
-          [
-            -58.185073,
-            -26.200337
-          ],
-          [
-            -58.185261,
-            -26.200399
-          ],
-          [
-            -58.185449,
-            -26.20046
-          ],
-          [
-            -58.185599,
-            -26.200447
-          ],
-          [
-            -58.185667,
-            -26.200277
-          ],
-          [
-            -58.185735,
-            -26.200107
-          ],
-          [
-            -58.185803,
-            -26.199937
-          ],
-          [
-            -58.185871,
-            -26.199767
-          ],
-          [
-            -58.186009,
-            -26.199731
-          ],
-          [
-            -58.186197,
-            -26.199793
-          ],
-          [
-            -58.186385,
-            -26.199854
-          ],
-          [
-            -58.186574,
-            -26.199916
-          ],
-          [
-            -58.186762,
-            -26.199977
-          ],
-          [
-            -58.186951,
-            -26.200038
-          ],
-          [
-            -58.18705,
-            -26.199928
-          ],
-          [
-            -58.187118,
-            -26.199758
-          ],
-          [
-            -58.187185,
-            -26.199588
-          ],
-          [
-            -58.187253,
-            -26.199418
-          ],
-          [
-            -58.187321,
-            -26.199248
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "tipo": "barrera",
         "id": "B2_B1_Rivadavia",
         "nombre": "Defensa B2 San José Obrero – B1 Bernardino Rivadavia",
         "sector": "Anillo Principal Sudeste",
         "longitud_m": 7827.9,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.55,
-        "cresta_real_p25_m": 59.18,
-        "cresta_real_mediana_m": 59.53,
-        "diferencia_vs_oficial_m": 0.53,
-        "cruces_laser": 12,
-        "largo_medido_pct": 88,
+        "cresta_minima_m": 59.05,
+        "cresta_real_p25_m": 59.1,
+        "cresta_real_mediana_m": 59.42,
+        "diferencia_vs_oficial_m": 0.42,
+        "cruces_laser": 10,
+        "largo_medido_pct": 71,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 11.33,
-        "h_puerto_rebalse_p25_m": 11.96,
-        "h_puerto_rebalse_mediana_m": 12.31
+        "h_puerto_rebalse_minima_m": 11.83,
+        "h_puerto_rebalse_p25_m": 11.88,
+        "h_puerto_rebalse_mediana_m": 12.2
       },
       "geometry": {
         "type": "LineString",
@@ -3826,16 +3548,16 @@
         "sector": "Anillo Principal Este",
         "longitud_m": 281.5,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 57.9,
-        "cresta_real_p25_m": 57.9,
-        "cresta_real_mediana_m": 57.9,
-        "diferencia_vs_oficial_m": -1.1,
+        "cresta_minima_m": 57.71,
+        "cresta_real_p25_m": 57.71,
+        "cresta_real_mediana_m": 57.71,
+        "diferencia_vs_oficial_m": -1.29,
         "cruces_laser": 0,
         "largo_medido_pct": 100,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 10.57,
-        "h_puerto_rebalse_p25_m": 10.57,
-        "h_puerto_rebalse_mediana_m": 10.57
+        "h_puerto_rebalse_minima_m": 10.38,
+        "h_puerto_rebalse_p25_m": 10.38,
+        "h_puerto_rebalse_mediana_m": 10.38
       },
       "geometry": {
         "type": "LineString",
@@ -3914,14 +3636,14 @@
         "cota_oficial_m": 59.0,
         "cresta_minima_m": 57.28,
         "cresta_real_p25_m": 57.3,
-        "cresta_real_mediana_m": 59.3,
-        "diferencia_vs_oficial_m": 0.3,
+        "cresta_real_mediana_m": 59.18,
+        "diferencia_vs_oficial_m": 0.18,
         "cruces_laser": 5,
         "largo_medido_pct": 65,
         "altura_supuesta": false,
         "h_puerto_rebalse_minima_m": 9.91,
         "h_puerto_rebalse_p25_m": 9.93,
-        "h_puerto_rebalse_mediana_m": 11.93
+        "h_puerto_rebalse_mediana_m": 11.81
       },
       "geometry": {
         "type": "LineString",
@@ -4558,16 +4280,16 @@
         "sector": "Anillo Principal Noreste",
         "longitud_m": 3163.4,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 59.13,
-        "cresta_real_p25_m": 59.25,
-        "cresta_real_mediana_m": 59.36,
-        "diferencia_vs_oficial_m": 0.36,
-        "cruces_laser": 6,
-        "largo_medido_pct": 100,
+        "cresta_minima_m": 59.21,
+        "cresta_real_p25_m": 59.23,
+        "cresta_real_mediana_m": 59.25,
+        "diferencia_vs_oficial_m": 0.25,
+        "cruces_laser": 5,
+        "largo_medido_pct": 77,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 11.75,
-        "h_puerto_rebalse_p25_m": 11.87,
-        "h_puerto_rebalse_mediana_m": 11.98
+        "h_puerto_rebalse_minima_m": 11.83,
+        "h_puerto_rebalse_p25_m": 11.85,
+        "h_puerto_rebalse_mediana_m": 11.87
       },
       "geometry": {
         "type": "LineString",
@@ -5220,16 +4942,16 @@
         "sector": "Anillo Principal Norte",
         "longitud_m": 994.5,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.85,
-        "cresta_real_p25_m": 58.85,
-        "cresta_real_mediana_m": 58.85,
-        "diferencia_vs_oficial_m": -0.15,
+        "cresta_minima_m": 59.24,
+        "cresta_real_p25_m": 59.25,
+        "cresta_real_mediana_m": 59.25,
+        "diferencia_vs_oficial_m": 0.25,
         "cruces_laser": 0,
         "largo_medido_pct": 0,
         "altura_supuesta": true,
-        "h_puerto_rebalse_minima_m": 11.45,
-        "h_puerto_rebalse_p25_m": 11.45,
-        "h_puerto_rebalse_mediana_m": 11.45
+        "h_puerto_rebalse_minima_m": 11.84,
+        "h_puerto_rebalse_p25_m": 11.85,
+        "h_puerto_rebalse_mediana_m": 11.85
       },
       "geometry": {
         "type": "LineString",
@@ -5446,16 +5168,16 @@
         "sector": "Anillo Principal Norte",
         "longitud_m": 646.0,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 59.4,
-        "cresta_real_p25_m": 59.4,
-        "cresta_real_mediana_m": 59.4,
-        "diferencia_vs_oficial_m": 0.4,
+        "cresta_minima_m": 59.22,
+        "cresta_real_p25_m": 59.22,
+        "cresta_real_mediana_m": 59.22,
+        "diferencia_vs_oficial_m": 0.22,
         "cruces_laser": 3,
         "largo_medido_pct": 100,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 12.0,
-        "h_puerto_rebalse_p25_m": 12.0,
-        "h_puerto_rebalse_mediana_m": 12.0
+        "h_puerto_rebalse_minima_m": 11.82,
+        "h_puerto_rebalse_p25_m": 11.82,
+        "h_puerto_rebalse_mediana_m": 11.82
       },
       "geometry": {
         "type": "LineString",
@@ -5604,16 +5326,16 @@
         "sector": "Anillo Principal Noroeste",
         "longitud_m": 1965.8,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 58.85,
-        "cresta_real_p25_m": 58.85,
-        "cresta_real_mediana_m": 58.85,
-        "diferencia_vs_oficial_m": -0.15,
+        "cresta_minima_m": 59.21,
+        "cresta_real_p25_m": 59.22,
+        "cresta_real_mediana_m": 59.23,
+        "diferencia_vs_oficial_m": 0.23,
         "cruces_laser": 0,
         "largo_medido_pct": 0,
         "altura_supuesta": true,
-        "h_puerto_rebalse_minima_m": 11.47,
-        "h_puerto_rebalse_p25_m": 11.47,
-        "h_puerto_rebalse_mediana_m": 11.47
+        "h_puerto_rebalse_minima_m": 11.83,
+        "h_puerto_rebalse_p25_m": 11.84,
+        "h_puerto_rebalse_mediana_m": 11.85
       },
       "geometry": {
         "type": "LineString",
@@ -6026,16 +5748,16 @@
         "sector": "Anillo Principal Noroeste",
         "longitud_m": 766.0,
         "cota_oficial_m": 59.0,
-        "cresta_minima_m": 59.4,
-        "cresta_real_p25_m": 59.4,
-        "cresta_real_mediana_m": 59.4,
-        "diferencia_vs_oficial_m": 0.4,
+        "cresta_minima_m": 59.21,
+        "cresta_real_p25_m": 59.21,
+        "cresta_real_mediana_m": 59.21,
+        "diferencia_vs_oficial_m": 0.21,
         "cruces_laser": 1,
         "largo_medido_pct": 100,
         "altura_supuesta": false,
-        "h_puerto_rebalse_minima_m": 12.02,
-        "h_puerto_rebalse_p25_m": 12.02,
-        "h_puerto_rebalse_mediana_m": 12.02
+        "h_puerto_rebalse_minima_m": 11.83,
+        "h_puerto_rebalse_p25_m": 11.83,
+        "h_puerto_rebalse_mediana_m": 11.83
       },
       "geometry": {
         "type": "LineString",

@@ -268,17 +268,19 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
   <p>Se parte de un modelo satelital del suelo (FABDEM), con datos de 2011 a 2015 y unos 30 metros por punto, llevado a las alturas oficiales argentinas (SRVN16). Ese modelo alisa las barrancas y no distingue terraplenes ni avenidas.</p>
-  <p>Por eso se corrigió con mediciones del láser satelital ICESat-2 tomadas entre noviembre de 2018 y agosto de 2026, que ven el suelo como está ahora: 140 líneas que cruzan la ciudad. Comparado con mediciones que no se usaron para corregir, el error típico bajó de 1,15 a 0,83 m en los barrios y de 1,14 a 0,73 m en las avenidas. Cerca de esas líneas es menor.</p>
+  <p>Por eso se corrigió con mediciones del láser satelital ICESat-2 tomadas entre noviembre de 2018 y agosto de 2026, que ven el suelo como está ahora: 140 líneas que cruzan la ciudad. Comparado con mediciones que no se usaron para corregir, el error típico bajó de 1,15 a 0,82 m en los barrios y de 1,14 a 0,72 m en las avenidas. A menos de 60 m de esas líneas es de 0,68 y 0,51 m. Las alturas del láser se llevaron al sistema oficial con un punto fijo del IGN en el centro de Formosa. El arroyo El Pucú y el canal entre 8 de Octubre y 20 de Julio, que el modelo satelital muestra tapados, se abrieron con la altura del fondo que midió el láser.</p>
   <h3>2. Altura del río</h3>
-  <p>Al cero del hidrómetro del puerto se le asigna la cota 47,30 m del IGN, un valor provisorio. El agua se supone con una pendiente de 3,11 cm por kilómetro. El láser satelital sobre el río, en tres fechas de 2020 y 2021, dio un cero unos 24 cm más alto.</p>
+  <p>Al cero del hidrómetro del puerto se le asigna la cota 47,30 m del IGN, un valor provisorio. El láser satelital sobre el río, en 15 fechas, da casi lo mismo: 47,35 m. El agua se supone con una pendiente de 3,11 cm por kilómetro.</p>
   <h3>3. Defensas</h3>
-  <p>El trazado sale del Plano N° 5 de la Ordenanza 6959, ubicado sobre el mapa haciendo coincidir sus calles con las de OpenStreetMap (diferencia típica: unos 11 m), y se corrigió donde las imágenes aéreas y el láser muestran otra cosa. En San Antonio, San Juan, La Floresta y San Juan Bautista se dibujó lo que se ve construido, incluido un terraplén que no está en el plano. La altura no se midió en el lugar: sale de los cruces del láser satelital con cada terraplén y, entre un cruce y otro, se calcula una altura intermedia. Así están medidos unos 23 de los 29 km (línea llena). En el resto (línea punteada) se supuso una altura cercana a la oficial, de unos 11,5 m del puerto. La Av. Ribereña, al norte del puente del riacho, tampoco está medida: ahí se puso una altura de unos 9,9 m del puerto, estimada con un video del 23 de diciembre de 2026 en el que el agua se ve a entre 20 y 50 cm de la calzada. Circuito Cinco no tiene terraplén propio en el plano ni en las imágenes, así que no se dibuja ninguno.</p>
-  <p><b>Avenidas elevadas.</b> Algunas avenidas tienen la calzada central más alta que las colectoras y frenan el agua. Donde las cruza el láser satelital, la Circunvalación (Ruta 11) está entre 1 y 2 m más alta que sus colectoras, y Gutnisky, unos 0,6 m. También se marcan partes de Constitución, Maradona y Frondizi. La Av. Napoleón Uriburu va por el borde alto de la barranca, unos 3 m arriba del terreno del sur. La Av. Costanera cruza el bañado sobre un terraplén de unos 11,8 m del puerto, medido desde la entrada hasta el puente del riacho y en la rotonda del final; en los 1,2 km del medio no hay mediciones y se supone la misma altura. Kirchner, Gendarmería, Pueyrredón, Los Pioneros e Italia no resultaron más altas donde se pudieron medir. El cálculo también tiene en cuenta la altura de la calzada en las demás avenidas y calles principales, aunque no se marquen en el mapa.</p>
-  <p><b>Puntos débiles.</b> Son los cortes de la defensa y los puentes por donde el agua podría entrar aunque ningún terraplén falle. La altura de cada uno se calcula abriendo ese solo corte, con los demás cerrados. <b>Alertas.</b> El signo rojo marca los lugares por donde entraría agua con la altura elegida; el amarillo, los que quedan a menos de 40 cm. Son los puntos débiles y los demás pasos que encontró el cálculo: partes bajas de una defensa, una calle o el terreno, con al menos 3 hectáreas de barrio más bajo detrás. Puede haber alcantarillas o desagües que no figuran en ninguna fuente. Los avisos de la gente llegan por un formulario de Google que no pide nombre ni correo, y se revisan antes de cambiar el mapa.</p>
+  <p>El trazado sale del Plano N° 5 de la Ordenanza 6959, ubicado sobre el mapa haciendo coincidir sus calles con las de OpenStreetMap (diferencia típica: unos 11 m), y se corrigió donde las imágenes aéreas y el láser muestran otra cosa. En San Antonio, San Juan, La Floresta y San Juan Bautista se dibujó lo que se ve construido, incluido un terraplén que no está en el plano. La altura no se midió en el lugar: sale de los cruces del láser satelital con cada terraplén y, entre un cruce y otro, se calcula una altura intermedia. Así están medidos unos 19 de los 28 km (línea llena); la mitad de los cruces dio 12,0 m del puerto o más. En el resto (línea punteada) se supuso una altura de 11,85 m, que cuatro de cada cinco cruces alcanzan. El Gobierno de Formosa informó en agosto de 2026 una defensa de 12 m en toda la traza. La Av. Ribereña, al norte del puente del riacho, tampoco está medida: ahí se puso una altura de unos 9,9 m del puerto, estimada con un video del 23 de diciembre de 2026 en el que el agua se ve a entre 20 y 50 cm de la calzada. Circuito Cinco no tiene terraplén propio en el plano ni en las imágenes, así que no se dibuja ninguno.</p>
+  <p><b>Explanada del puerto de cargas.</b> La defensa de Lote 4 la cruza, y ahí el láser midió entre 11,0 y 11,3 m en 2021, 2023 y febrero de 2026, cerca de 1 m menos que a los costados. No pudimos confirmar si hoy está cerrada. El mapa la toma cerrada, la marca como paso sin confirmar y tiene en cuenta las dos posibilidades en el rango de Lote 4 y San José Obrero.</p>
+  <p><b>Entre San Juan Bautista y Parque Industrial</b> el plano no muestra un terraplén. La defensa seguiría por la Av. Avellaneda, que el láser no midió: se usa la altura que Vialidad Provincial informó para ese sector en abril de 2016, 11,5 m.</p>
+  <p><b>Avenidas elevadas.</b> Algunas avenidas tienen la calzada central más alta que las colectoras y frenan el agua. Donde las cruza el láser satelital, la Circunvalación (Ruta 11) está entre 1 y 2 m más alta que sus colectoras, y Gutnisky, unos 0,6 m. También se marcan partes de Constitución, Maradona y Frondizi. La Av. Napoleón Uriburu va por el borde alto de la barranca, unos 3 m arriba del terreno del sur. La Av. Costanera cruza el bañado sobre un terraplén de unos 11,7 m del puerto, medido desde la entrada hasta el puente del riacho y en la rotonda del final; en los 1,2 km del medio no hay mediciones y se supone la misma altura. Kirchner, Gendarmería, Pueyrredón, Los Pioneros e Italia no resultaron más altas donde se pudieron medir. El cálculo también tiene en cuenta la altura de la calzada en las demás avenidas y calles principales, aunque no se marquen en el mapa.</p>
+  <p><b>Puntos débiles.</b> Son los cortes de la defensa y los puentes por donde el agua podría entrar aunque ningún terraplén falle. La altura de cada uno se calcula abriendo ese solo corte, con los demás cerrados. Un paso sin confirmar sale en amarillo hasta la altura con la que el agua pasaría aunque esté cerrado. <b>Alertas.</b> El signo rojo marca los lugares por donde entraría agua con la altura elegida; el amarillo, los que quedan a menos de 40 cm. Son los puntos débiles y los demás pasos que encontró el cálculo: partes bajas de una defensa, una calle o el terreno, con al menos 3 hectáreas de barrio más bajo detrás. Puede haber alcantarillas o desagües que no figuran en ninguna fuente. Los avisos de la gente llegan por un formulario de Google que no pide nombre ni correo, y se revisan antes de cambiar el mapa.</p>
   <h3>4. Por dónde entra</h3>
   <p>Para cada punto se busca el camino más bajo desde el río. La altura más alta de ese camino es la que el río necesita para llegar. Así, un lugar bajo detrás de una defensa queda sin agua hasta que el río la pasa o la rodea.</p>
   <h3>5. Rangos</h3>
-  <p>El cálculo se repite 40 veces con errores al azar en las alturas (0,40 m de desvío) y en el cero del puerto (entre 47,30 y 47,54 m). El rango de cada barrio deja afuera el 10 % más bajo y el 10 % más alto. Se dice que el río “empieza a entrar” cuando moja el 5 % del barrio.</p>
+  <p>El cálculo se repite 40 veces con errores al azar en las alturas (de 0,17 m de desvío en las defensas medidas a 0,40 m en el terreno lejos del láser) y en el cero del puerto (entre 47,25 y 47,35 m). En la mitad de esas veces la explanada del puerto de cargas está abierta. El rango de cada barrio deja afuera el 10 % más bajo y el 10 % más alto. Se dice que el río “empieza a entrar” cuando moja el 5 % del barrio.</p>
   <h3>6. Barrios</h3>
   <p>No encontramos límites oficiales publicados en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959) y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Son aproximados y no tienen valor legal ni catastral.</p>
   <h3>7. Altura de hoy y pronóstico</h3>
@@ -286,8 +288,8 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 
   <h2>Límites conocidos</h2>
   <ul>
-    <li>El resultado no se comparó casa por casa con una crecida real. Solo se revisaron puntos sueltos, como la imagen satelital del 17 de mayo de 2019.</li>
-    <li>Entre unos 11,3 y 11,7 m, pocos centímetros cambian el resultado de muchos barrios a la vez, porque el agua pasaría por arriba de las partes más bajas de las defensas y de algunas avenidas. Con el error de las alturas, ese cambio podría empezar antes, desde unos 10,9 m.</li>
+    <li>El resultado no se comparó casa por casa con una crecida real. Se comparó con las imágenes satelitales del 23 y el 25 de diciembre de 2026, con el río en 9,47 y 9,87 m: donde el cálculo pone la llegada del agua a menos de 1 m de esas alturas, coincidió en unos 7 de cada 10 puntos. El satélite no siempre ve el agua debajo de árboles y pastos.</li>
+    <li>Entre unos 11,3 y 11,9 m, pocos centímetros cambian el resultado de muchos barrios a la vez, porque el agua pasaría por arriba de las partes más bajas de las defensas y de algunas avenidas. Con el error de las alturas, ese cambio podría empezar antes, desde unos 10,9 m.</li>
     <li>Cada altura se trata como si durara el tiempo suficiente para llenar todo. En la realidad el agua tarda, así que puede mostrar de más.</li>
     <li>No tiene en cuenta defensas de emergencia, bolsas de arena ni obras recientes.</li>
     <li>El láser cruza cada defensa en pocos lugares. Un sector más bajo entre dos cruces podría no verse.</li>
@@ -303,9 +305,10 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     <tr><td>Láser satelital</td><td>ICESat-2, producto ATL03 (NASA), 2018 a 2026</td></tr>
     <tr><td>Alturas oficiales de referencia</td><td>SRVN16, Instituto Geográfico Nacional</td></tr>
     <tr><td>Defensas y bombas</td><td>Plano N° 5, Ordenanza 6959, Municipalidad de Formosa</td></tr>
+    <tr><td>Altura informada de las defensas</td><td>Vialidad Provincial de Formosa, <a href="https://www.formosa.gob.ar/noticia/19516/52/optimismo_en_que_la_crecida_del_rio_paraguay_no_alcance_niveles_historicos" target="_blank" rel="noopener">abril de 2016</a> y <a href="https://agenfor.com.ar/2026/08/funcion-protocolos-establecidos-y-trabajos-preventivos-de-la-dpv-ante-la-llegada-de-el-nino/" target="_blank" rel="noopener">agosto de 2026</a></td></tr>
     <tr><td>Calles, avenidas y ubicación de barrios</td><td>© colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licencia ODbL</td></tr>
     <tr><td>Alturas del río</td><td>Prefectura Naval Argentina e INA</td></tr>
-    <tr><td>Control con imágenes</td><td>Contiene datos modificados de Copernicus Sentinel-2 (2019)</td></tr>
+    <tr><td>Control con imágenes</td><td>Contiene datos modificados de Copernicus Sentinel-2 (2019 y 2026)</td></tr>
     <tr><td>Fondos del mapa</td><td>Relieve: propio, a partir de FABDEM. Satélite: © Esri y sus proveedores</td></tr>
     <tr><td>Programa del mapa</td><td>Leaflet, licencia BSD de 2 cláusulas</td></tr>
   </table>
@@ -337,7 +340,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261227"></script>
+<script src="datos_mapa_ciudad.js?v=20261227b"></script>
 <script>
 (async function () {
   "use strict";
@@ -534,7 +537,7 @@ python 04_exportar_paquete_web.py</pre>
     const p = f.properties;
     if (p.tipo === "barrera") {
       L.geoJSON(f, { style: { color: "#f0b75e", weight: 3, opacity: .9, dashArray: p.altura_supuesta ? "5 6" : null } })
-        .bindPopup(`<b>${p.nombre}</b><br>El agua la pasaría con unos ${rango(p.h_baja, p.h_alta)} en el puerto.<br>${p.por_video ? "Altura estimada con un video del 23/12, sin medir: puede ser algo más alta o más baja." : p.altura_supuesta ? "Altura supuesta: el láser no midió este tramo." : "Altura medida con láser satelital."}`).addTo(gDefensas);
+        .bindPopup(`<b>${p.nombre}</b><br>El agua la pasaría con unos ${rango(p.h_baja, p.h_alta)} en el puerto.<br>${p.sin_confirmar ? "El láser satelital la midió más baja en la explanada del puerto de cargas. No pudimos confirmar si hoy está cerrada." : p.por_video ? "Altura estimada con un video del 23/12, sin medir: puede ser algo más alta o más baja." : p.altura_supuesta ? "Altura supuesta: el láser no midió este tramo." : "Altura medida con láser satelital."}`).addTo(gDefensas);
     } else if (p.tipo === "estacion_bombeo") {
       const [lon, lat] = f.geometry.coordinates;
       bombas.push(L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<span class="bomba">${p.codigo}</span>`, iconSize: [30, 16] }) }).bindPopup(`<b>${p.nombre}</b>`));
@@ -554,14 +557,16 @@ python 04_exportar_paquete_web.py</pre>
   function lugares() {
     if (lugaresDe[est.esc]) return lugaresDe[est.esc];
     const lista = [...(est.esc === "E2" ? debiles : []), ...DATA.entradas[est.esc]].map(d => ({
-      nombre: d.cauce ? nombreDebil(d) : d.nombre, ll: L.latLng(d.lat, d.lon), cm: Math.round(d.h_entrada * 100), barrios: d.barrios, tipo: d.tipo, debil: !!QUE_ES[d.tipo]
+      nombre: d.cauce ? nombreDebil(d) : d.nombre, ll: L.latLng(d.lat, d.lon), cm: Math.round(d.h_entrada * 100), cerrado: d.h_cerrado && Math.round(d.h_cerrado * 100), barrios: d.barrios, tipo: d.tipo, debil: !!QUE_ES[d.tipo]
     }));
     lista.forEach(q => {
       q.marca = L.marker(q.ll, { alt: `Entrada de agua: ${q.nombre}`, icon: L.divIcon({ className: "", html: `<span class="lugar"><i>!</i><em></em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) }).on("click", () => abrirLugar(q));
     });
     return lugaresDe[est.esc] = lista.sort((a, c) => a.cm - c.cm);
   }
-  const estadoLugar = (q, h = est.h) => h >= q.cm ? "entra" : h >= q.cm - MARGEN ? "limite" : "lejos";
+  // Un paso sin confirmar se da por cerrado: hasta esa altura solo "podría entrar"
+  const estadoLugar = (q, h = est.h) => h >= (q.cerrado || q.cm) ? "entra" : h >= q.cm - MARGEN ? "limite" : "lejos";
+  const alturaLugar = q => q.cerrado ? rango(q.cm / 100, q.cerrado / 100) : `${m(q.cm / 100, 1)} m`;
   const CARTEL = { entra: "Entraría agua", limite: "Podría entrar" };
   function pintarLugares() {
     Object.entries(lugaresDe).forEach(([k, l]) => { if (k !== est.esc) l.forEach(q => gDebiles.removeLayer(q.marca)); });
@@ -586,7 +591,7 @@ python 04_exportar_paquete_web.py</pre>
   const DIAS_VIGENCIA = 4;
   const limpio = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const gConf = L.layerGroup().addTo(map);
-  const DIBUJO = { inundado: '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6M7 10v5M17 10v5M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/></svg>', critico: "!", video: '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg>' };
+  const DIBUJO = { inundado: '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6M7 10v5M17 10v5M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/></svg>', critico: "!", video: '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg>', seco: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' };
   DIBUJO.lugar = DIBUJO.inundado; // un punto que no es barrio, cargado a mano
   const ROTULO = { inundado: "Con agua", lugar: "Con agua", critico: "Punto crítico", video: "Video sin confirmar" };
   // "corte": true en un "lugar" = calle cortada sin agua confirmada
@@ -618,6 +623,7 @@ python 04_exportar_paquete_web.py</pre>
   }
   // Una rotura no se da por hecha con el aviso de un vecino: en el mapa va con otras palabras que en el formulario
   const ROTURA = "Se rompió o filtra una defensa";
+  const SECO = "Dicen que acá no hay agua"; // no está en el formulario: se carga a mano
   const loQuePasa = r => r.pasa === ROTURA ? "Posible filtración en una defensa, sin confirmación oficial" : r.pasa;
   const fichaGente = r => `<div class="reporte gente"><b>${limpio(loQuePasa(r))}</b>
       <p class="chico">Reporte de un vecino del ${fechaCorta(r.fecha)}, sin confirmar.${r.pasa === ROTURA ? " Para saber qué pasa ahí, consultá a Defensa Civil (103)." : ""}</p>${r.comentario ? `<p>“${limpio(r.comentario)}”</p>` : ""}
@@ -628,10 +634,10 @@ python 04_exportar_paquete_web.py</pre>
     try { llave = await leer(URL_INTERRUPTOR); if (llave.mostrar === true) datos = await leer("reportes_gente.json"); } catch (_) { /* queda apagado */ }
     recibir = llave.recibir === true;
     $("btnReportar").hidden = !recibir;
-    gente = datos.reportes.filter(r => PASA.includes(r.pasa) && r.lat && r.lon && (Date.now() - new Date(r.fecha + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && (!r.enlace || enlaceDeRed(r.enlace)))
+    gente = datos.reportes.filter(r => [...PASA, SECO].includes(r.pasa) && r.lat && r.lon && (Date.now() - new Date(r.fecha + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && (!r.enlace || enlaceDeRed(r.enlace)))
       .map(r => { const ll = L.latLng(r.lat, r.lon); return { ...r, ll, b: barrios.find(x => contiene(x.f.geometry, ll)) }; });
     gGente.clearLayers();
-    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: `Reporte de un vecino, sin confirmar: ${loQuePasa(r)}`, icon: L.divIcon({ className: "", html: `<span class="conf gente"><i>${DIBUJO[r.enlace ? "video" : "inundado"]}</i><em>Vecino, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
+    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: `Reporte de un vecino, sin confirmar: ${loQuePasa(r)}`, icon: L.divIcon({ className: "", html: `<span class="conf gente"><i>${DIBUJO[r.pasa === SECO ? "seco" : r.enlace ? "video" : "inundado"]}</i><em>Vecino, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
       .on("click", () => {
         est.barrio = null;
         titulo(r.b ? r.b.nombre : "Reporte de un vecino");
@@ -1022,6 +1028,8 @@ python 04_exportar_paquete_web.py</pre>
   // ---------- Puntos débiles y avisos de la gente ----------
   const QUE_ES = {
     ruta: "Acá no hay terraplén: la defensa la completa la ruta. Su altura es una estimación, no una medición.",
+    avenida: "El Plano N° 5 no muestra un terraplén acá: la defensa seguiría por la avenida. No está medida. Se usa la altura que Vialidad Provincial informó para ese sector en abril de 2016.",
+    "sin confirmar": "La defensa cruza la explanada del puerto de cargas. El láser satelital midió ahí entre 11,0 y 11,3 m en 2021, 2023 y febrero de 2026, cerca de 1 m menos que la defensa a los costados. No pudimos confirmar si hoy está cerrada: el mapa la toma cerrada, pero avisa que el agua podría entrar.",
     hueco: "Acá la defensa se corta: no figura ningún terraplén en el Plano N° 5 ni se ve en la imagen aérea.",
     puente: "Es un puente común, sin compuertas: el agua pasa por debajo.",
     viaducto: "La avenida pasa en altura y la calle de abajo queda abierta.",
@@ -1048,19 +1056,19 @@ python 04_exportar_paquete_web.py</pre>
     titulo(q.nombre);
     $("cuerpo").innerHTML = `
       <p class="estado" style="--c:${{ entra: "#ff5a43", limite: "var(--amarillo)", lejos: "#7f9ba0" }[e]}">${{ entra: "Con esta altura entraría agua por acá", limite: "En el límite: podría entrar agua por acá", lejos: "Con esta altura todavía no entraría agua" }[e]}</p>
-      <div class="dato"><span>Entraría agua con unos</span><b>${m(q.cm / 100, 1)} m (±0,4)</b></div>
-      ${est.serie.length ? `<div class="dato"><span>Según el pronóstico más probable</span><b>${cuandoLlega(q)}</b></div>` : ""}
+      <div class="dato"><span>Entraría agua con unos</span><b>${alturaLugar(q)}${q.cerrado ? "" : " (±0,4)"}</b></div>
+      ${est.serie.length ? `<div class="dato"><span>${q.cerrado ? "Si está abierto, según el pronóstico" : "Según el pronóstico más probable"}</span><b>${cuandoLlega(q)}</b></div>` : ""}
       <p>${QUE_ES[q.tipo] || QUE_PASO[q.tipo]}</p>
       <p class="chico"><b>Hacia:</b> ${b.slice(0, 6).join(", ")}${b.length > 6 ? ` y ${b.length - 6} barrios más si sigue subiendo` : ""}.</p>
       <button class="enlace lleno" id="avisar">¿Esto cambió? Avisá</button>`;
-    $("avisar").addEventListener("click", () => q.debil ? abrirAviso("Corte: " + q.nombre, [0, 1, 4]) : abrirAviso(b[0], [3, 4]));
+    $("avisar").addEventListener("click", () => q.cerrado ? abrirAviso(b[0], [0, 1]) : q.debil ? abrirAviso("Corte: " + q.nombre, [0, 1, 4]) : abrirAviso(b[0], [3, 4]));
   }
   function dibujarLugares() {
     const grupos = { entra: ["#ff5a43", "Entraría agua"], limite: ["var(--amarillo)", "En el límite: podría entrar"], lejos: ["#7f9ba0", "Todavía no"] };
     titulo(`Entradas de agua con ${m(est.h / 100)} m`);
     $("cuerpo").innerHTML = `<p class="chico">A la derecha, la altura con la que entraría${est.serie.length ? " y el día en que el pronóstico más probable llega a esa altura" : ""}.</p>` + Object.entries(grupos).map(([k, [c, t]]) => {
       const g = lugares().map((q, i) => ({ q, i })).filter(x => estadoLugar(x.q) === k);
-      return g.length ? `<h3 class="estado" style="--c:${c}">${t} (${g.length})</h3>` + g.map(({ q, i }) => `<button class="fila" data-i="${i}"><span>${q.nombre}</span><small>${m(q.cm / 100, 1)} m${llega(q.cm) ? ` · ${llega(q.cm) === est.serie[0] ? "hoy" : fechaCorta(llega(q.cm).fecha)}` : ""}</small></button>`).join("") : "";
+      return g.length ? `<h3 class="estado" style="--c:${c}">${t} (${g.length})</h3>` + g.map(({ q, i }) => `<button class="fila" data-i="${i}"><span>${q.nombre}</span><small>${alturaLugar(q)}${!q.cerrado && llega(q.cm) ? ` · ${llega(q.cm) === est.serie[0] ? "hoy" : fechaCorta(llega(q.cm).fecha)}` : ""}</small></button>`).join("") : "";
     }).join("");
     document.querySelectorAll("#cuerpo .fila").forEach(f => f.addEventListener("click", () => abrirLugar(lugares()[+f.dataset.i])));
   }
@@ -1109,11 +1117,13 @@ python 04_exportar_paquete_web.py</pre>
     titulo(b.nombre);
     const abierto = $("cuerpo").querySelector("details")?.open && est.detalle;
     const conf = reportes.filter(r => r.b === b), vecinos = gente.filter(r => r.b === b);
+    const paso = est.esc === "E2" && lugares().find(q => q.cerrado && q.barrios.includes(b.nombre));
     $("cuerpo").innerHTML = `
       ${conf.map(fichaReporte).join("")}${vecinos.map(fichaGente).join("")}${conf.length || vecinos.length ? "<h3>Lo que calcula el mapa (solo agua del río)</h3>" : ""}
       <p class="estado" style="--c:${x.c}">${x.txt}${x.clave === "parte" ? ` (~${Math.round(x.pct)} %)` : ""}</p>
       <div class="dato"><span>El río empezaría a entrar con</span><b>${rango(desde(s), hasta(s))}</b></div>
       ${est.serie.length && x.clave !== "mucha" ? `<div class="dato"><span>Según el pronóstico más probable</span><b>${cuandoLlega({ cm: s.h_inicio_p05 * 100 })}</b></div>` : ""}
+      ${paso && est.h < paso.cerrado ? `<p class="chico"><b>Depende de la explanada del puerto de cargas.</b> El láser satelital midió ahí la defensa más baja, y no pudimos confirmar si hoy está cerrada. La cuenta la toma cerrada. Si está abierta, el agua entraría por ahí con unos ${m(paso.cm / 100, 1)} m.${est.serie.length ? ` Según el pronóstico más probable: ${cuandoLlega(paso).toLowerCase()}.` : ""}</p>` : ""}
       ${textoPunto()}
       ${x.clave !== "mucha" && est.esc !== "E0" && h >= s.h_bloqueo_pluvial ? `<p class="chico">Con esta altura la lluvia no sale sola. Puede haber agua por lluvia, lagunas o bombas paradas aunque el río no entre.</p>` : ""}
       ${botonReportar()}
@@ -1138,12 +1148,13 @@ python 04_exportar_paquete_web.py</pre>
     });
   }
 
+  const OTRO_NOMBRE = { "12 de Octubre": "El Quebrachito", "Villa del Carmen": "Virgen del Carmen" };
   function dibujarLista() {
     const q = sinTildes($("buscar")?.value || "");
-    const items = barrios.filter(b => sinTildes(b.nombre).includes(q)).map(b => ({ b, x: situacion(b.id) })).sort((a, c) => desde(a.x.s) - desde(c.x.s) || a.b.nombre.localeCompare(c.b.nombre, "es"));
+    const items = barrios.filter(b => sinTildes(`${b.nombre} ${OTRO_NOMBRE[b.nombre] || ""}`).includes(q)).map(b => ({ b, x: situacion(b.id) })).sort((a, c) => desde(a.x.s) - desde(c.x.s) || a.b.nombre.localeCompare(c.b.nombre, "es"));
     $("lista").innerHTML = Object.keys(ESTADO).map(k => {
       const g = items.filter(i => i.x.clave === k);
-      return g.length ? `<h3 class="estado" style="--c:${ESTADO[k].c}">${ESTADO[k].txt} (${g.length})</h3>` + g.map(({ b, x }) => `<button class="fila" data-id="${b.id}"><span>${b.nombre}</span><small>${rango(desde(x.s), hasta(x.s))}</small></button>`).join("") : "";
+      return g.length ? `<h3 class="estado" style="--c:${ESTADO[k].c}">${ESTADO[k].txt} (${g.length})</h3>` + g.map(({ b, x }) => `<button class="fila" data-id="${b.id}"><span>${b.nombre}${q && OTRO_NOMBRE[b.nombre] ? ` (${OTRO_NOMBRE[b.nombre]})` : ""}</span><small>${rango(desde(x.s), hasta(x.s))}</small></button>`).join("") : "";
     }).join("") || `<p class="chico">No hay ningún barrio con ese nombre.</p>`;
   }
   $("btnBarrios").addEventListener("click", () => {
