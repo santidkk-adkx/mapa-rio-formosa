@@ -7,7 +7,8 @@ del medio que dice; el barrio o la estación de bombeo tiene que existir en el m
 puede tener más de DIAS_VIGENCIA días. Un video de redes (tipo "video") se carga solo a mano, con un lugar dentro de
 la ciudad, y el mapa lo muestra aparte, como sin confirmar: no necesita un segundo medio.
 Un punto que no es un barrio, como una avenida (tipo "lugar"), también se carga solo a mano: le alcanza un medio de la
-lista, si Santiago lo dio por confirmado, y puede sumar enlaces a redes.
+lista, si Santiago lo dio por confirmado, y puede sumar enlaces a redes. Con "corte": true es una calle cortada, y el mapa no
+dice que tenga agua.
 """
 import json
 import sys
@@ -56,6 +57,8 @@ def errores(datos, hoy):
                 sal.append(f"{donde}: falta el nombre o el lugar no está en el mapa")
         else:
             sal.append(f"{donde}: tipo desconocido")
+        if "corte" in r and (r["corte"] is not True or r.get("tipo") != "lugar"):
+            sal.append(f"{donde}: \"corte\" solo va en un lugar y vale true")
         if not r.get("que"):
             sal.append(f"{donde}: falta qué pasa")
         medios, oficial, fechas = set(), False, []

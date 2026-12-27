@@ -589,10 +589,12 @@ python 04_exportar_paquete_web.py</pre>
   const DIBUJO = { inundado: '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6M7 10v5M17 10v5M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19"/></svg>', critico: "!", video: '<svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg>' };
   DIBUJO.lugar = DIBUJO.inundado; // un punto que no es barrio, cargado a mano
   const ROTULO = { inundado: "Con agua", lugar: "Con agua", critico: "Punto crítico", video: "Video sin confirmar" };
+  // "corte": true en un "lugar" = calle cortada sin agua confirmada
+  const rotulo = r => r.corte ? "Cortado al tránsito" : ROTULO[r.tipo], dibujo = r => r.corte ? "!" : DIBUJO[r.tipo] || "!";
   let reportes = [];
   const ultima = r => r.fuentes.map(f => f.fecha).sort().pop();
   function fichaReporte(r) {
-    return `<div class="reporte"><b>${r.tipo === "video" ? "Según un video en redes, sin confirmar," : r.tipo === "lugar" ? "Con agua, según un medio local," : `${ROTULO[r.tipo]}, según noticias`} del ${fechaCorta(ultima(r))}</b>
+    return `<div class="reporte"><b>${r.tipo === "video" ? "Según un video en redes, sin confirmar," : r.tipo === "lugar" ? `${rotulo(r)}, según un medio local,` : `${ROTULO[r.tipo]}, según noticias`} del ${fechaCorta(ultima(r))}</b>
       <p>${limpio(r.que)}${r.tipo === "inundado" ? " El ícono marca el barrio, no el lugar exacto ni hasta dónde llega el agua." : ""}</p>${r.nombre === RIBERENA ? `<button class="enlace lleno avisarRiberena">Contá cómo está el agua ahí</button>` : ""}${r.causa ? `<p class="chico"><b>Causa informada:</b> ${limpio(r.causa)}</p>` : ""}${r.modelo ? `<p class="chico"><b>Lo que calcula el mapa:</b> ${limpio(r.modelo)}</p>` : ""}${r.disputa ? `<p class="chico"><b>Hay versiones distintas:</b> ${limpio(r.disputa)}</p>` : ""}
       ${r.fuentes.map(f => `<a class="chico" href="${limpio(f.url)}" target="_blank" rel="noopener">${limpio(f.medio)}, ${fechaCorta(f.fecha)}</a>`).join("")}</div>`;
   }
@@ -715,12 +717,12 @@ python 04_exportar_paquete_web.py</pre>
     }).filter(r => r.ll);
     gConf.clearLayers();
     reportes.forEach(r => {
-      L.marker(r.ll, { zIndexOffset: 1200, alt: `${r.tipo === "video" ? "Video sin confirmar" : "Confirmado por noticias"}: ${r.titulo}`, icon: L.divIcon({ className: "", html: `<span class="conf ${r.tipo === "video" ? "video" : ""}"><i>${DIBUJO[r.tipo] || "!"}</i><em>${ROTULO[r.tipo]}, ${fechaCorta(ultima(r))}</em></span>`, iconSize: [44, 44], iconAnchor: [22, r.b ? 46 : 22] }) })
+      L.marker(r.ll, { zIndexOffset: 1200, alt: `${r.tipo === "video" ? "Video sin confirmar" : "Confirmado por noticias"}: ${r.titulo}`, icon: L.divIcon({ className: "", html: `<span class="conf ${r.tipo === "video" ? "video" : ""}"><i>${dibujo(r)}</i><em>${rotulo(r)}, ${fechaCorta(ultima(r))}</em></span>`, iconSize: [44, 44], iconAnchor: [22, r.b ? 46 : 22] }) })
         .on("click", () => r.b ? abrirBarrio(r.b.id) : abrirReportes(r)).addTo(gConf);
     });
-    const n = reportes.filter(r => r.b).length, u = reportes.filter(r => r.tipo === "lugar").length, k = reportes.filter(r => r.tipo === "critico").length, v = reportes.filter(r => r.tipo === "video").length;
+    const n = reportes.filter(r => r.b).length, u = reportes.filter(r => r.tipo === "lugar" && !r.corte).length, c = reportes.filter(r => r.corte).length, k = reportes.filter(r => r.tipo === "critico").length, v = reportes.filter(r => r.tipo === "video").length;
     $("btnConf").hidden = !reportes.length;
-    $("conf").textContent = [(n || u || k) && "Confirmado por noticias: " + [(n || u) && [n && `${n} ${n === 1 ? "barrio" : "barrios"}`, u && `${u} ${u === 1 ? "lugar" : "lugares"}`].filter(Boolean).join(" y ") + " con agua", k && `${k} ${k === 1 ? "punto crítico" : "puntos críticos"}`].filter(Boolean).join(", "), v && `${v} ${v === 1 ? "video" : "videos"} sin confirmar`].filter(Boolean).join(". ");
+    $("conf").textContent = [(n || u || k || c) && "Confirmado por noticias: " + [(n || u) && [n && `${n} ${n === 1 ? "barrio" : "barrios"}`, u && `${u} ${u === 1 ? "lugar" : "lugares"}`].filter(Boolean).join(" y ") + " con agua", k && `${k} ${k === 1 ? "punto crítico" : "puntos críticos"}`, c && `${c} ${c === 1 ? "corte" : "cortes"} de calle`].filter(Boolean).join(", "), v && `${v} ${v === 1 ? "video" : "videos"} sin confirmar`].filter(Boolean).join(". ");
     if (est.hoja === "barrio") dibujarBarrio();
   }
   $("btnConf").addEventListener("click", () => abrirReportes());
