@@ -88,6 +88,9 @@ def codificar_webp16_base64(arr_m: np.ndarray, offset_m: float = 10.0) -> tuple[
 
 
 ARCHIVOS_OSM = ("osm_formosa_ciudad_completa.json", "osm_calles_amanzanadas.json")
+# Tramos que en OpenStreetMap figuran con otro nombre que el que usa la Municipalidad ("Carlos Pasarelli y Sandoval Eriberic", nota
+# higiene-urbana/6207): en OSM es "Tte. Cnel. H. Sandoval", como la calle que sigue más al sur.
+NOMBRES_DE_TRAMO = {1372114262: "Sandoval Eriberic"}
 
 
 def leer_paquete_anterior() -> dict:
@@ -130,7 +133,8 @@ def exportar_calles() -> list:
             vistos.add(el["id"])
             linea = sgeom.LineString([(p["lon"], p["lat"]) for p in el["geometry"]]).simplify(0.00002)
             if linea.intersects(zona):
-                grupos.setdefault((tags.get("name", "").strip(), int(tipo in principales)), []).append(linea)
+                nombre = NOMBRES_DE_TRAMO.get(el["id"], tags.get("name", "").strip())
+                grupos.setdefault((nombre, int(tipo in principales)), []).append(linea)
 
     calles = []
     for (nombre, principal), lineas in sorted(grupos.items()):

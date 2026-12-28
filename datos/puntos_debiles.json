@@ -10,19 +10,19 @@
   "barrios": [
    "Urbanización San Isidro",
    "El Porvenir",
+   "Fachini",
    "La Floresta",
    "Facundo Quiroga",
    "1º de Mayo",
-   "Virgen de Itatí",
    "Namqom",
+   "Virgen de Itatí II",
    "San Juan",
    "España",
    "Lisbel Rivira",
    "San Andrés II",
    "San Antonio",
    "Divino Niño Jesús",
-   "Nuestra Señora de Luján",
-   "Ricardo Balbín"
+   "Nuestra Señora de Luján"
   ]
  },
  {
@@ -38,6 +38,7 @@
    "El Palomar",
    "Urbanización San Isidro",
    "El Porvenir",
+   "Fachini",
    "La Floresta",
    "Facundo Quiroga"
   ]
@@ -63,6 +64,7 @@
   "barrios": [
    "16 de Julio",
    "Sagrado Corazón de María",
+   "El Quebrachito",
    "12 de Octubre"
   ]
  },
@@ -129,7 +131,7 @@
   "lon": -58.205226,
   "lat": -26.165605,
   "barrios": [
-   "Virgen de Itatí",
+   "Virgen de Itatí II",
    "San Juan",
    "España",
    "Lisbel Rivira",

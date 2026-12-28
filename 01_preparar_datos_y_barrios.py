@@ -185,13 +185,78 @@ CONTORNO_FIJO = {
 }
 
 
-# Los planos municipales rotulan "Dr. R. Balbín" y "Facundo Quiroga" sobre la misma franja, al norte de la Circunvalación.
-# Un vecino avisó el 26/12/2026 que toda esa franja es Facundo Quiroga (antes se llamaba Balbín) y que el Ricardo Balbín
-# actual está cerca de la Circunvalación y Av. Néstor Kirchner. El plano que publicó GEOFOR (Asociación de Geógrafos de
-# Formosa) ese día ubica a Ricardo Balbín en la punta este de la franja; el corte es la calle Madariaga.
+# Al norte de la Circunvalación los planos municipales escriben "Dr. R. Balbín" y "Facundo Quiroga" sobre la misma franja. Ahí
+# "Balbín" es un nombre viejo: el listado del Juzgado de Faltas municipal dice "Benedetto Fachini (Ricardo Balbín)" y las notas
+# de la Municipalidad nombran en esa franja a Facundo Quiroga y a Fachini.
 CIRCUNVALACION_NORTE = [(-58.1990, -26.1645), (-58.1969, -26.1622), (-58.1959, -26.1615), (-58.1944, -26.1607), (-58.1931, -26.1602),
                         (-58.1902, -26.1590), (-58.1875, -26.15775), (-58.1860, -26.1572), (-58.1835, -26.1562)]
-MADARIAGA = [(-58.18903, -26.15531), (-58.18804, -26.15774)]
+
+# Barrios que los rótulos de los planos no alcanzan a separar. Sin "contorno" se usa el polígono del Registro Nacional de Barrios
+# Populares (ReNaBaP), que sigue las manzanas con casas. "alrededor": terreno sin casas que también deja de ser del barrio que lo
+# ocupaba, para que la altura de un bañado o de la orilla de un arroyo no pase por la del barrio.
+RECORTES = {
+    # La Municipalidad lo ubica entre Av. Néstor Kirchner, Juan L. Díaz, Av. Gendarmería Nacional y Junín (higiene-urbana/3395)
+    # y en Carlos Pasarelli y Sandoval Eriberic (higiene-urbana/6207). Hacia el oeste llega a Misiones: son cuatro manzanas.
+    "Ricardo Balbín": {
+        "contorno": [(-58.21898, -26.19018), (-58.21798, -26.18985), (-58.21699, -26.18950), (-58.21681, -26.18948),
+                     (-58.21616, -26.18928), (-58.21597, -26.18924), (-58.21584, -26.18924), (-58.21573, -26.18927),
+                     (-58.21567, -26.18943), (-58.21567, -26.18950), (-58.21585, -26.18974), (-58.21591, -26.18995),
+                     (-58.21592, -26.19011), (-58.21591, -26.19037), (-58.21655, -26.19057), (-58.21756, -26.19089),
+                     (-58.21857, -26.19123), (-58.21877, -26.19069)],
+        "fuente": "Notas de la Municipalidad + calles de OSM"},
+    # Entre Av. Néstor Kirchner, Av. 12 de Octubre y el arroyo El Pucú. La Municipalidad lo nombra aparte del 12 de Octubre
+    # (higiene-urbana/6168, 6192 y 6216). Alrededor: la orilla del arroyo hasta la Circunvalación.
+    "El Quebrachito": {
+        "alrededor": [(-58.23521, -26.19545), (-58.23188, -26.19436), (-58.22763, -26.19299), (-58.22555, -26.19230),
+                      (-58.22456, -26.19481), (-58.22383, -26.19652), (-58.22344, -26.19759), (-58.22304, -26.19832),
+                      (-58.22287, -26.19848), (-58.22200, -26.19840), (-58.22000, -26.20050), (-58.23000, -26.20300)]},
+    # Al sur de Av. Cánepa y al este del canal: la escuela EPEP 481 está "en el barrio 6 de Enero" (Diario Formosa, 27/9/2023) y las
+    # direcciones de esas manzanas llevan ese nombre. Alrededor: el bañado del otro lado del canal, que figuraba como El Quebranto.
+    "6 de Enero": {
+        "contorno": [(-58.14771, -26.13744), (-58.14703, -26.13731), (-58.14642, -26.13713), (-58.14575, -26.13693),
+                     (-58.14504, -26.13672), (-58.14429, -26.13650), (-58.14364, -26.13630), (-58.14297, -26.13610),
+                     (-58.14234, -26.13589), (-58.14212, -26.13650), (-58.14173, -26.13757), (-58.14239, -26.13771),
+                     (-58.14305, -26.13790), (-58.14374, -26.13811), (-58.14447, -26.13833), (-58.14513, -26.13855),
+                     (-58.14584, -26.13876), (-58.14643, -26.13893), (-58.14712, -26.13908), (-58.14736, -26.13842),
+                     (-58.14747, -26.13811), (-58.14767, -26.13756)],
+        "alrededor": [(-58.14771, -26.13744), (-58.14747, -26.13811), (-58.14712, -26.13908), (-58.14640, -26.14142),
+                      (-58.14443, -26.14632), (-58.14400, -26.14800), (-58.13800, -26.14800), (-58.13800, -26.13400)],
+        "fuente": "Notas de la Municipalidad y de prensa + calles de OSM"},
+    # Virgen de Itatí son dos barrios, uno a cada lado de la Circunvalación, y las notas de la Municipalidad los numeran: el I está
+    # en 28 de Junio y Masferrer (ferias-y-mercados/8017, higiene-urbana/8655) y el II en Martín Fierro y en Masferrer, entre Godoy y
+    # Alicia Moreau de Justo (higiene-urbana/5417 y 2274). El ReNaBaP trae casi el mismo contorno para el II (N° 4504).
+    # Alrededor: el penal, los predios deportivos y los campos del lado oeste, casi sin casas.
+    "Virgen de Itatí II": {
+        "contorno": [(-58.21160, -26.17283), (-58.20922, -26.17210), (-58.20810, -26.17174), (-58.20708, -26.17141),
+                     (-58.20622, -26.17113), (-58.20572, -26.17121), (-58.20602, -26.17156), (-58.20630, -26.17192),
+                     (-58.20647, -26.17219), (-58.20705, -26.17305), (-58.20730, -26.17348), (-58.20855, -26.17394),
+                     (-58.20868, -26.17347), (-58.20995, -26.17389), (-58.21103, -26.17426)],
+        "alrededor": [(-58.20000, -26.16550), (-58.20336, -26.16970), (-58.20565, -26.17210), (-58.20796, -26.17610),
+                      (-58.20910, -26.17800), (-58.22000, -26.18000), (-58.22000, -26.16400)],
+        "fuente": "Registro Nacional de Barrios Populares (ReNaBaP) + notas de la Municipalidad + calles de OSM"},
+    # La Municipalidad lo nombra aparte de Facundo Quiroga (por ejemplo, higiene-urbana/7289 y 8164)
+    "Fachini": {},
+}
+
+
+def en_utm(f: dict) -> sgeom.Geometry:
+    geom = shapely.transform(sgeom.shape(f["geometry"]), lambda p: np.column_stack(to_utm.transform(p[:, 0], p[:, 1])))
+    return geom if geom.is_valid else geom.buffer(0)  # el redondeo de las coordenadas puede cruzar un borde
+
+
+def poner_geometria(f: dict, geom: sgeom.Geometry) -> None:
+    """Guarda en el barrio una geometría en UTM, con su superficie y el punto donde va el nombre."""
+    centro = geom.representative_point()
+    lon, lat = to_wgs.transform(centro.x, centro.y)
+    f["properties"].update(area_ha=round(geom.area / 10_000.0, 2), label_lon=round(float(lon), 6), label_lat=round(float(lat), 6))
+    en_grados = shapely.transform(geom, lambda p: np.round(np.column_stack(to_wgs.transform(p[:, 0], p[:, 1])), 6))
+    f["geometry"] = json.loads(json.dumps(sgeom.mapping(en_grados)))
+
+
+def sin_restos(geom: sgeom.Geometry, minimo_ha: float = 0.5) -> sgeom.Geometry:
+    """Cierra rendijas de hasta 4 m, las que deja redondear las coordenadas, y saca los pedazos sueltos de menos de `minimo_ha`."""
+    geom = geom.buffer(2.0, join_style="mitre").buffer(-2.0, join_style="mitre")
+    return unary_union([p for p in shapely.get_parts(geom) if p.area >= minimo_ha * 10_000.0])
 
 
 def corregir_facundo_quiroga(fc: dict) -> None:
@@ -200,46 +265,30 @@ def corregir_facundo_quiroga(fc: dict) -> None:
     viejo, nuevo = por_nombre.get("Ricardo Balbín"), por_nombre["Facundo Quiroga"]
     if viejo is None:
         return
-
-    def a_utm(f):
-        return shapely.transform(sgeom.shape(f["geometry"]), lambda p: np.column_stack(to_utm.transform(p[:, 0], p[:, 1])))
-
     eje = [to_utm.transform(x, y) for x, y in CIRCUNVALACION_NORTE]
     norte = sgeom.Polygon(eje + [(eje[-1][0], eje[-1][1] + 3000.0), (eje[0][0], eje[0][1] + 3000.0)])
-    # +2 y -2 m: cierra las rendijas que dejó redondear las coordenadas
-    geom = unary_union([a_utm(viejo).intersection(norte), a_utm(nuevo)]).buffer(2.0, join_style="mitre").buffer(-2.0, join_style="mitre")
-    geom = unary_union([p for p in shapely.get_parts(geom) if p.area >= 5_000])
-    centro = geom.representative_point()
-    lon, lat = to_wgs.transform(centro.x, centro.y)
-    nuevo["properties"].update(area_ha=round(geom.area / 10_000.0, 2), label_lon=round(float(lon), 6), label_lat=round(float(lat), 6))
-    en_grados = shapely.transform(geom, lambda p: np.round(np.column_stack(to_wgs.transform(p[:, 0], p[:, 1])), 6))
-    nuevo["geometry"] = json.loads(json.dumps(sgeom.mapping(en_grados)))
+    poner_geometria(nuevo, sin_restos(unary_union([en_utm(viejo).intersection(norte), en_utm(nuevo)])))
     fc["features"].remove(viejo)
-    for i, f in enumerate(fc["features"], start=1):
-        f["properties"]["id"] = i
 
 
-def separar_ricardo_balbin(fc: dict) -> None:
-    """Separa de Facundo Quiroga las manzanas al este de la calle Madariaga, que son Ricardo Balbín."""
-    entero = next(f for f in fc["features"] if f["properties"]["nombre"] == "Facundo Quiroga")
-    geom = shapely.transform(sgeom.shape(entero["geometry"]), lambda p: np.column_stack(to_utm.transform(p[:, 0], p[:, 1])))
-    (x0, y0), (x1, y1) = (to_utm.transform(*p) for p in MADARIAGA)
-    dx, dy = x1 - x0, y1 - y0  # la calle, prolongada para los dos lados
-    a, b = (x0 - dx, y0 - dy), (x1 + dx, y1 + dy)
-    este = sgeom.Polygon([a, b, (b[0] + 2000.0, b[1]), (a[0] + 2000.0, a[1])])
+def recortar_barrios(fc: dict) -> None:
+    """Agrega los barrios de RECORTES y les descuenta ese lugar a los que lo ocupaban."""
+    def poligono(puntos):
+        return sgeom.Polygon([to_utm.transform(x, y) for x, y in puntos])
 
-    balbin = json.loads(json.dumps(entero))
-    balbin["properties"].update(nombre="Ricardo Balbín", fuente="Plano de GEOFOR (26/12/2026) + calles de OSM")
-    for f, parte in ((entero, geom.difference(este)), (balbin, geom.intersection(este))):
-        centro = parte.representative_point()
-        lon, lat = to_wgs.transform(centro.x, centro.y)
-        f["properties"].update(area_ha=round(parte.area / 10_000.0, 2), label_lon=round(float(lon), 6), label_lat=round(float(lat), 6))
-        en_grados = shapely.transform(parte, lambda p: np.round(np.column_stack(to_wgs.transform(p[:, 0], p[:, 1])), 6))
-        f["geometry"] = json.loads(json.dumps(sgeom.mapping(en_grados)))
-    fc["features"].append(balbin)
-    fc["features"].sort(key=lambda f: (f["properties"]["sector"], f["properties"]["nombre"]))
-    for i, f in enumerate(fc["features"], start=1):
-        f["properties"]["id"] = i
+    renabap = {f["properties"]["nombre"]: f for f in json.loads((DESTINO / "renabap_formosa.geojson").read_text(encoding="utf-8"))["features"]}
+    for nombre, r in RECORTES.items():
+        nuevo = poligono(r["contorno"]) if "contorno" in r else en_utm(renabap[nombre])
+        comun = [(en_utm(f).intersection(nuevo).area, i) for i, f in enumerate(fc["features"])]
+        ocupantes = [fc["features"][i] for area, i in sorted(comun, reverse=True) if area > 100.0]
+        propiedades = {**ocupantes[0]["properties"], "nombre": nombre, "fuente": r.get("fuente", "Registro Nacional de Barrios Populares (ReNaBaP)")}
+        for f in ocupantes:
+            fuera = nuevo.union(poligono(r["alrededor"])) if f is ocupantes[0] and "alrededor" in r else nuevo
+            poner_geometria(f, sin_restos(en_utm(f).difference(fuera), minimo_ha=2.0))
+        fc["features"].append({"type": "Feature", "properties": propiedades, "geometry": None})
+        poner_geometria(fc["features"][-1], nuevo)
+    itati = next(f for f in fc["features"] if f["properties"]["nombre"] == "Virgen de Itatí")
+    itati["properties"].update(nombre="Virgen de Itatí I", fuente="Plano Oficial N° 5 (Ord. 6959) + notas de la Municipalidad")
 
 
 def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras) -> list:
@@ -395,7 +444,9 @@ def construir_capa_barrios_formosa():
 
     # Polígono interior del Anillo Principal Defendido (B1-B12): separa estrictamente barrios intramuros vs extramuros/periurbanos
     anillo_intramuros_wgs = [
-        (-58.2290, -26.1835),  # borde oeste de los lotes 97 y 96 (Plano N° 1)
+        (-58.2290, -26.1835),  # borde oeste de los lotes 97 y 96 (Plano N° 1): Av. 12 de Octubre, hasta la defensa
+        (-58.22797, -26.18628), (-58.22719, -26.18827), (-58.22656, -26.18985), (-58.22584, -26.19164), (-58.22555, -26.19230),
+        (-58.22473, -26.19439), (-58.22384, -26.19650), (-58.22344, -26.19759), (-58.22304, -26.19832), (-58.22287, -26.19848),
         (-58.2222, -26.1985),  # B5 Liborsi
         (-58.2203, -26.2001), (-58.2197, -26.2015),
         (-58.2177, -26.2010),  # B4 San Juan Bautista
@@ -661,13 +712,12 @@ def construir_capa_barrios_formosa():
             })
             bid += 1
 
+    fc = {"type": "FeatureCollection", "features": features}
+    corregir_facundo_quiroga(fc)
+    recortar_barrios(fc)
     features.sort(key=lambda f: (f["properties"]["sector"], f["properties"]["nombre"]))
     for idx, f in enumerate(features, start=1):
         f["properties"]["id"] = idx
-
-    fc = {"type": "FeatureCollection", "features": features}
-    corregir_facundo_quiroga(fc)
-    separar_ricardo_balbin(fc)
     print(f"  Total de barrios construidos: {len(features)}", flush=True)
 
     out_gj = DESTINO / "barrios_formosa_capital.geojson"
