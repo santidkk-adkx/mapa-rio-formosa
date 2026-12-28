@@ -18,11 +18,10 @@
    "lon": -58.21666,
    "lat": -26.21164,
    "h_entrada": 7.39,
-   "ha": 16.3,
+   "ha": 14.6,
    "barrios": [
     "San Jorge",
-    "Laura Vicuña",
-    "12 de Octubre"
+    "Laura Vicuña"
    ]
   },
   {
@@ -40,10 +39,11 @@
    "lon": -58.22702,
    "lat": -26.19734,
    "h_entrada": 9.62,
-   "ha": 24.8,
+   "ha": 24.1,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
+    "El Quebrachito",
     "16 de Julio"
    ]
   },
@@ -117,11 +117,11 @@
    "lon": -58.21347,
    "lat": -26.20761,
    "h_entrada": 11.29,
-   "ha": 121.1,
+   "ha": 121.2,
    "barrios": [
     "Virgen del Rosario",
-    "San Juan Bautista",
-    "Liborsi"
+    "Liborsi",
+    "San Juan Bautista"
    ]
   },
   {
@@ -203,7 +203,7 @@
    "h_entrada": 11.73,
    "ha": 12.6,
    "barrios": [
-    "Virgen de Itatí",
+    "Virgen de Itatí I",
     "Venezuela",
     "8 de Marzo"
    ]
@@ -406,11 +406,10 @@
    "lon": -58.21666,
    "lat": -26.21164,
    "h_entrada": 7.39,
-   "ha": 16.3,
+   "ha": 14.6,
    "barrios": [
     "San Jorge",
-    "Laura Vicuña",
-    "12 de Octubre"
+    "Laura Vicuña"
    ]
   },
   {
@@ -439,10 +438,11 @@
    "lon": -58.22702,
    "lat": -26.19734,
    "h_entrada": 9.62,
-   "ha": 24.8,
+   "ha": 24.1,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
+    "El Quebrachito",
     "16 de Julio"
    ]
   },
@@ -726,11 +726,10 @@
    "lon": -58.21666,
    "lat": -26.21164,
    "h_entrada": 7.39,
-   "ha": 16.3,
+   "ha": 14.6,
    "barrios": [
     "San Jorge",
-    "Laura Vicuña",
-    "12 de Octubre"
+    "Laura Vicuña"
    ]
   },
   {
@@ -748,10 +747,11 @@
    "lon": -58.22702,
    "lat": -26.19734,
    "h_entrada": 9.62,
-   "ha": 24.8,
+   "ha": 24.1,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
+    "El Quebrachito",
     "16 de Julio"
    ]
   },
@@ -793,11 +793,11 @@
    "lon": -58.21347,
    "lat": -26.20761,
    "h_entrada": 11.29,
-   "ha": 121.1,
+   "ha": 121.2,
    "barrios": [
     "Virgen del Rosario",
-    "San Juan Bautista",
-    "Liborsi"
+    "Liborsi",
+    "San Juan Bautista"
    ]
   },
   {
@@ -866,14 +866,15 @@
    "lon": -58.21109,
    "lat": -26.18109,
    "h_entrada": 11.64,
-   "ha": 183.4,
+   "ha": 153.0,
    "barrios": [
     "San Andrés II",
-    "Virgen de Itatí",
     "San Juan",
     "Lisbel Rivira",
     "Divino Niño Jesús",
-    "España"
+    "España",
+    "Virgen de Itatí II",
+    "San Antonio"
    ]
   },
   {
@@ -893,7 +894,7 @@
    "h_entrada": 11.73,
    "ha": 12.6,
    "barrios": [
-    "Virgen de Itatí",
+    "Virgen de Itatí I",
     "Venezuela",
     "8 de Marzo"
    ]
@@ -1117,11 +1118,10 @@
    "lon": -58.21666,
    "lat": -26.21164,
    "h_entrada": 7.39,
-   "ha": 16.3,
+   "ha": 14.6,
    "barrios": [
     "San Jorge",
-    "Laura Vicuña",
-    "12 de Octubre"
+    "Laura Vicuña"
    ]
   },
   {
@@ -1139,10 +1139,11 @@
    "lon": -58.22702,
    "lat": -26.19734,
    "h_entrada": 9.62,
-   "ha": 24.8,
+   "ha": 24.1,
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
+    "El Quebrachito",
     "16 de Julio"
    ]
   },
@@ -1210,14 +1211,15 @@
    "lon": -58.19585,
    "lat": -26.15805,
    "h_entrada": 11.61,
-   "ha": 172.4,
+   "ha": 142.5,
    "barrios": [
     "San Andrés II",
-    "Virgen de Itatí",
     "San Juan",
     "Lisbel Rivira",
     "España",
-    "Divino Niño Jesús"
+    "Divino Niño Jesús",
+    "Virgen de Itatí II",
+    "San Antonio"
    ]
   },
   {
@@ -1236,7 +1238,7 @@
    "lon": -58.21124,
    "lat": -26.18108,
    "h_entrada": 11.64,
-   "ha": 356.4,
+   "ha": 356.6,
    "barrios": [
     "Virgen del Rosario",
     "La Alborada",
@@ -1284,7 +1286,7 @@
    "h_entrada": 11.73,
    "ha": 12.6,
    "barrios": [
-    "Virgen de Itatí",
+    "Virgen de Itatí I",
     "Venezuela",
     "8 de Marzo"
    ]
