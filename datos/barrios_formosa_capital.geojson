@@ -2935,98 +2935,78 @@
         "id": 13,
         "nombre": "El Pucú",
         "sector": "Anillo Principal (B1–B12)",
-        "fuente": "Plano Oficial N° 5 (Ord. 6959)",
-        "area_ha": 43.69,
-        "label_lon": -58.22026,
-        "label_lat": -26.193094
+        "fuente": "Notas de la Municipalidad + calles de OSM",
+        "area_ha": 5.86,
+        "label_lon": -58.218851,
+        "label_lat": -26.200733
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              -58.218982,
-              -26.190185
+              -58.21758,
+              -26.19946
             ],
             [
-              -58.218978,
-              -26.190184
+              -58.2195,
+              -26.2001
             ],
             [
-              -58.21877,
-              -26.19069
+              -58.22038,
+              -26.20037
             ],
             [
-              -58.21857,
-              -26.19123
+              -58.22035,
+              -26.20054
             ],
             [
-              -58.21756,
-              -26.19089
+              -58.22031,
+              -26.2009
             ],
             [
-              -58.21655,
-              -26.19057
+              -58.22019,
+              -26.20124
             ],
             [
-              -58.21591,
-              -26.19037
+              -58.22005,
+              -26.20158
             ],
             [
-              -58.215916,
-              -26.190202
+              -58.2198,
+              -26.20185
             ],
             [
-              -58.215919,
-              -26.190128
+              -58.21946,
+              -26.20203
             ],
             [
-              -58.215881,
-              -26.190903
+              -58.21907,
+              -26.20209
             ],
             [
-              -58.215837,
-              -26.191234
+              -58.21851,
+              -26.2019
             ],
             [
-              -58.215705,
-              -26.191965
+              -58.21815,
+              -26.20147
             ],
             [
-              -58.21553,
-              -26.192588
+              -58.2178,
+              -26.20133
             ],
             [
-              -58.215109,
-              -26.193684
+              -58.21764,
+              -26.20136
             ],
             [
-              -58.219257,
-              -26.195016
+              -58.21723,
+              -26.20042
             ],
             [
-              -58.219328,
-              -26.195107
-            ],
-            [
-              -58.220374,
-              -26.19541
-            ],
-            [
-              -58.223107,
-              -26.196317
-            ],
-            [
-              -58.22382,
-              -26.19652
-            ],
-            [
-              -58.225504,
-              -26.19229
-            ],
-            [
-              -58.218982,
-              -26.190185
+              -58.21758,
+              -26.19946
             ]
           ]
         ]
@@ -4825,10 +4805,10 @@
       "type": "Feature",
       "properties": {
         "id": 23,
-        "nombre": "Illia I",
+        "nombre": "Illia I y II",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
-        "area_ha": 10.86,
+        "area_ha": 11.41,
         "label_lon": -58.211902,
         "label_lat": -26.187158
       },
@@ -4836,6 +4816,10 @@
         "type": "Polygon",
         "coordinates": [
           [
+            [
+              -58.214808,
+              -26.189022
+            ],
             [
               -58.214892,
               -26.188746
@@ -4889,91 +4873,12 @@
               -26.187499
             ],
             [
-              -58.214572,
-              -26.188764
-            ],
-            [
-              -58.214821,
-              -26.188805
-            ],
-            [
-              -58.214867,
-              -26.188798
-            ],
-            [
-              -58.214892,
-              -26.188746
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": 24,
-        "nombre": "Illia II",
-        "sector": "Anillo Principal (B1–B12)",
-        "fuente": "Plano Oficial N° 5 (Ord. 6959)",
-        "area_ha": 5.85,
-        "label_lon": -58.211321,
-        "label_lat": -26.189329
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -58.214848,
-              -26.188807
-            ],
-            [
-              -58.214572,
-              -26.188764
-            ],
-            [
               -58.212465,
               -26.188076
             ],
             [
               -58.212395,
-              -26.188249
-            ],
-            [
-              -58.211276,
-              -26.187868
-            ],
-            [
-              -58.210459,
-              -26.189908
-            ],
-            [
-              -58.210466,
-              -26.190548
-            ],
-            [
-              -58.211966,
-              -26.190535
-            ],
-            [
-              -58.211952,
-              -26.189181
-            ],
-            [
-              -58.212849,
-              -26.189173
-            ],
-            [
-              -58.212906,
-              -26.18904
-            ],
-            [
-              -58.214175,
-              -26.189448
-            ],
-            [
-              -58.214388,
-              -26.188912
+              -26.18825
             ],
             [
               -58.214485,
@@ -4986,10 +4891,6 @@
             [
               -58.214808,
               -26.189022
-            ],
-            [
-              -58.214848,
-              -26.188807
             ]
           ]
         ]
@@ -4998,11 +4899,11 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 25,
+        "id": 24,
         "nombre": "Incone",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
-        "area_ha": 39.77,
+        "area_ha": 42.76,
         "label_lon": -58.211699,
         "label_lat": -26.193246
       },
@@ -5055,24 +4956,24 @@
               -26.188912
             ],
             [
-              -58.214175,
-              -26.189448
-            ],
-            [
-              -58.212906,
-              -26.18904
+              -58.21313,
+              -26.18849
             ],
             [
               -58.212849,
               -26.189173
             ],
             [
-              -58.211952,
-              -26.189181
+              -58.210745,
+              -26.189191
             ],
             [
-              -58.211966,
-              -26.190535
+              -58.210459,
+              -26.189908
+            ],
+            [
+              -58.210466,
+              -26.190548
             ],
             [
               -58.210202,
@@ -5205,7 +5106,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 26,
+        "id": 25,
         "nombre": "Independencia",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -5340,7 +5241,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 27,
+        "id": 26,
         "nombre": "Juan Manuel de Rosas",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -5461,7 +5362,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 28,
+        "id": 27,
         "nombre": "Kennedy",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -5654,11 +5555,11 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 29,
+        "id": 28,
         "nombre": "La Alborada",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
-        "area_ha": 54.56,
+        "area_ha": 56.88,
         "label_lon": -58.206885,
         "label_lat": -26.191652
       },
@@ -5707,16 +5608,20 @@
               -26.189908
             ],
             [
-              -58.211276,
-              -26.187868
+              -58.210745,
+              -26.189191
+            ],
+            [
+              -58.212849,
+              -26.189173
+            ],
+            [
+              -58.21313,
+              -26.18849
             ],
             [
               -58.210152,
               -26.187491
-            ],
-            [
-              -58.208084,
-              -26.186832
             ],
             [
               -58.206536,
@@ -5799,7 +5704,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 30,
+        "id": 29,
         "nombre": "La Estrella",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -5940,7 +5845,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 31,
+        "id": 30,
         "nombre": "La Floresta",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -6101,7 +6006,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 32,
+        "id": 31,
         "nombre": "La Paz",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -6232,7 +6137,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 33,
+        "id": 32,
         "nombre": "La Pilar",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -6381,7 +6286,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 34,
+        "id": 33,
         "nombre": "Las Delicias",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -6564,7 +6469,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 35,
+        "id": 34,
         "nombre": "Libertad",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -6681,37 +6586,77 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 36,
+        "id": 35,
         "nombre": "Liborsi",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
-        "area_ha": 41.32,
-        "label_lon": -58.2188,
-        "label_lat": -26.196828
+        "area_ha": 85.01,
+        "label_lon": -58.221863,
+        "label_lat": -26.195081
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              -58.223487,
-              -26.197461
+              -58.218982,
+              -26.190185
             ],
             [
-              -58.22345,
-              -26.19745
+              -58.218978,
+              -26.190184
             ],
             [
-              -58.22382,
-              -26.19652
+              -58.21877,
+              -26.19069
             ],
             [
-              -58.223107,
-              -26.196317
+              -58.21857,
+              -26.19123
             ],
             [
-              -58.220374,
-              -26.19541
+              -58.21756,
+              -26.19089
+            ],
+            [
+              -58.21655,
+              -26.19057
+            ],
+            [
+              -58.21591,
+              -26.19037
+            ],
+            [
+              -58.215916,
+              -26.190202
+            ],
+            [
+              -58.215919,
+              -26.190128
+            ],
+            [
+              -58.215881,
+              -26.190903
+            ],
+            [
+              -58.215837,
+              -26.191234
+            ],
+            [
+              -58.215705,
+              -26.191965
+            ],
+            [
+              -58.21553,
+              -26.192588
+            ],
+            [
+              -58.215109,
+              -26.193684
+            ],
+            [
+              -58.219257,
+              -26.195016
             ],
             [
               -58.219328,
@@ -6824,6 +6769,18 @@
             [
               -58.223487,
               -26.197461
+            ],
+            [
+              -58.22345,
+              -26.19745
+            ],
+            [
+              -58.225504,
+              -26.19229
+            ],
+            [
+              -58.218982,
+              -26.190185
             ]
           ]
         ]
@@ -6832,7 +6789,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 37,
+        "id": 36,
         "nombre": "Lisbel Rivira",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -7165,7 +7122,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 38,
+        "id": 37,
         "nombre": "Malvinas",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -7360,7 +7317,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 39,
+        "id": 38,
         "nombre": "Mariano Moreno",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -7451,7 +7408,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 40,
+        "id": 39,
         "nombre": "Obrero",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -7562,7 +7519,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 41,
+        "id": 40,
         "nombre": "Parque Industrial",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -7749,7 +7706,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 42,
+        "id": 41,
         "nombre": "Parque Tecnológico",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -7950,7 +7907,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 43,
+        "id": 42,
         "nombre": "Parque Urbano",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -8049,7 +8006,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 44,
+        "id": 43,
         "nombre": "Ricardo Balbín",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "Notas de la Municipalidad + calles de OSM",
@@ -8144,7 +8101,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 45,
+        "id": 44,
         "nombre": "Roberto Sotelo",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -8191,7 +8148,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 46,
+        "id": 45,
         "nombre": "San Agustín",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -8450,7 +8407,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 47,
+        "id": 46,
         "nombre": "San Andrés",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -8513,7 +8470,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 48,
+        "id": 47,
         "nombre": "San Andrés II",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -8888,7 +8845,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 49,
+        "id": 48,
         "nombre": "San Antonio",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -9037,7 +8994,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 50,
+        "id": 49,
         "nombre": "San Cayetano",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -9128,7 +9085,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 51,
+        "id": 50,
         "nombre": "San Francisco",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -9279,7 +9236,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 52,
+        "id": 51,
         "nombre": "San Isidro Labrador",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -9370,7 +9327,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 53,
+        "id": 52,
         "nombre": "San José Obrero",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -9941,7 +9898,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 54,
+        "id": 53,
         "nombre": "San Juan",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -10388,11 +10345,11 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 55,
+        "id": 54,
         "nombre": "San Juan Bautista",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
-        "area_ha": 66.03,
+        "area_ha": 62.19,
         "label_lon": -58.212792,
         "label_lat": -26.203689
       },
@@ -10400,30 +10357,6 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [
-              -58.217844,
-              -26.200674
-            ],
-            [
-              -58.217832,
-              -26.200846
-            ],
-            [
-              -58.217792,
-              -26.201023
-            ],
-            [
-              -58.2197,
-              -26.2015
-            ],
-            [
-              -58.220203,
-              -26.200327
-            ],
-            [
-              -58.217581,
-              -26.199461
-            ],
             [
               -58.21614,
               -26.199002
@@ -10465,8 +10398,12 @@
               -26.198285
             ],
             [
-              -58.213378,
+              -58.21339,
               -26.198279
+            ],
+            [
+              -58.213389,
+              -26.198276
             ],
             [
               -58.213547,
@@ -10661,16 +10598,20 @@
               -26.200596
             ],
             [
-              -58.217247,
-              -26.200453
+              -58.217245,
+              -26.200455
             ],
             [
-              -58.217297,
-              -26.200494
+              -58.21723,
+              -26.20042
             ],
             [
-              -58.217844,
-              -26.200674
+              -58.21758,
+              -26.199461
+            ],
+            [
+              -58.21614,
+              -26.199002
             ]
           ]
         ]
@@ -10679,7 +10620,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 56,
+        "id": 55,
         "nombre": "San Martín",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -11218,7 +11159,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 57,
+        "id": 56,
         "nombre": "San Miguel",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -11493,7 +11434,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 58,
+        "id": 57,
         "nombre": "San Pedro",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -11616,7 +11557,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 59,
+        "id": 58,
         "nombre": "Santa Lucía",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -11675,7 +11616,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 60,
+        "id": 59,
         "nombre": "Santa Rosa",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -11864,7 +11805,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 61,
+        "id": 60,
         "nombre": "Venezuela",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -11995,7 +11936,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 62,
+        "id": 61,
         "nombre": "Vial",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -12118,7 +12059,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 63,
+        "id": 62,
         "nombre": "Villa Hermosa",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -12369,7 +12310,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 64,
+        "id": 63,
         "nombre": "Villa Lourdes",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -12444,7 +12385,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 65,
+        "id": 64,
         "nombre": "Virgen de Itatí I",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "Plano Oficial N° 5 (Ord. 6959) + notas de la Municipalidad",
@@ -12547,7 +12488,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 66,
+        "id": 65,
         "nombre": "Virgen de Itatí II",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "Registro Nacional de Barrios Populares (ReNaBaP) + notas de la Municipalidad + calles de OSM",
@@ -12630,7 +12571,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 67,
+        "id": 66,
         "nombre": "Virgen del Rosario",
         "sector": "Anillo Principal (B1–B12)",
         "fuente": "OSM + Catastro Municipal",
@@ -12849,7 +12790,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 68,
+        "id": 67,
         "nombre": "1º de Mayo",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -13102,7 +13043,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 69,
+        "id": 68,
         "nombre": "20 de Julio",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -13205,7 +13146,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 70,
+        "id": 69,
         "nombre": "6 de Enero",
         "sector": "Circuito Cinco",
         "fuente": "Notas de la Municipalidad y de prensa + calles de OSM",
@@ -13316,7 +13257,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 71,
+        "id": 70,
         "nombre": "7 de Mayo",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -13543,7 +13484,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 72,
+        "id": 71,
         "nombre": "8 de Marzo (C5)",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -14068,7 +14009,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 73,
+        "id": 72,
         "nombre": "8 de Octubre",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -14167,7 +14108,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 74,
+        "id": 73,
         "nombre": "Antenor Gauna",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -14564,7 +14505,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 75,
+        "id": 74,
         "nombre": "Don Joaquín",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -14795,7 +14736,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 76,
+        "id": 75,
         "nombre": "El Mirador",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -15046,7 +14987,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 77,
+        "id": 76,
         "nombre": "El Palomar",
         "sector": "Circuito Cinco",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -15401,7 +15342,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 78,
+        "id": 77,
         "nombre": "El Porvenir",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -15920,7 +15861,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 79,
+        "id": 78,
         "nombre": "El Quebranto",
         "sector": "Circuito Cinco",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -16065,7 +16006,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 80,
+        "id": 79,
         "nombre": "Eva Perón",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -16408,7 +16349,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 81,
+        "id": 80,
         "nombre": "Juan Domingo Perón",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -16631,7 +16572,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 82,
+        "id": 81,
         "nombre": "La Esperanza",
         "sector": "Circuito Cinco",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -17064,7 +17005,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 83,
+        "id": 82,
         "nombre": "La Maroma",
         "sector": "Circuito Cinco",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -17107,7 +17048,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 84,
+        "id": 83,
         "nombre": "La Mercedes",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -17182,7 +17123,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 85,
+        "id": 84,
         "nombre": "Las Orquídeas",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -17433,7 +17374,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 86,
+        "id": 85,
         "nombre": "Los Inmigrantes",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -17684,7 +17625,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 87,
+        "id": 86,
         "nombre": "Mbiguá",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -17787,8 +17728,8 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 88,
-        "nombre": "Monte Agudo",
+        "id": 87,
+        "nombre": "Monteagudo",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
         "area_ha": 28.41,
@@ -17966,7 +17907,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 89,
+        "id": 88,
         "nombre": "Nuestra Señora de Luján",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -19029,7 +18970,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 90,
+        "id": 89,
         "nombre": "República Argentina",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -19520,7 +19461,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 91,
+        "id": 90,
         "nombre": "Simón Bolívar",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -19665,7 +19606,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 92,
+        "id": 91,
         "nombre": "Stella Maris",
         "sector": "Circuito Cinco",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -19760,7 +19701,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 93,
+        "id": 92,
         "nombre": "Urbanización Maradona",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -20121,7 +20062,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 94,
+        "id": 93,
         "nombre": "Urbanización San Isidro",
         "sector": "Circuito Cinco",
         "fuente": "OSM + Catastro Municipal",
@@ -20830,7 +20771,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 95,
+        "id": 94,
         "nombre": "Doña Valentina",
         "sector": "Periurbano Norte",
         "fuente": "OSM + Catastro Municipal",
@@ -21531,7 +21472,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 96,
+        "id": 95,
         "nombre": "Namqom",
         "sector": "Periurbano Norte",
         "fuente": "OSM + Catastro Municipal",
@@ -23410,7 +23351,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 97,
+        "id": 96,
         "nombre": "Polo Científico, Tecnológico y de Innovación",
         "sector": "Periurbano Norte",
         "fuente": "OSM + Catastro Municipal",
@@ -23779,7 +23720,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 98,
+        "id": 97,
         "nombre": "12 de Octubre",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -25268,7 +25209,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 99,
+        "id": 98,
         "nombre": "16 de Julio",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -25963,7 +25904,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 100,
+        "id": 99,
         "nombre": "El Quebrachito",
         "sector": "Periurbano Oeste",
         "fuente": "Registro Nacional de Barrios Populares (ReNaBaP)",
@@ -26094,7 +26035,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 101,
+        "id": 100,
         "nombre": "La Nueva Formosa",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -26535,7 +26476,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 102,
+        "id": 101,
         "nombre": "Laura Vicuña",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -27578,7 +27519,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 103,
+        "id": 102,
         "nombre": "Lote 110 (28 de Junio)",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -28189,7 +28130,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 104,
+        "id": 103,
         "nombre": "Lote 111 (Salvador Gurrieri)",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -28368,7 +28309,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 105,
+        "id": 104,
         "nombre": "Lote 115 / San Antonio Sur",
         "sector": "Periurbano Oeste",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -28571,7 +28512,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 106,
+        "id": 105,
         "nombre": "Nueva Italia",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -29524,7 +29465,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 107,
+        "id": 106,
         "nombre": "Procrear",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -29711,7 +29652,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 108,
+        "id": 107,
         "nombre": "Sagrado Corazón de María",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
@@ -29994,11 +29935,11 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 109,
+        "id": 108,
         "nombre": "San Jorge",
         "sector": "Periurbano Oeste",
         "fuente": "OSM + Catastro Municipal",
-        "area_ha": 131.51,
+        "area_ha": 129.77,
         "label_lon": -58.212484,
         "label_lat": -26.219938
       },
@@ -30007,14 +29948,6 @@
         "coordinates": [
           [
             [
-              [
-                -58.212713,
-                -26.22016
-              ],
-              [
-                -58.212776,
-                -26.220093
-              ],
               [
                 -58.212857,
                 -26.220044
@@ -30586,19 +30519,19 @@
               [
                 -58.212713,
                 -26.22016
+              ],
+              [
+                -58.212776,
+                -26.220093
+              ],
+              [
+                -58.212857,
+                -26.220044
               ]
             ]
           ],
           [
             [
-              [
-                -58.221437,
-                -26.201422
-              ],
-              [
-                -58.221363,
-                -26.201374
-              ],
               [
                 -58.22117,
                 -26.201291
@@ -30624,24 +30557,56 @@
                 -26.20049
               ],
               [
-                -58.220352,
-                -26.200403
+                -58.220369,
+                -26.200431
               ],
               [
-                -58.220203,
-                -26.200327
+                -58.22035,
+                -26.20054
               ],
               [
-                -58.2197,
-                -26.2015
+                -58.22031,
+                -26.2009
               ],
               [
-                -58.217792,
-                -26.201023
+                -58.22019,
+                -26.20124
               ],
               [
-                -58.217762,
-                -26.201152
+                -58.22005,
+                -26.20158
+              ],
+              [
+                -58.2198,
+                -26.20185
+              ],
+              [
+                -58.21946,
+                -26.20203
+              ],
+              [
+                -58.21907,
+                -26.20209
+              ],
+              [
+                -58.21851,
+                -26.2019
+              ],
+              [
+                -58.21815,
+                -26.20147
+              ],
+              [
+                -58.2178,
+                -26.20133
+              ],
+              [
+                -58.21764,
+                -26.20136
+              ],
+              [
+                -58.217629,
+                -26.201334
               ],
               [
                 -58.217616,
@@ -31978,24 +31943,14 @@
               [
                 -58.221437,
                 -26.201422
-              ]
-            ],
-            [
-              [
-                -58.212162,
-                -26.209459
               ],
               [
-                -58.212264,
-                -26.209492
+                -58.221363,
+                -26.201374
               ],
               [
-                -58.212163,
-                -26.209493
-              ],
-              [
-                -58.212162,
-                -26.209459
+                -58.22117,
+                -26.201291
               ]
             ]
           ]
@@ -32005,7 +31960,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 110,
+        "id": 109,
         "nombre": "Nueva Pompeya",
         "sector": "Periurbano Sur",
         "fuente": "OSM + Catastro Municipal",
@@ -33562,7 +33517,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 111,
+        "id": 110,
         "nombre": "Santa Isabel",
         "sector": "Periurbano Sur",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -33873,7 +33828,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 112,
+        "id": 111,
         "nombre": "Villa Trinidad",
         "sector": "Periurbano Sur",
         "fuente": "OSM + Catastro Municipal",
@@ -34276,7 +34231,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 113,
+        "id": 112,
         "nombre": "Villa del Carmen",
         "sector": "Periurbano Sur",
         "fuente": "OSM + Catastro Municipal",
@@ -36387,7 +36342,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 114,
+        "id": 113,
         "nombre": "Doña Lola / El Mangal (Extramuros)",
         "sector": "Ribereño Extramuros",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -36758,7 +36713,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 115,
+        "id": 114,
         "nombre": "Isla de Oro",
         "sector": "Ribereño Extramuros",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",
@@ -36805,7 +36760,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": 116,
+        "id": 115,
         "nombre": "Ribera San Agustín (Extramuros)",
         "sector": "Ribereño Extramuros",
         "fuente": "Plano Oficial N° 5 (Ord. 6959)",

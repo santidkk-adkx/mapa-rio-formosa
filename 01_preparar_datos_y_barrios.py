@@ -164,6 +164,9 @@ MANZANA_MAX_M2 = 60_000.0
 MUNICIPAL = json.loads((DESTINO / "rotulos_barrios_municipal.json").read_text(encoding="utf-8"))
 PUNTOS_EXTRA = {nombre: [(lon, lat) for lon, lat, _plano in pts] for nombre, pts in MUNICIPAL["rotulos"].items()}
 PUNTOS_EXTRA["Bernardino Rivadavia (Lote 4)"] += [(-58.1512, -26.1932), (-58.1490, -26.2015), (-58.1500, -26.2070)]
+# Los planos escriben "El Pucú" al norte de la Ruta 11, pero ahí es Liborsi: así figuran su centro de salud (Corrientes y 5ª) y sus
+# escuelas en el listado de la Provincia y lo nombra la Municipalidad (higiene-urbana/4644), que a veces pone "El Pucú (ex Liborsi)".
+PUNTOS_EXTRA["Liborsi"] = PUNTOS_EXTRA.pop("El Pucú") + [(-58.2195, -26.1905)]
 
 
 def calles_entre_lotes() -> list[sgeom.LineString]:
@@ -236,6 +239,14 @@ RECORTES = {
         "fuente": "Registro Nacional de Barrios Populares (ReNaBaP) + notas de la Municipalidad + calles de OSM"},
     # La Municipalidad lo nombra aparte de Facundo Quiroga (por ejemplo, higiene-urbana/7289 y 8164)
     "Fachini": {},
+    # Cruzando la Ruta 11 desde Liborsi: José M. Uriburu, entre Atilio Cabrera y Emilio Mancebo, y Emilio Mancebo hasta la barrera
+    # (higiene-urbana/4640, 4644, 4651 y 4670). La Provincia ubica su centro de salud en Av. Arturo Illia y Atilio Cabrera.
+    "El Pucú": {
+        "contorno": [(-58.21758, -26.19946), (-58.21950, -26.20010), (-58.22038, -26.20037), (-58.22035, -26.20054),
+                     (-58.22031, -26.20090), (-58.22019, -26.20124), (-58.22005, -26.20158), (-58.21980, -26.20185),
+                     (-58.21946, -26.20203), (-58.21907, -26.20209), (-58.21851, -26.20190), (-58.21815, -26.20147),
+                     (-58.21780, -26.20133), (-58.21764, -26.20136), (-58.21723, -26.20042)],
+        "fuente": "Notas de la Municipalidad + calles de OSM"},
 }
 
 
@@ -541,6 +552,8 @@ def construir_capa_barrios_formosa():
         "Salvador Gurrieri": "Lote 111 (Salvador Gurrieri)",
         "COVIFOL": "CO.VI.FOL.",
         "PROCREAR": "Procrear",
+        "Monte Agudo": "Monteagudo",  # como lo escribe la Municipalidad
+        "Illia I": "Illia I y II",  # contiguos, al norte de Av. Kirchner; ninguna fuente dice en qué calle termina cada uno
     }
 
     semillas = []
@@ -603,10 +616,8 @@ def construir_capa_barrios_formosa():
         ("La Maroma", -58.1511, -26.1494),
         ("La Estrella", -58.1945, -26.1640),
         ("La Esperanza", -58.1725, -26.1305),
-        ("El Pucú", -58.2195, -26.1905),
         ("Parque Tecnológico", -58.2028, -26.2133),
         ("Fleming", -58.1721, -26.1680),
-        ("Illia II", -58.2115, -26.1886),
         ("Isla de Oro", -58.1410, -26.2080),  # rótulo del Plano N° 5: afuera de la defensa
         ("Ribera San Agustín (Extramuros)", -58.1572, -26.1632),
         ("Doña Lola / El Mangal (Extramuros)", -58.1605, -26.1745),  # antes caía dentro del río; ubicación aproximada
