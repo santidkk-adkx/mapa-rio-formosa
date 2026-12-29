@@ -283,7 +283,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h3>5. Rangos</h3>
   <p>El cálculo se repite 40 veces con errores al azar en las alturas (de 0,17 m de desvío en las defensas medidas a 0,40 m en el terreno lejos del láser) y en el cero del puerto (entre 47,25 y 47,35 m). En la mitad de esas veces la explanada del puerto de cargas está abierta. El rango de cada barrio deja afuera el 10 % más bajo y el 10 % más alto. Se dice que el río “empieza a entrar” cuando moja el 5 % del barrio.</p>
   <h3>6. Barrios</h3>
-  <p>No encontramos límites oficiales de toda la ciudad en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959), de las calles que nombran las notas de la Municipalidad y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Para El Quebrachito, Fachini y Virgen de Itatí II se usó además el Registro Nacional de Barrios Populares (ReNaBaP), que es oficial pero tiene solo una parte de los barrios. Son aproximados y no tienen valor legal ni catastral.</p>
+  <p>No encontramos límites oficiales de toda la ciudad en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959), de las calles que nombran las notas de la Municipalidad y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Para El Quebrachito, Fachini, Laura Vicuña, Lote 148 y Virgen de Itatí II se usó además el Registro Nacional de Barrios Populares (ReNaBaP), que es oficial pero tiene solo una parte de los barrios. Son aproximados y no tienen valor legal ni catastral.</p>
   <h3>7. Altura de hoy y pronóstico</h3>
   <p>Se leen al abrir el mapa, y cada media hora mientras está abierto, desde un <a href="https://santidkk-adkx.github.io/rio-formosa/" target="_blank" rel="noopener">pronóstico personal, también no oficial</a>. Su <a href="https://santidkk-adkx.github.io/rio-formosa/metodo/" target="_blank" rel="noopener">método y su nivel de confianza</a> están explicados aparte. La altura de hoy es la lectura de Prefectura, sin ajustes. El control por fecha usa el valor más probable de la última corrida, que está en la escala diaria del INA: en esta crecida da unos centímetros más que la lectura. El río puede quedar arriba o abajo de ese valor: el rango que se muestra debería acertar unas 8 de cada 10 veces, y en esta crecida la confianza es menor.</p>
 
@@ -342,7 +342,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261229c"></script>
+<script src="datos_mapa_ciudad.js?v=20261229d"></script>
 <script>
 (async function () {
   "use strict";
@@ -1157,7 +1157,9 @@ python 04_exportar_paquete_web.py</pre>
   }
 
   const OTRO_NOMBRE = { "Villa del Carmen": "Virgen del Carmen", "Virgen de Itatí I": "Itatí 1", "Virgen de Itatí II": "Itatí 2",
-    "Liborsi": "también llamado El Pucú", "Illia I y II": "Illia 1, Illia 2, Illia II", "Monteagudo": "Monte Agudo" };
+    "Liborsi": "también llamado El Pucú", "Illia I y II": "Illia 1, Illia 2, Illia II", "Monteagudo": "Monte Agudo",
+    "La Nueva Formosa": "lotes 131, 132, 149 y 150", "Sagrado Corazón de María": "lotes 113 y 132", "12 de Octubre": "lote 112", "16 de Julio": "lote 114",
+    "La Paulina (Aires del Sur)": "lote 133", "Nueva Italia": "lote 168", "Don Atlántico": "lote 167" };
   function dibujarLista() {
     const q = sinTildes($("buscar")?.value || "");
     const items = barrios.filter(b => sinTildes(`${b.nombre} ${OTRO_NOMBRE[b.nombre] || ""}`).includes(q)).map(b => ({ b, x: situacion(b.id) })).sort((a, c) => desde(a.x.s) - desde(c.x.s) || a.b.nombre.localeCompare(c.b.nombre, "es"));
