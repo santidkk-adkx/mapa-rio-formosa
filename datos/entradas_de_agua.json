@@ -78,6 +78,17 @@
    ]
   },
   {
+   "tipo": "barrera de barrio",
+   "lon": -58.19614,
+   "lat": -26.15697,
+   "h_entrada": 10.15,
+   "ha": 4.8,
+   "barrios": [
+    "Fachini",
+    "Facundo Quiroga"
+   ]
+  },
+  {
    "tipo": "terreno",
    "lon": -58.26573,
    "lat": -26.2509,
@@ -843,6 +854,17 @@
    ]
   },
   {
+   "tipo": "barrera de barrio",
+   "lon": -58.19614,
+   "lat": -26.15697,
+   "h_entrada": 10.15,
+   "ha": 4.8,
+   "barrios": [
+    "Fachini",
+    "Facundo Quiroga"
+   ]
+  },
+  {
    "tipo": "terreno",
    "lon": -58.26573,
    "lat": -26.2509,
@@ -1261,6 +1283,17 @@
    "ha": 3.0,
    "barrios": [
     "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "barrera de barrio",
+   "lon": -58.19614,
+   "lat": -26.15697,
+   "h_entrada": 10.15,
+   "ha": 4.8,
+   "barrios": [
+    "Fachini",
+    "Facundo Quiroga"
    ]
   },
   {

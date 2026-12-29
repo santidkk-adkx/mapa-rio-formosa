@@ -218,6 +218,8 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, auditoria: dict)
     for esc, pasos in json.loads((DATOS / "entradas_de_agua.json").read_text(encoding="utf-8")).items():
         lista = []
         for p in pasos:
+            if p["tipo"] == "barrera de barrio":  # lleva una altura pareja supuesta: no se sabe en qué lugar cede
+                continue
             q = sgeom.Point(to_utm.transform(p["lon"], p["lat"]))
             debil = next((d for d in puntos_debiles if mismo(d, p, q)), None) if esc == "E2" else None
             if debil:

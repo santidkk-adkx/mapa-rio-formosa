@@ -43,7 +43,8 @@ COTA_OFICIAL_DEFENSA = 59.00
 # Ensamble para dar rangos en vez de una sola altura.
 N_ENSAMBLE = 40
 # Error de cota (1 sigma) según de dónde sale cada altura. El del terreno, 0,25 m cerca del láser y 0,40 lejos, viene del paso 01b
-SIGMA_M = {"defensa_medida": 0.17, "defensa_supuesta": 0.25, "calzada_con_laser": 0.25, "cauce": 0.10, "paso_sin_confirmar": 0.12}
+SIGMA_M = {"defensa_medida": 0.17, "defensa_supuesta": 0.25, "calzada_con_laser": 0.25, "cauce": 0.10, "paso_sin_confirmar": 0.12,
+           "barrera_de_barrio": 0.05}  # su altura es la del río cuando entró el agua, y no una medición del terreno
 ALCANCE_LASER_CALZADA_M = 300.0
 CORRELACION_CELDAS = 6         # suavizado del error, ~90 m (a esa distancia los errores medidos ya se parecen poco)
 CERO_PUERTO_RANGO = (47.25, 47.35)  # 47,35: agua del río según ICESat-2 (15 fechas) menos la lectura del puerto
@@ -140,6 +141,14 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
     mask_avenidas = (cota_av > 0) & ~(mask_pasos | mask_cauces_puentes)
     sigma[mask_avenidas & av_medida] = SIGMA_M["calzada_con_laser"]
     dem_calles = np.where(mask_avenidas, np.maximum(dem_base, cota_av), dem_base).astype(np.float32)
+    # Barreras de barrio que no están en el plano (paso 02b)
+    mask_barrio = np.zeros((H, W), dtype=bool)
+    for b in av["barreras_de_barrio"]:
+        m = to_mask([linea(*b["linea"], ancho=13.0)]) & ~mask_barreras_reales
+        cota = CERO_PUERTO_IGN + b["h_puerto"] + dz
+        sigma[m & (dem_calles < cota)] = SIGMA_M["barrera_de_barrio"]
+        dem_calles[m] = np.maximum(dem_calles, cota)[m]
+        mask_barrio |= m
 
     # 3. Cierre de los huecos del anillo, para los escenarios E2B y E3B
     def punta(tid, i):
@@ -227,7 +236,7 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
         "E3B": dem_E3B,
     }
     paso = {**aud["paso_sin_confirmar"], "z": dem_E2_paso, "mascara": mask_paso}
-    return dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_cauces, sigma, huecos, av["pasos"], paso
+    return dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_barrio, mask_cauces, sigma, huecos, av["pasos"], paso
 
 
 def resolver_minimax_dial_1cm(h_req: np.ndarray, semilla: np.ndarray):
@@ -414,11 +423,13 @@ def calcular_rangos(escenarios, seed_rio, dz_remanso, pix_por_barrio, sigma, pas
     return rangos
 
 
-def clasificar_mecanismo_ingreso(es_barrera: bool, es_avenida: bool, sector_barrio: str) -> str:
+def clasificar_mecanismo_ingreso(es_barrera: bool, es_avenida: bool, es_de_barrio: bool, sector_barrio: str) -> str:
     if sector_barrio == "Ribereño Extramuros":
         return "directo desde el río: está fuera de las defensas"
     if es_barrera:
         return "por encima de la defensa"
+    if es_de_barrio:
+        return "por la barrera del barrio"
     return "por encima de una avenida" if es_avenida else "por terreno sin defensa"
 
 
@@ -516,7 +527,7 @@ def calcular_puntos_debiles(escenarios, seed_rio, dz_remanso, mask_barreras, hue
     return sorted(salida, key=lambda f: f["h_entrada"])
 
 
-def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_avenidas, nombres, west, north, res) -> list[dict]:
+def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_avenidas, mask_barrio, nombres, west, north, res) -> list[dict]:
     """Pasos por donde el agua entra a terreno más bajo ocupado por barrios.
 
     Cada celda tiene un punto gobernante: el más alto del camino que recorre el agua. Cuando gobierna un terreno más
@@ -544,7 +555,7 @@ def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_ave
             continue
         lon, lat = to_wgs.transform(west + (e["k"] + 0.5) * res, north - (e["r"] + 0.5) * res)
         salida.append({
-            "tipo": "defensa" if mask_barreras[e["r"], e["k"]] else "calle" if mask_avenidas[e["r"], e["k"]] else "terreno",
+            "tipo": "defensa" if mask_barreras[e["r"], e["k"]] else "barrera de barrio" if mask_barrio[e["r"], e["k"]] else "calle" if mask_avenidas[e["r"], e["k"]] else "terreno",
             "lon": round(float(lon), 5), "lat": round(float(lat), 5), "h_entrada": round(e["h"], 2), "ha": round(float(ha.sum()), 1),
             "barrios": [nombres[int(j)] for j in np.argsort(-ha) if ha[j] >= max(1.0, 0.05 * ha.sum())],
         })
@@ -554,7 +565,7 @@ def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_ave
 def ejecutar_modelo_completo():
     t0 = time.time()
     print("[3A] Construyendo malla UTM 21S de ciudad completa (res = 15 m)...", flush=True)
-    dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_cauces, sigma, huecos, pasos, paso = construir_escenarios_ciudad(
+    dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_barrio, mask_cauces, sigma, huecos, pasos, paso = construir_escenarios_ciudad(
         *construir_malla_ciudad_utm(res=15.0)
     )
     # Re-obtener transform y bounds limpios
@@ -617,7 +628,7 @@ def ejecutar_modelo_completo():
         h_req = (z_obs - CERO_PUERTO_IGN - dz_remanso).astype(np.float32)
         h_crit, ctrl_arr, par_arr = resolver_minimax_dial_1cm(h_req, seed_rio)
         resultados_hcrit[esc_key] = h_crit
-        entradas[esc_key] = calcular_entradas(h_crit, ctrl_arr, z_rel_terreno, barrio_id_grid, mask_barreras_reales, mask_avenidas, nombres, west, north, res)
+        entradas[esc_key] = calcular_entradas(h_crit, ctrl_arr, z_rel_terreno, barrio_id_grid, mask_barreras_reales, mask_avenidas, mask_barrio, nombres, west, north, res)
         print(f"  [{esc_key}] Resuelto en {time.time()-ts:.2f} s", flush=True)
 
         h_crit_flat = h_crit.ravel()
@@ -656,7 +667,7 @@ def ejecutar_modelo_completo():
             cn = north - (cr + 0.5) * res
             clon, clat = to_wgs.transform(ce, cn)
             es_rebalse = bool(mask_b_flat[ctrl_cell])
-            mecanismo = clasificar_mecanismo_ingreso(es_rebalse, bool(avenida_flat[ctrl_cell]), props["sector"])
+            mecanismo = clasificar_mecanismo_ingreso(es_rebalse, bool(avenida_flat[ctrl_cell]), bool(mask_barrio.flat[ctrl_cell]), props["sector"])
 
             if esc_key == "E2":
                 rutas_ingreso_e2[str(bid)] = reconstruir_ruta_wgs84(pix_rep, par_flat, W, west, north, res)

@@ -43,6 +43,24 @@ CAUCES = [
     ((709930872,), "Riacho San Hilario", ((1200, 6.2), (99999, 8.2))),
     ((709930871, 693641902), "Riacho San Hilario", ((99999, 8.5),)),
 ]
+# Pasos de agua bajo una calle que no figuran en OpenStreetMap: nombre, altura del fondo en metros del puerto y trazado (lon, lat)
+CAUCES_DIBUJADOS = [
+    # Al este de la Ruta 11 el láser mide una zanja con el fondo entre 9,1 y 9,4 m, a la que el terreno le pone un tapón de 11,2 m en
+    # la rotonda. El 28/12/2026, con el río entre 10,3 y 10,4 m, dos vecinos contaron que el agua entraba al barrio por ahí
+    ("Zanja de Luján, bajo la Av. Constitución", 9.3, [[-58.19308, -26.14092], [-58.19274, -26.14129], [-58.19235, -26.14167], [-58.19196, -26.14205]]),
+    # En las imágenes satelitales, al norte de esta calle hay agua con 9,28, 9,70 y 9,72 m, y no con 9,08 m
+    ("Paso bajo el acceso a Juan Pablo II", 9.25, [[-58.19320, -26.14230], [-58.19319, -26.14260], [-58.19316, -26.14285]]),
+]
+# Calles altas que rodean un barrio y hacen de barrera, sin medir y fuera del Plano N° 5: barrio, metros del puerto y trazado.
+# Fachini se ve seco en las imágenes con el río en 9,28 m (2014), 9,72 m (2016) y 9,70 m (2019); el agua entró la noche del
+# 26/12/2026, con 10,15 m: esa es la altura que lleva. Al este cierra por donde llegaba el agua en 2019
+BARRERAS_DE_BARRIO = [
+    ("Fachini", 10.15, [[-58.19626, -26.15732], [-58.19620, -26.15715], [-58.19611, -26.15701], [-58.19591, -26.15690], [-58.19556, -26.15683],
+                        [-58.19541, -26.15676], [-58.19551, -26.15664], [-58.19559, -26.15645], [-58.19563, -26.15618], [-58.19565, -26.15591],
+                        [-58.19560, -26.15575], [-58.19540, -26.15570], [-58.19495, -26.15567], [-58.19480, -26.15577], [-58.19470, -26.15592],
+                        [-58.19460, -26.15610], [-58.19420, -26.15609], [-58.19390, -26.15606], [-58.19360, -26.15609], [-58.19330, -26.15613],
+                        [-58.19315, -26.15625], [-58.19291, -26.15639], [-58.19256, -26.15648]]),
+]
 # Bañados que se juntan con el río afuera de la malla: el agua entra por el borde desde esa altura del puerto. En el del este del
 # Circuito Cinco el láser mide el suelo entre 9,0 y 9,3 m, y las imágenes satelitales de otras crecidas dan lo mismo: con 9,08 m
 # (21/6/2019) tenía agua una quinta parte y con 9,28 m (19/7/2014), tres cuartas partes
@@ -98,7 +116,7 @@ def cauces_abiertos():
                     lon, lat = to_wgs.transform(*np.array(substring(linea, desde, min(hasta, linea.length)).coords).T)
                     salida.append({"nombre": nombre, "h_fondo": h, "linea": np.round(np.column_stack([lon, lat]), 6).tolist()})
                 desde = hasta
-    return salida
+    return salida + [{"nombre": nombre, "h_fondo": h, "linea": linea} for nombre, h, linea in CAUCES_DIBUJADOS]
 
 
 def muestrear(ds, banda, x, y, radio=0):
@@ -280,7 +298,8 @@ def main():
         lon, lat = np.concatenate(q["lineas"]).mean(axis=0)
         q["centro"] = [round(float(lon), 6), round(float(lat), 6)]
         print(f"  paso: {q['nombre']}, {q['tipo']}, {q.get('cauce', '-')}, en {lat:.4f}, {lon:.4f}")
-    salida = {"avenidas": avenidas, "calzadas": calzadas, "pasos": grupos, "cauces_abiertos": cauces_abiertos(), "entradas_por_borde": ENTRADAS_POR_BORDE}
+    salida = {"avenidas": avenidas, "calzadas": calzadas, "pasos": grupos, "cauces_abiertos": cauces_abiertos(), "entradas_por_borde": ENTRADAS_POR_BORDE,
+              "barreras_de_barrio": [{"barrio": barrio, "h_puerto": h, "linea": linea} for barrio, h, linea in BARRERAS_DE_BARRIO]}
     (DATOS / "avenidas_elevadas.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
 
 
