@@ -11,6 +11,7 @@ import io
 import json
 import math
 import re
+import time
 from pathlib import Path
 
 import matplotlib
@@ -32,6 +33,9 @@ from plano5 import a_utm, ejes_terraplenes
 
 DATOS = Path(__file__).resolve().parent / "datos"
 BBOX_LASER = (-58.25, -26.235, -58.13, -26.11)
+# El resto del mapa (sur, oeste, este y norte): sirve solo para el terreno (paso 01b)
+ALREDEDORES_LASER = ((-58.318, -26.302, -58.124, -26.235), (-58.318, -26.235, -58.25, -26.11),
+                     (-58.13, -26.235, -58.124, -26.11), (-58.318, -26.11, -58.124, -26.077))
 RANGO_ELIPSOIDAL_M = (61.4, 95.0)
 ONDULACION_GEOIDAL_SRVN16 = 17.611  # m: altura elipsoidal menos cota oficial en el punto NODAL 202 del IGN, en el centro de Formosa
 # Hasta el 27/12/2026 se usó 17,423, que deja todo lo medido con láser 19 cm alto. FABDEM y Copernicus se calibraron con ese valor
@@ -127,31 +131,35 @@ def descargar_ortoimagen_corredor(nombre_tif: str, bbox_wgs: tuple[float, float,
     print(f"  [Orto] Guardado {nombre_tif}: {ok}/{nx*ny} teselas ({out_tif.stat().st_size/1e6:.1f} MB)", flush=True)
 
 
-def descargar_fotones_ciudad() -> None:
-    """Baja de OpenAltimetry (NASA) todas las pasadas de ICESat-2 sobre la ciudad a datos/icesat2_atl03_ciudad.csv.gz."""
-    lon0, lat0, lon1, lat1 = BBOX_LASER
-    r = requests.get("https://cmr.earthdata.nasa.gov/search/granules.json", timeout=60, params={
-        "short_name": "ATL03", "version": "007", "bounding_box": ",".join(map(str, BBOX_LASER)), "page_size": 500})
-    pasadas = sorted({(e["time_start"][:10], int(e["producer_granule_id"].split("_")[2][:4])) for e in r.json()["feed"]["entry"]})
+def descargar_fotones(cajas, archivo: str) -> None:
+    """Baja de OpenAltimetry (NASA) todas las pasadas de ICESat-2 sobre esas cajas (lon/lat) a datos/<archivo>."""
     partes = []
-    for fecha, pista in pasadas:
-        r = requests.get("https://openaltimetry.earthdatacloud.nasa.gov/data/api/icesat2/atl03", timeout=180, params={
-            "minx": lon0, "miny": lat0, "maxx": lon1, "maxy": lat1, "date": fecha, "trackId": pista, "outputFormat": "json",
-            "beamNames": ["gt1l", "gt1r", "gt2l", "gt2r", "gt3l", "gt3r"]})
-        for haz in r.json() if r.ok else []:
-            for serie in haz.get("series", []):
-                if serie["data"] and any(k in serie["name"].lower() for k in ("high", "medium")):
-                    q = np.array([p[:3] for p in serie["data"]], dtype=float)
-                    partes.append(pd.DataFrame({"pasada": f"{fecha}_{haz['beam_name']}", "lat": q[:, 0].round(6),
-                                                "lon": q[:, 1].round(6), "h_elipsoidal": q[:, 2].round(2)}))
-        print(f"  {fecha}, pista {pista}: {sum(map(len, partes)):,} fotones acumulados", flush=True)
+    for caja in cajas:
+        r = requests.get("https://cmr.earthdata.nasa.gov/search/granules.json", timeout=60, params={
+            "short_name": "ATL03", "version": "007", "bounding_box": ",".join(map(str, caja)), "page_size": 500})
+        pasadas = sorted({(e["time_start"][:10], int(e["producer_granule_id"].split("_")[2][:4])) for e in r.json()["feed"]["entry"]})
+        for fecha, pista in pasadas:
+            for espera in (5, 15, 45, None):  # el servicio a veces corta los pedidos grandes
+                r = requests.get("https://openaltimetry.earthdatacloud.nasa.gov/data/api/icesat2/atl03", timeout=240, params={
+                    "minx": caja[0], "miny": caja[1], "maxx": caja[2], "maxy": caja[3], "date": fecha, "trackId": pista,
+                    "outputFormat": "json", "beamNames": ["gt1l", "gt1r", "gt2l", "gt2r", "gt3l", "gt3r"]})
+                if r.ok or espera is None:
+                    break
+                time.sleep(espera)
+            for haz in r.json() if r.ok else []:
+                for serie in haz.get("series", []):
+                    if serie["data"] and any(k in serie["name"].lower() for k in ("high", "medium")):
+                        q = np.array([p[:3] for p in serie["data"]], dtype=float)
+                        partes.append(pd.DataFrame({"pasada": f"{fecha}_{haz['beam_name']}", "lat": q[:, 0].round(6),
+                                                    "lon": q[:, 1].round(6), "h_elipsoidal": q[:, 2].round(2)}))
+            print(f"  {fecha}, pista {pista}: {sum(map(len, partes)):,} fotones acumulados" + ("" if r.ok else f" (error {r.status_code})"), flush=True)
     df = pd.concat(partes, ignore_index=True).sort_values(["pasada", "lat"])
-    df[df.h_elipsoidal.between(*RANGO_ELIPSOIDAL_M)].to_csv(DATOS / "icesat2_atl03_ciudad.csv.gz", index=False)
+    df[df.h_elipsoidal.between(*RANGO_ELIPSOIDAL_M)].to_csv(DATOS / archivo, index=False)
 
 
-def leer_fotones() -> pd.DataFrame:
-    """Fotones láser ICESat-2 sobre la ciudad (2018 en adelante) con la altura en metros IGN."""
-    df = pd.read_csv(DATOS / "icesat2_atl03_ciudad.csv.gz")
+def leer_fotones(archivo: str = "icesat2_atl03_ciudad.csv.gz") -> pd.DataFrame:
+    """Fotones láser ICESat-2 (2018 en adelante) con la altura en metros IGN."""
+    df = pd.read_csv(DATOS / archivo)
     df["z_srvn16"] = df["h_elipsoidal"] - ONDULACION_GEOIDAL_SRVN16
     df["e_utm"], df["n_utm"] = to_utm.transform(df["lon"].to_numpy(), df["lat"].to_numpy())
     return df
@@ -437,7 +445,8 @@ if __name__ == "__main__":
     ap.add_argument("--analyze", action="store_true")
     args = ap.parse_args()
     if args.download:
-        descargar_fotones_ciudad()
+        descargar_fotones([BBOX_LASER], "icesat2_atl03_ciudad.csv.gz")
+        descargar_fotones(ALREDEDORES_LASER, "icesat2_atl03_alrededores.csv.gz")
         descargar_ortoimagen_corredor("orto_norte_b6_b11_z17.tif", (-58.215, -26.178, -58.155, -26.150), z=17)
         descargar_ortoimagen_corredor("orto_circuito_cinco_z17.tif", (-58.175, -26.157, -58.138, -26.121), z=17)
     if args.analyze:

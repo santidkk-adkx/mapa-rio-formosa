@@ -1,4 +1,4 @@
-"""Fase 4A: Exportador de paquete web Mobile-First de ultra-bajo peso y precisión de 1 cm.
+"""Fase 4A: Exportador de paquete web Mobile-First de ultra-bajo peso y precisión de 2 cm.
 
 Convierte las grillas hidráulicas UTM 21S (utm_z_rel_terreno.tif y utm_hcrit_E*.tif) a
 Web Mercator (EPSG:3857) para superposición píxel-exacta sobre Mapas Web (Leaflet / Esri / OSM),
@@ -32,6 +32,9 @@ WEB = RAIZ / "web"
 # BBOX Web/Móvil que cubre los barrios del ejido ampliado (Nueva Pompeya a Namqom)
 LON_MIN, LAT_MIN, LON_MAX, LAT_MAX = -58.308, -26.292, -58.122, -26.086
 ESCENARIO_INICIAL = "E2"  # el único que se baja al abrir el mapa
+# Las grillas se guardan en pasos de 2 cm: pesan un 20 % menos y no se nota. El control de la página llega a 13 m; para lo que se
+# inunda más arriba alcanza con el decimal que muestra la ficha de un punto.
+PASO_M, PASO_ALTO_M, ALTURA_MAX_CONTROL_M = 0.02, 0.1, 13.0
 
 PUERTO_LAT = -26.1831944444444
 PUERTO_LON = -58.1620277777778
@@ -58,6 +61,11 @@ def reproyectar_a_3857(tif_path: Path, dst_transform, width: int, height: int, r
             resampling=resampling,
         )
     return out
+
+
+def redondear(arr_m: np.ndarray, paso_alto_m: float = PASO_M) -> np.ndarray:
+    paso = np.where(arr_m > ALTURA_MAX_CONTROL_M, paso_alto_m, PASO_M)
+    return np.rint(arr_m / paso) * paso
 
 
 def codificar_webp16_base64(arr_m: np.ndarray, offset_m: float = 10.0) -> tuple[str, float, int]:
@@ -264,7 +272,7 @@ def exportar_paquete():
     lon_e, lat_s = to_wgs_from_3857.transform(x1, y0)
 
     print(f"[4A] Exportando grillas Web Mercator EPSG:3857 ({W} x {H} px)...", flush=True)
-    z_rel_3857 = reproyectar_a_3857(DATOS / "utm_z_rel_terreno.tif", dst_transform, W, H, resampling=Resampling.bilinear)
+    z_rel_3857 = redondear(reproyectar_a_3857(DATOS / "utm_z_rel_terreno.tif", dst_transform, W, H, resampling=Resampling.bilinear))
 
     rasters_b64 = {}
     total_bytes = 0
@@ -275,7 +283,7 @@ def exportar_paquete():
 
     for esc in ("E2", "E0", "E2B", "E3B"):
         # Usar nearest en H_crit para no difuminar saltos discontinuos a través de los muros de defensa!
-        hc_3857 = reproyectar_a_3857(DATOS / f"utm_hcrit_{esc}.tif", dst_transform, W, H, resampling=Resampling.nearest)
+        hc_3857 = redondear(reproyectar_a_3857(DATOS / f"utm_hcrit_{esc}.tif", dst_transform, W, H, resampling=Resampling.nearest), PASO_ALTO_M)
         b64_h, err_h, sz_h = codificar_webp16_base64(hc_3857, offset_m=10.0)
         rasters_b64[esc] = b64_h
         total_bytes += sz_h

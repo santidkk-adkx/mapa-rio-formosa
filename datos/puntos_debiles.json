@@ -1,12 +1,22 @@
 [
  {
   "tipo": "puente",
+  "nombre": "Ruta Nacional 11 Juan de Garay",
+  "cauce": "Riacho San Hilario",
+  "lon": -58.265612,
+  "lat": -26.264117,
+  "h_entrada": 6.1,
+  "ha": 523,
+  "barrios": []
+ },
+ {
+  "tipo": "puente",
   "nombre": "Av. Maradona",
   "cauce": "Riacho Formosa",
   "lon": -58.172043,
   "lat": -26.155232,
   "h_entrada": 6.86,
-  "ha": 1767,
+  "ha": 1826,
   "barrios": [
    "Urbanización San Isidro",
    "El Porvenir",
@@ -32,7 +42,7 @@
   "lon": -58.156716,
   "lat": -26.160794,
   "h_entrada": 6.86,
-  "ha": 939,
+  "ha": 940,
   "barrios": [
    "Ribera San Agustín (Extramuros)",
    "El Palomar",
@@ -60,7 +70,7 @@
   "lon": -58.220959,
   "lat": -26.200411,
   "h_entrada": 7.39,
-  "ha": 136,
+  "ha": 137,
   "barrios": [
    "16 de Julio",
    "Sagrado Corazón de María",
@@ -96,10 +106,20 @@
   "lon": -58.231732,
   "lat": -26.194316,
   "h_entrada": 9.62,
-  "ha": 34,
+  "ha": 35,
   "barrios": [
    "12 de Octubre"
   ]
+ },
+ {
+  "tipo": "puente",
+  "nombre": "Ruta Provincial 2",
+  "cauce": "Canal",
+  "lon": -58.135419,
+  "lat": -26.125917,
+  "h_entrada": 9.63,
+  "ha": 8,
+  "barrios": []
  },
  {
   "tipo": "hueco",
@@ -141,6 +161,16 @@
   ]
  },
  {
+  "tipo": "puente",
+  "nombre": "Ruta Nacional 81",
+  "cauce": "Canal",
+  "lon": -58.240688,
+  "lat": -26.105553,
+  "h_entrada": 10.42,
+  "ha": 19,
+  "barrios": []
+ },
+ {
   "tipo": "alcantarilla",
   "nombre": "Av. Ana Elías de Cánepa",
   "cauce": "Canal",
@@ -148,26 +178,6 @@
   "lat": -26.137504,
   "h_entrada": 10.56,
   "ha": 4,
-  "barrios": []
- },
- {
-  "tipo": "puente",
-  "nombre": "Ruta Nacional 11 Juan de Garay",
-  "cauce": "Riacho San Hilario",
-  "lon": -58.265612,
-  "lat": -26.264117,
-  "h_entrada": 10.59,
-  "ha": 7,
-  "barrios": []
- },
- {
-  "tipo": "puente",
-  "nombre": "Ruta Nacional 81",
-  "cauce": "Canal",
-  "lon": -58.240688,
-  "lat": -26.105553,
-  "h_entrada": 10.68,
-  "ha": 12,
   "barrios": []
  },
  {

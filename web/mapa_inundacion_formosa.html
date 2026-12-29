@@ -268,7 +268,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h2>Cómo se calcula</h2>
   <h3>1. Terreno</h3>
   <p>Se parte de un modelo satelital del suelo (FABDEM), con datos de 2011 a 2015 y unos 30 metros por punto, llevado a las alturas oficiales argentinas (SRVN16). Ese modelo alisa las barrancas y no distingue terraplenes ni avenidas.</p>
-  <p>Por eso se corrigió con mediciones del láser satelital ICESat-2 tomadas entre noviembre de 2018 y agosto de 2026, que ven el suelo como está ahora: 140 líneas que cruzan la ciudad. Comparado con mediciones que no se usaron para corregir, el error típico bajó de 1,15 a 0,82 m en los barrios y de 1,14 a 0,72 m en las avenidas. A menos de 60 m de esas líneas es de 0,68 y 0,51 m. Las alturas del láser se llevaron al sistema oficial con un punto fijo del IGN en el centro de Formosa. El arroyo El Pucú y el canal entre 8 de Octubre y 20 de Julio, que el modelo satelital muestra tapados, se abrieron con la altura del fondo que midió el láser.</p>
+  <p>Por eso se corrigió con mediciones del láser satelital ICESat-2 tomadas entre octubre de 2018 y agosto de 2026, que ven el suelo como está ahora: 210 líneas que cruzan la ciudad y sus alrededores. Comparado con mediciones que no se usaron para corregir, en la ciudad el error típico bajó de 1,15 a 0,82 m en los barrios y de 1,14 a 0,72 m en las avenidas. A menos de 60 m de esas líneas es de 0,68 y 0,51 m. En los alrededores bajó de 0,64 a 0,50 m. Las alturas del láser se llevaron al sistema oficial con un punto fijo del IGN en el centro de Formosa. El arroyo El Pucú, el riacho San Hilario y el canal entre 8 de Octubre y 20 de Julio, que el modelo satelital muestra tapados, se abrieron con la altura que midió ahí el láser. El bañado al este del Circuito Cinco se junta con el río afuera del mapa: se llena desde 9,15 m en el puerto, según el láser y las imágenes satelitales de otras crecidas.</p>
   <h3>2. Altura del río</h3>
   <p>Al cero del hidrómetro del puerto se le asigna la cota 47,30 m del IGN, un valor provisorio. El láser satelital sobre el río, en 15 fechas, da casi lo mismo: 47,35 m. El agua se supone con una pendiente de 3,11 cm por kilómetro.</p>
   <h3>3. Defensas</h3>
@@ -288,7 +288,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 
   <h2>Límites conocidos</h2>
   <ul>
-    <li>El resultado no se comparó casa por casa con una crecida real. Se comparó con las imágenes satelitales del 23 y el 25 de diciembre de 2026, con el río en 9,47 y 9,87 m: donde el cálculo pone la llegada del agua a menos de 1 m de esas alturas, coincidió en unos 7 de cada 10 puntos. El satélite no siempre ve el agua debajo de árboles y pastos.</li>
+    <li>El resultado no se comparó casa por casa con una crecida real. Se comparó con 25 imágenes satelitales de cinco crecidas (2014, 2016, 2018, 2019 y la actual), con el río entre 7,7 y 9,9 m: afuera de las defensas, donde el cálculo pone la llegada del agua cerca de esas alturas, coincidió en unos 7 de cada 10 puntos. Más arriba de 9,9 m todavía no hay imágenes con qué compararlo. El satélite no siempre ve el agua debajo de árboles y pastos.</li>
     <li>Entre unos 11,3 y 11,9 m, pocos centímetros cambian el resultado de muchos barrios a la vez, porque el agua pasaría por arriba de las partes más bajas de las defensas y de algunas avenidas. Con el error de las alturas, ese cambio podría empezar antes, desde unos 10,9 m.</li>
     <li>Cada altura se trata como si durara el tiempo suficiente para llenar todo. En la realidad el agua tarda, así que puede mostrar de más.</li>
     <li>No tiene en cuenta defensas de emergencia, bolsas de arena ni obras recientes.</li>
@@ -309,7 +309,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     <tr><td>Calles, avenidas y ubicación de barrios</td><td>© colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licencia ODbL</td></tr>
     <tr><td>Límites de tres barrios</td><td><a href="https://www.argentina.gob.ar/obras-publicas/sisu/renabap/mapa" target="_blank" rel="noopener">Registro Nacional de Barrios Populares</a> (ReNaBaP), licencia CC BY 4.0</td></tr>
     <tr><td>Alturas del río</td><td>Prefectura Naval Argentina e INA</td></tr>
-    <tr><td>Control con imágenes</td><td>Contiene datos modificados de Copernicus Sentinel-2 (2019 y 2026)</td></tr>
+    <tr><td>Control con imágenes</td><td>Contiene datos modificados de Copernicus Sentinel-2 (2018 a 2026). Landsat 8, USGS y NASA (2014 y 2016)</td></tr>
     <tr><td>Fondos del mapa</td><td>Relieve: propio, a partir de FABDEM. Satélite: © Esri y sus proveedores</td></tr>
     <tr><td>Programa del mapa</td><td>Leaflet, licencia BSD de 2 cláusulas</td></tr>
   </table>
@@ -341,7 +341,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261229a"></script>
+<script src="datos_mapa_ciudad.js?v=20261229b"></script>
 <script>
 (async function () {
   "use strict";
