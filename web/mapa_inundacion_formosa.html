@@ -341,7 +341,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261228a"></script>
+<script src="datos_mapa_ciudad.js?v=20261229a"></script>
 <script>
 (async function () {
   "use strict";
@@ -1080,6 +1080,7 @@ python 04_exportar_paquete_web.py</pre>
   const QUE_PASA = ["El corte ya está cerrado o rellenado", "El corte sigue abierto", "El puente tiene compuertas", "Falta marcar un corte", "Una barrera no existe o está mal dibujada",
     "Ribereña: el agua ya pasó por encima de la avenida", "Ribereña: el agua está al borde, a menos de 20 cm de pasar", "Ribereña: al agua le faltan entre 20 y 50 cm para pasar",
     "Ribereña: al agua le falta más de 50 cm para pasar", "Ribereña: el video no es de este lugar"];
+  const EN_FORMULARIO = { "Illia I y II": "Illia I", "Monteagudo": "Monte Agudo" }; // cómo figuran esos barrios en el formulario
   const RIBERENA = "Av. Ribereña, tramo norte"; // igual en reportes.json y en el formulario
   function abrirAviso(lugar, opciones) {
     titulo(lugar === RIBERENA ? "¿Cómo está el agua ahí?" : "Avisar un cambio");
@@ -1093,7 +1094,7 @@ python 04_exportar_paquete_web.py</pre>
     // En la Ribereña no hay nada elegido de antemano, para no inclinar la respuesta
     document.querySelectorAll("[name=aviso]").forEach(o => o.addEventListener("change", () => { $("enviarAviso").disabled = false; }));
     $("enviarAviso").addEventListener("click", () => {
-      const q = new URLSearchParams({ usp: "pp_url", [FORMULARIO.lugar]: lugar, [FORMULARIO.que]: QUE_PASA[document.querySelector("[name=aviso]:checked").value] });
+      const q = new URLSearchParams({ usp: "pp_url", [FORMULARIO.lugar]: EN_FORMULARIO[lugar] || lugar, [FORMULARIO.que]: QUE_PASA[document.querySelector("[name=aviso]:checked").value] });
       open(`${FORMULARIO.url}?${q}`, "_blank", "noopener");
     });
   }
@@ -1153,7 +1154,8 @@ python 04_exportar_paquete_web.py</pre>
     });
   }
 
-  const OTRO_NOMBRE = { "Villa del Carmen": "Virgen del Carmen", "Virgen de Itatí I": "Itatí 1", "Virgen de Itatí II": "Itatí 2" };
+  const OTRO_NOMBRE = { "Villa del Carmen": "Virgen del Carmen", "Virgen de Itatí I": "Itatí 1", "Virgen de Itatí II": "Itatí 2",
+    "Liborsi": "también llamado El Pucú", "Illia I y II": "Illia 1, Illia 2, Illia II", "Monteagudo": "Monte Agudo" };
   function dibujarLista() {
     const q = sinTildes($("buscar")?.value || "");
     const items = barrios.filter(b => sinTildes(`${b.nombre} ${OTRO_NOMBRE[b.nombre] || ""}`).includes(q)).map(b => ({ b, x: situacion(b.id) })).sort((a, c) => desde(a.x.s) - desde(c.x.s) || a.b.nombre.localeCompare(c.b.nombre, "es"));

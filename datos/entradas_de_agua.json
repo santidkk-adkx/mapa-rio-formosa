@@ -117,7 +117,7 @@
    "lon": -58.21347,
    "lat": -26.20761,
    "h_entrada": 11.29,
-   "ha": 121.2,
+   "ha": 121.5,
    "barrios": [
     "Virgen del Rosario",
     "Liborsi",
@@ -181,8 +181,8 @@
     "La Alborada",
     "Parque Urbano",
     "Libertad",
-    "Guadalupe",
     "Incone",
+    "Guadalupe",
     "San Cayetano"
    ]
   },
@@ -498,8 +498,7 @@
    "barrios": [
     "La Alborada",
     "Incone",
-    "San Cayetano",
-    "Illia II"
+    "San Cayetano"
    ]
   },
   {
@@ -793,7 +792,7 @@
    "lon": -58.21347,
    "lat": -26.20761,
    "h_entrada": 11.29,
-   "ha": 121.2,
+   "ha": 121.5,
    "barrios": [
     "Virgen del Rosario",
     "Liborsi",
@@ -856,8 +855,8 @@
     "La Alborada",
     "Parque Urbano",
     "Libertad",
-    "Guadalupe",
     "Incone",
+    "Guadalupe",
     "San Cayetano"
    ]
   },
@@ -1238,7 +1237,7 @@
    "lon": -58.21124,
    "lat": -26.18108,
    "h_entrada": 11.64,
-   "ha": 356.6,
+   "ha": 356.9,
    "barrios": [
     "Virgen del Rosario",
     "La Alborada",
