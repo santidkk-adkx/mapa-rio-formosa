@@ -53,6 +53,12 @@ Quien mira el mapa puede marcar un punto, decir qué pasa y sumar el enlace a un
 
 Se apagan con `interruptor_reportes.json`, en la misma carpeta de [rio-formosa](https://github.com/santidkk-adkx/rio-formosa/blob/main/mapa/interruptor_reportes.json): `recibir` en `false` saca los botones para mandar reportes y `mostrar` en `false` esconde los publicados. El mapa lo lee directo de la rama `main`, así que el cambio se ve en unos minutos. Si no lo puede leer, quedan apagados.
 
+## Pedido de refuerzo
+
+En las barreras bajas con altura medida, la ficha ofrece "Pedir que la refuercen". Primero pregunta si la barrera sigue baja, porque pudo haber obras después de la medición, y con el sí arma en el celular una imagen con el plano, el corte del terreno, lo que faltaría para los 12 m oficiales y los recursos mínimos. La persona la comparte por su cuenta: la página no envía ni guarda nada. La imagen dice que la obra la debe hacer únicamente la autoridad oficial.
+
+Los puntos y sus medidas están en `REFUERZOS`, en la página; las cantidades salen de `cuentaRefuerzo` (volumen mínimo, camiones de 6 m³, 60 bolsones por día y por máquina) y son una estimación sin revisar por un técnico. No se ofrece en puentes, cortes ni terrenos bajos, donde levantar la barrera no alcanza, ni en la explanada del puerto de cargas, que el mapa toma cerrada. Si el río ya llegó a la altura de la barrera, en lugar de la imagen muestra el 103. Se prende con `"refuerzo": true` en `interruptor_reportes.json`; si falta o no se puede leer, el botón no aparece.
+
 ## Correrlo con Python
 
 El terreno ya corregido, las defensas y los barrios vienen en `datos/`, así que el cálculo se puede repetir sin descargar nada más:
