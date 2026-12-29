@@ -38,6 +38,16 @@ ALTURA_OFICIAL = {"Avellaneda": 11.50}
 CAUCES = [
     ((762133923,), "Arroyo El Pucú", ((650, 9.6), (1000, 9.3), (1300, 8.8), (1700, 8.1), (4200, 7.4))),
     ((158621296, 565904846, 565904838, 565904840, 565904848), "Canal de 8 de Octubre y 20 de Julio", ((9999, 7.15),)),
+    ((331572576,), "Riacho San Hilario", ((99999, 6.0),)),
+    ((693642822,), "Riacho San Hilario", ((99999, 6.1),)),
+    ((709930872,), "Riacho San Hilario", ((1200, 6.2), (99999, 8.2))),
+    ((709930871, 693641902), "Riacho San Hilario", ((99999, 8.5),)),
+]
+# Bañados que se juntan con el río afuera de la malla: el agua entra por el borde desde esa altura del puerto. En el del este del
+# Circuito Cinco el láser mide el suelo entre 9,0 y 9,3 m, y las imágenes satelitales de otras crecidas dan lo mismo: con 9,08 m
+# (21/6/2019) tenía agua una quinta parte y con 9,28 m (19/7/2014), tres cuartas partes
+ENTRADAS_POR_BORDE = [
+    {"nombre": "Bañado al este del Circuito Cinco", "h_entrada": 9.15, "linea": [[-58.12533, -26.12775], [-58.12540, -26.13573]]},
 ]
 
 to_utm = Transformer.from_crs("EPSG:4326", "EPSG:32721", always_xy=True)
@@ -270,7 +280,7 @@ def main():
         lon, lat = np.concatenate(q["lineas"]).mean(axis=0)
         q["centro"] = [round(float(lon), 6), round(float(lat), 6)]
         print(f"  paso: {q['nombre']}, {q['tipo']}, {q.get('cauce', '-')}, en {lat:.4f}, {lon:.4f}")
-    salida = {"avenidas": avenidas, "calzadas": calzadas, "pasos": grupos, "cauces_abiertos": cauces_abiertos()}
+    salida = {"avenidas": avenidas, "calzadas": calzadas, "pasos": grupos, "cauces_abiertos": cauces_abiertos(), "entradas_por_borde": ENTRADAS_POR_BORDE}
     (DATOS / "avenidas_elevadas.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
 
 

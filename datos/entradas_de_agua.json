@@ -49,21 +49,40 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.2553,
-   "lat": -26.27212,
-   "h_entrada": 10.04,
-   "ha": 34.0,
+   "lon": -58.26328,
+   "lat": -26.25999,
+   "h_entrada": 9.76,
+   "ha": 11.2,
    "barrios": [
-    "Villa del Carmen",
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25966,
+   "lat": -26.27303,
+   "h_entrada": 9.78,
+   "ha": 10.8,
+   "barrios": [
     "Nueva Pompeya"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.26266,
-   "lat": -26.2581,
-   "h_entrada": 10.48,
-   "ha": 24.8,
+   "lon": -58.24727,
+   "lat": -26.26582,
+   "h_entrada": 9.84,
+   "ha": 3.0,
+   "barrios": [
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.26573,
+   "lat": -26.2509,
+   "h_entrada": 10.16,
+   "ha": 12.2,
    "barrios": [
     "Villa del Carmen"
    ]
@@ -150,6 +169,16 @@
    ]
   },
   {
+   "tipo": "terreno",
+   "lon": -58.2727,
+   "lat": -26.27034,
+   "h_entrada": 11.48,
+   "ha": 6.6,
+   "barrios": [
+    "Nueva Pompeya"
+   ]
+  },
+  {
    "tipo": "calle",
    "lon": -58.20588,
    "lat": -26.21417,
@@ -158,17 +187,6 @@
    "barrios": [
     "Parque Tecnológico",
     "Parque Industrial"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.24877,
-   "lat": -26.20934,
-   "h_entrada": 11.61,
-   "ha": 11.8,
-   "barrios": [
-    "Nueva Italia",
-    "La Nueva Formosa"
    ]
   },
   {
@@ -184,16 +202,6 @@
     "Incone",
     "Guadalupe",
     "San Cayetano"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.27193,
-   "lat": -26.26804,
-   "h_entrada": 11.64,
-   "ha": 5.2,
-   "barrios": [
-    "Nueva Pompeya"
    ]
   },
   {
@@ -261,6 +269,16 @@
    "barrios": [
     "Simón Bolívar",
     "8 de Octubre"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.28138,
+   "lat": -26.26755,
+   "h_entrada": 11.99,
+   "ha": 3.4,
+   "barrios": [
+    "Nueva Pompeya"
    ]
   },
   {
@@ -385,6 +403,17 @@
    "barrios": [
     "San Martín"
    ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25215,
+   "lat": -26.2024,
+   "h_entrada": 12.72,
+   "ha": 6.6,
+   "barrios": [
+    "La Nueva Formosa",
+    "Nueva Italia"
+   ]
   }
  ],
  "E0": [
@@ -448,13 +477,42 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.2553,
-   "lat": -26.27212,
-   "h_entrada": 10.04,
-   "ha": 34.0,
+   "lon": -58.26328,
+   "lat": -26.25999,
+   "h_entrada": 9.76,
+   "ha": 11.2,
    "barrios": [
-    "Villa del Carmen",
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25966,
+   "lat": -26.27303,
+   "h_entrada": 9.78,
+   "ha": 10.8,
+   "barrios": [
     "Nueva Pompeya"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.24727,
+   "lat": -26.26582,
+   "h_entrada": 9.84,
+   "ha": 3.0,
+   "barrios": [
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.26573,
+   "lat": -26.2509,
+   "h_entrada": 10.16,
+   "ha": 12.2,
+   "barrios": [
+    "Villa del Carmen"
    ]
   },
   {
@@ -465,16 +523,6 @@
    "ha": 11.5,
    "barrios": [
     "Virgen del Rosario"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.26266,
-   "lat": -26.2581,
-   "h_entrada": 10.48,
-   "ha": 24.0,
-   "barrios": [
-    "Villa del Carmen"
    ]
   },
   {
@@ -551,21 +599,10 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.24579,
-   "lat": -26.2118,
-   "h_entrada": 11.58,
-   "ha": 7.6,
-   "barrios": [
-    "Nueva Italia",
-    "La Nueva Formosa"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.27193,
-   "lat": -26.26804,
-   "h_entrada": 11.64,
-   "ha": 5.2,
+   "lon": -58.2727,
+   "lat": -26.27034,
+   "h_entrada": 11.48,
+   "ha": 6.6,
    "barrios": [
     "Nueva Pompeya"
    ]
@@ -579,6 +616,16 @@
    "barrios": [
     "Simón Bolívar",
     "8 de Octubre"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.28138,
+   "lat": -26.26755,
+   "h_entrada": 11.99,
+   "ha": 3.4,
+   "barrios": [
+    "Nueva Pompeya"
    ]
   },
   {
@@ -704,6 +751,17 @@
    "barrios": [
     "San Martín"
    ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25215,
+   "lat": -26.2024,
+   "h_entrada": 12.72,
+   "ha": 6.6,
+   "barrios": [
+    "La Nueva Formosa",
+    "Nueva Italia"
+   ]
   }
  ],
  "E2B": [
@@ -756,21 +814,40 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.2553,
-   "lat": -26.27212,
-   "h_entrada": 10.04,
-   "ha": 34.0,
+   "lon": -58.26328,
+   "lat": -26.25999,
+   "h_entrada": 9.76,
+   "ha": 11.2,
    "barrios": [
-    "Villa del Carmen",
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25966,
+   "lat": -26.27303,
+   "h_entrada": 9.78,
+   "ha": 10.8,
+   "barrios": [
     "Nueva Pompeya"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.26266,
-   "lat": -26.2581,
-   "h_entrada": 10.48,
-   "ha": 24.8,
+   "lon": -58.24727,
+   "lat": -26.26582,
+   "h_entrada": 9.84,
+   "ha": 3.0,
+   "barrios": [
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.26573,
+   "lat": -26.2509,
+   "h_entrada": 10.16,
+   "ha": 12.2,
    "barrios": [
     "Villa del Carmen"
    ]
@@ -825,6 +902,16 @@
    ]
   },
   {
+   "tipo": "terreno",
+   "lon": -58.2727,
+   "lat": -26.27034,
+   "h_entrada": 11.48,
+   "ha": 6.6,
+   "barrios": [
+    "Nueva Pompeya"
+   ]
+  },
+  {
    "tipo": "calle",
    "lon": -58.17467,
    "lat": -26.1562,
@@ -832,17 +919,6 @@
    "ha": 10.2,
    "barrios": [
     "La Floresta"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.24877,
-   "lat": -26.20934,
-   "h_entrada": 11.61,
-   "ha": 11.8,
-   "barrios": [
-    "Nueva Italia",
-    "La Nueva Formosa"
    ]
   },
   {
@@ -874,16 +950,6 @@
     "España",
     "Virgen de Itatí II",
     "San Antonio"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.27193,
-   "lat": -26.26804,
-   "h_entrada": 11.64,
-   "ha": 5.2,
-   "barrios": [
-    "Nueva Pompeya"
    ]
   },
   {
@@ -962,6 +1028,16 @@
    "barrios": [
     "Simón Bolívar",
     "8 de Octubre"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.28138,
+   "lat": -26.26755,
+   "h_entrada": 11.99,
+   "ha": 3.4,
+   "barrios": [
+    "Nueva Pompeya"
    ]
   },
   {
@@ -1096,6 +1172,17 @@
    "barrios": [
     "San Martín"
    ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25215,
+   "lat": -26.2024,
+   "h_entrada": 12.72,
+   "ha": 6.6,
+   "barrios": [
+    "La Nueva Formosa",
+    "Nueva Italia"
+   ]
   }
  ],
  "E3B": [
@@ -1148,21 +1235,40 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.2553,
-   "lat": -26.27212,
-   "h_entrada": 10.04,
-   "ha": 34.0,
+   "lon": -58.26328,
+   "lat": -26.25999,
+   "h_entrada": 9.76,
+   "ha": 11.2,
    "barrios": [
-    "Villa del Carmen",
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25966,
+   "lat": -26.27303,
+   "h_entrada": 9.78,
+   "ha": 10.8,
+   "barrios": [
     "Nueva Pompeya"
    ]
   },
   {
    "tipo": "terreno",
-   "lon": -58.26266,
-   "lat": -26.2581,
-   "h_entrada": 10.48,
-   "ha": 24.8,
+   "lon": -58.24727,
+   "lat": -26.26582,
+   "h_entrada": 9.84,
+   "ha": 3.0,
+   "barrios": [
+    "Villa del Carmen"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.26573,
+   "lat": -26.2509,
+   "h_entrada": 10.16,
+   "ha": 12.2,
    "barrios": [
     "Villa del Carmen"
    ]
@@ -1189,6 +1295,16 @@
     "Sagrado Corazón de María",
     "12 de Octubre",
     "La Nueva Formosa"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.2727,
+   "lat": -26.27034,
+   "h_entrada": 11.48,
+   "ha": 6.6,
+   "barrios": [
+    "Nueva Pompeya"
    ]
   },
   {
@@ -1223,17 +1339,6 @@
   },
   {
    "tipo": "calle",
-   "lon": -58.24877,
-   "lat": -26.20934,
-   "h_entrada": 11.61,
-   "ha": 11.8,
-   "barrios": [
-    "Nueva Italia",
-    "La Nueva Formosa"
-   ]
-  },
-  {
-   "tipo": "calle",
    "lon": -58.21124,
    "lat": -26.18108,
    "h_entrada": 11.64,
@@ -1255,16 +1360,6 @@
    "barrios": [
     "Divino Niño Jesús",
     "Procrear"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.27193,
-   "lat": -26.26804,
-   "h_entrada": 11.64,
-   "ha": 5.2,
-   "barrios": [
-    "Nueva Pompeya"
    ]
   },
   {
@@ -1323,6 +1418,16 @@
    "barrios": [
     "Simón Bolívar",
     "8 de Octubre"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.28138,
+   "lat": -26.26755,
+   "h_entrada": 11.99,
+   "ha": 3.4,
+   "barrios": [
+    "Nueva Pompeya"
    ]
   },
   {
@@ -1446,6 +1551,17 @@
    "ha": 4.0,
    "barrios": [
     "San Martín"
+   ]
+  },
+  {
+   "tipo": "terreno",
+   "lon": -58.25215,
+   "lat": -26.2024,
+   "h_entrada": 12.72,
+   "ha": 6.6,
+   "barrios": [
+    "La Nueva Formosa",
+    "Nueva Italia"
    ]
   }
  ]

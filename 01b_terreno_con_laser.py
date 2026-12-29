@@ -4,7 +4,8 @@ FABDEM sale de un relevamiento por radar de 2011-2015, en celdas de 30 m y sin e
 barrancas, aplana avenidas y terraplenes y no ve lo construido después. El láser mide el suelo actual, pero solo en
 las líneas por donde pasó. Acá se aprende cuánto se equivoca FABDEM donde hay láser (según su forma, la del modelo de
 superficie Copernicus y la cercanía a calles y avenidas) y se aplica esa corrección al resto de la ciudad. Al lado de
-cada pasada se ajusta además a lo que midió el láser ahí mismo.
+cada pasada se ajusta además a lo que midió el láser ahí mismo. Primero se corrige la ciudad y después, con todas las
+pasadas, los alrededores (Villa del Carmen, Nueva Pompeya y los bordes del mapa).
 
 Salida: datos/utm_terreno_laser.tif (malla de 15 m del paso 03), datos/utm_error_terreno.tif (error típico de cada celda,
 en cm) y datos/calidad_terreno.json (error medido).
@@ -30,6 +31,8 @@ DATOS, to_utm, to_wgs = avenidas.DATOS, avenidas.to_utm, avenidas.to_wgs
 # Misma malla que el paso 03
 OESTE, SUR, ESTE, NORTE, RES = 368500.0, 7090500.0, 387500.0, 7115000.0, 15.0
 CIUDAD = (-58.250, -26.235, -58.130, -26.110)
+MAPA = (-58.3155, -26.2985, -58.1245, -26.0800)  # la malla entera
+MEZCLA_CELDAS = 40          # ancho de la franja, dentro del borde de la ciudad, donde se pasa de una corrección a la otra
 LARGO_SUELO_M = 15.0        # tramo de cada pasada que se resume en un punto de suelo
 VENTANA_SUELO_M = 0.4
 COTA_BANADO = 53.3          # por debajo casi todo es agua: el láser mide la superficie y no se corrige
@@ -42,11 +45,8 @@ JERARQUIA = {"trunk": 3, "primary": 3, "secondary": 3, "tertiary": 2, "residenti
 LADO_BLOQUE_M = 1200.0      # la validación deja afuera manzanas de este lado enteras
 
 
-def puntos_de_suelo() -> pd.DataFrame:
+def puntos_de_suelo(f: pd.DataFrame) -> pd.DataFrame:
     """Altura del suelo cada 15 m de pasada: el grupo de fotones más bajo que junta al menos el 20 %."""
-    f = defensas.leer_fotones()
-    lon0, lat0, lon1, lat1 = CIUDAD
-    f = f[f.lon.between(lon0, lon1) & f.lat.between(lat0, lat1)]
     grupo = f.groupby(["pasada", (f.n_utm // LARGO_SUELO_M).astype(int)], sort=False).ngroup().to_numpy()
     orden = np.lexsort((f.z_srvn16, grupo))
     x, y, z_todas, grupo = f.e_utm.to_numpy()[orden], f.n_utm.to_numpy()[orden], f.z_srvn16.to_numpy()[orden], grupo[orden]
@@ -76,11 +76,11 @@ def malla_terreno() -> np.ndarray:
 
 
 class Variables:
-    """Lo que se conoce en cualquier punto de la ciudad: forma del terreno, de la superficie y distancia a calles."""
+    """Lo que se conoce en cualquier punto: forma del terreno, de la superficie y distancia a calles."""
 
-    def __init__(self):
+    def __init__(self, caja):
         with rasterio.open(DATOS / "dem_formosa_calibrado_srvn16.tif") as ds:
-            lon0, lat0, lon1, lat1 = CIUDAD
+            lon0, lat0, lon1, lat1 = caja
             f0, c0 = ds.index(lon0 - 0.01, lat1 + 0.01)
             f1, c1 = ds.index(lon1 + 0.01, lat0 - 0.01)
             self.origen, self.transform = (f0, c0), ds.transform
@@ -127,11 +127,11 @@ def resumen(e) -> dict:
             "sigma_robusto_m": round(float(1.48 * np.median(np.abs(e - np.median(e)))), 2), "n": int(len(e))}
 
 
-def medir_error(s, X, error, peso, sirve) -> dict:
+def medir_error(s, X, error, peso, sirve, donde=True) -> dict:
     """Validación cruzada: por zonas (lugares sin láser cerca) y por fechas (lugares con otras pasadas cerca)."""
     xy = s[["x", "y"]].to_numpy()
     zona = (s.x // LADO_BLOQUE_M).astype(int) * 1000 + (s.y // LADO_BLOQUE_M).astype(int)
-    suelo = s.z.between(*RANGO_SUELO).to_numpy()
+    suelo = s.z.between(*RANGO_SUELO).to_numpy() & donde
     grupos = {"suelo": suelo, "barrios": suelo & (X[:, -3] < 100), "avenidas": suelo & (X[:, -1] < 10)}
     calidad = {"antes": {k: resumen(error[g]) for k, g in grupos.items()}}
     for nombre, clave in (("lejos_del_laser", zona), ("cerca_del_laser", s.pasada.str[:10])):
@@ -154,46 +154,61 @@ def medir_error(s, X, error, peso, sirve) -> dict:
     return calidad
 
 
-def main():
-    s = puntos_de_suelo()
-    variables = Variables()
+def preparar(s, variables):
+    """Variables, error de FABDEM, peso y utilidad para el ajuste local de cada punto de suelo."""
     X = variables.en(s.x.to_numpy(), s.y.to_numpy())
-    error = s.z.to_numpy() - X[:, 0]
-    peso = np.where(s.z.between(*RANGO_SUELO), 1.0, 0.3)
-    print(f"  {len(s)} puntos de suelo en {s.pasada.nunique()} pasadas del láser", flush=True)
-    sirve = lejos_de_defensas(s.x, s.y) & (X[:, 0] > COTA_BANADO)
-    calidad = medir_error(s, X, error, peso, sirve)
-    for k, v in calidad.items():
-        print(f"  {k}: {v}", flush=True)
+    return X, s.z.to_numpy() - X[:, 0], np.where(s.z.between(*RANGO_SUELO), 1.0, 0.3), lejos_de_defensas(s.x, s.y) & (X[:, 0] > COTA_BANADO)
 
-    base = malla_terreno()
+
+def corregir(s, variables, X, error, peso, sirve, xy):
+    """Corrección del terreno en cada punto xy, y si el láser pasó cerca."""
     modelo = entrenar(X, error, peso)
-    (x0, y0), (x1, y1) = to_utm.transform(*CIUDAD[:2]), to_utm.transform(*CIUDAD[2:])
-    f0, f1 = int((NORTE - y1) / RES), int((NORTE - y0) / RES)
-    c0, c1 = int((x0 - OESTE) / RES), int((x1 - OESTE) / RES)
-    xs, ys = np.meshgrid(OESTE + (np.arange(c0, c1) + 0.5) * RES, NORTE - (np.arange(f0, f1) + 0.5) * RES)
-    xy = np.column_stack([xs.ravel(), ys.ravel()])
-    correccion = modelo.predict(variables.en(*xy.T))
-
-    zona = base[f0:f1, c0:c1]
-    al_borde = [np.minimum(np.arange(n), np.arange(n)[::-1]) + 1 for n in zona.shape]
-    borde = np.minimum(al_borde[0][:, None], al_borde[1][None])
-    atenuar = np.clip((zona - COTA_BANADO) / 1.0, 0, 1) * np.clip(borde / 40, 0, 1)
     resto = error - modelo.predict(X)
     usar = sirve & (np.abs(resto) < RESTO_MAX_M)
     laser = s[["x", "y"]].to_numpy()[usar]
-    correccion += ajuste_local(laser, resto[usar], xy)
-    base[f0:f1, c0:c1] = zona + correccion.reshape(zona.shape) * atenuar
+    cerca = cKDTree(laser).query(xy, distance_upper_bound=CERCA_DEL_LASER_M)[0] < CERCA_DEL_LASER_M
+    return modelo.predict(variables.en(*xy.T)) + ajuste_local(laser, resto[usar], xy), cerca
+
+
+def main():
+    base = malla_terreno()
+    xs, ys = np.meshgrid(OESTE + (np.arange(base.shape[1]) + 0.5) * RES, NORTE - (np.arange(base.shape[0]) + 0.5) * RES)
+    (x0, y0), (x1, y1) = to_utm.transform(*CIUDAD[:2]), to_utm.transform(*CIUDAD[2:])
+    ciudad = np.s_[int((NORTE - y1) / RES):int((NORTE - y0) / RES), int((x0 - OESTE) / RES):int((x1 - OESTE) / RES)]
+    al_borde = [np.minimum(np.arange(n), np.arange(n)[::-1]) + 1 for n in base[ciudad].shape]
+    peso_ciudad = np.zeros(base.shape)
+    peso_ciudad[ciudad] = np.clip(np.minimum(al_borde[0][:, None], al_borde[1][None]) / MEZCLA_CELDAS, 0, 1)
+    atenuar = np.clip((base - COTA_BANADO) / 1.0, 0, 1)
+    correccion = np.zeros(base.shape)
     error_cm = np.full(base.shape, ERROR_CM["lejos"], dtype=np.uint8)
-    cerca = cKDTree(laser).query(xy, distance_upper_bound=CERCA_DEL_LASER_M)[0].reshape(zona.shape) < CERCA_DEL_LASER_M
-    error_cm[f0:f1, c0:c1][cerca] = ERROR_CM["cerca"]
+    calidad = {}
+
+    s = puntos_de_suelo(defensas.leer_fotones())
+    afuera = puntos_de_suelo(defensas.leer_fotones("icesat2_atl03_alrededores.csv.gz"))
+    afuera = afuera[afuera.x.between(OESTE, ESTE) & afuera.y.between(SUR, NORTE)]
+    todos = pd.concat([s, afuera], ignore_index=True)
+    es_afuera = np.arange(len(todos)) >= len(s)
+    for nombre, puntos, caja, peso_zona, donde in (("ciudad", s, CIUDAD, peso_ciudad, True), ("alrededores", todos, MAPA, 1 - peso_ciudad, es_afuera)):
+        print(f"  {nombre}: {len(puntos)} puntos de suelo en {puntos.pasada.nunique()} pasadas del láser", flush=True)
+        variables = Variables(caja)
+        datos = preparar(puntos, variables)
+        medido = medir_error(puntos, *datos, donde=donde)
+        for k, v in medido.items():
+            print(f"  {k}: {v}", flush=True)
+        calidad.update(medido if nombre == "ciudad" else {nombre: medido})
+        celdas = peso_zona > 0
+        c, cerca = corregir(puntos, variables, *datos, np.column_stack([xs[celdas], ys[celdas]]))
+        correccion[celdas] += c * peso_zona[celdas]
+        # En la franja de mezcla alcanza con que lo tenga cerca una de las dos: usan las mismas pasadas
+        error_cm[celdas] = np.where(cerca, ERROR_CM["cerca"], error_cm[celdas])
+    base += (correccion * atenuar).astype(np.float32)
 
     for nombre, datos in (("utm_terreno_laser.tif", base), ("utm_error_terreno.tif", error_cm)):
         with rasterio.open(DATOS / nombre, "w", driver="GTiff", height=base.shape[0], width=base.shape[1], count=1,
                            dtype=datos.dtype, crs="EPSG:32721", compress="deflate",
                            transform=rasterio.transform.from_bounds(OESTE, SUR, ESTE, NORTE, base.shape[1], base.shape[0])) as dst:
             dst.write(datos, 1)
-    calidad.update(pasadas=int(s.pasada.nunique()), desde=min(s.pasada)[:10], hasta=max(s.pasada)[:10])
+    calidad.update(pasadas=int(todos.pasada.nunique()), desde=min(todos.pasada)[:10], hasta=max(todos.pasada)[:10])
     (DATOS / "calidad_terreno.json").write_text(json.dumps(calidad, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

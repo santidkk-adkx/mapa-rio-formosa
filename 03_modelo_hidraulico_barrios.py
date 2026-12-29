@@ -213,7 +213,12 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
         (-58.163, -26.260), (-58.174, -26.305),
     ]
     cauce_activo_geom = sgeom.LineString([to_utm.transform(x, y) for x, y in eje_rio_wgs]).buffer(320.0)
-    seed_rio = to_mask([cauce_activo_geom]) & (dem_base <= 53.30)
+    # Altura del puerto (cm) desde la que el agua entra por cada celda: el cauce, siempre; 0, por ahí no entra
+    seed_rio = np.where(to_mask([cauce_activo_geom]) & (dem_base <= 53.30), 400, 0).astype(np.int32)
+    # Bañados que se juntan con el río afuera de la malla: el agua llega por el borde
+    for entrada in av["entradas_por_borde"]:
+        borde = rasterize([(linea(*entrada["linea"], ancho=6.0), 1)], out_shape=(H, W), transform=dst_transform, fill=0, dtype=np.uint8).astype(bool)
+        seed_rio[borde & (seed_rio == 0)] = round(entrada["h_entrada"] * 100)
 
     escenarios = {
         "E2": dem_E2,
@@ -225,9 +230,10 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
     return dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_cauces, sigma, huecos, av["pasos"], paso
 
 
-def resolver_minimax_dial_1cm(h_req: np.ndarray, seed_mask: np.ndarray):
+def resolver_minimax_dial_1cm(h_req: np.ndarray, semilla: np.ndarray):
     """Algoritmo exacto de Dial (Dijkstra Minimax por cubetas enteras de 1 cm entre 4,00 m y 15,00 m)
-    sobre malla 8-conexa. Complejidad O(N) lineal sin sobrecosto logarítmico de heap.
+    sobre malla 8-conexa. Complejidad O(N) lineal sin sobrecosto logarítmico de heap. `semilla` dice desde qué altura del
+    puerto (cm) entra el río por cada celda: 400 en el cauce, más en una entrada por el borde y 0 en el resto.
     Devuelve:
       - h_crit_m (float32, H x W): altura crítica exacta en el Puerto de Formosa (m).
       - ctrl_idx (int32, H x W): índice plano (r*W + c) del punto gobernante / cuello de botella donde
@@ -248,7 +254,8 @@ def resolver_minimax_dial_1cm(h_req: np.ndarray, seed_mask: np.ndarray):
 
     buckets = [deque() for _ in range(NB)]
 
-    # Sembrar exclusivamente la frontera activa de seed_mask (celdas semilla que tocan celdas no-semilla)
+    # Sembrar exclusivamente la frontera activa del cauce (celdas semilla que tocan celdas no-semilla)
+    seed_mask = semilla == MIN_CM
     seed_flat = np.flatnonzero(seed_mask.ravel())
     dist_cm[seed_flat] = MIN_CM
     ctrl_idx[seed_flat] = seed_flat
@@ -261,6 +268,10 @@ def resolver_minimax_dial_1cm(h_req: np.ndarray, seed_mask: np.ndarray):
     )
     frontera_seed = np.flatnonzero((seed_mask & (~eroded)).ravel())
     buckets[0].extend(frontera_seed.tolist())
+    for i in np.flatnonzero(semilla > MIN_CM).tolist():
+        dist_cm[i] = max(semilla.flat[i], req_cm[i])
+        ctrl_idx[i] = i
+        buckets[dist_cm[i] - MIN_CM].append(i)
 
     # Pre-calcular desplazamientos 8-conexos cuidando bordes izquierdo/derecho
     req_list = req_cm.tolist()
@@ -551,7 +562,7 @@ def ejecutar_modelo_completo():
     west, south, east, north = bounds
     H, W = dem_base.shape
     dz_remanso = calcular_campo_remanso_2d(bounds, (H, W))
-    print(f"  Malla UTM: {W} x {H} = {H*W:,} celdas | Celdas semilla Río Paraguay: {int(seed_rio.sum()):,}", flush=True)
+    print(f"  Malla UTM: {W} x {H} = {H*W:,} celdas | Celdas semilla Río Paraguay: {int((seed_rio == 400).sum()):,}", flush=True)
 
     # Guardar terreno relativo Z_rel = Z_terreno - 47.30 - ΔZ_remanso (para cálculo exacto del tirante d = H - Z_rel)
     z_rel_terreno = (dem_base - CERO_PUERTO_IGN - dz_remanso).astype(np.float32)
