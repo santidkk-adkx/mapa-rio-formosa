@@ -286,7 +286,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   <h3>5. Rangos</h3>
   <p>El cálculo se repite 40 veces con errores al azar en las alturas (de 0,17 m de desvío en las defensas medidas a 0,40 m en el terreno lejos del láser) y en el cero del puerto (entre 47,25 y 47,35 m). En la mitad de esas veces la explanada del puerto de cargas está abierta. El rango de cada barrio deja afuera el 10 % más bajo y el 10 % más alto. Se dice que el río “empieza a entrar” cuando moja el 5 % del barrio.</p>
   <h3>6. Barrios</h3>
-  <p>No encontramos límites oficiales de toda la ciudad en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959), de las calles que nombran las notas de la Municipalidad y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Para El Quebrachito, Fachini y Virgen de Itatí II se usó además el Registro Nacional de Barrios Populares (ReNaBaP), que es oficial pero tiene solo una parte de los barrios. Son aproximados y no tienen valor legal ni catastral.</p>
+  <p>No encontramos límites oficiales de toda la ciudad en formato digital. Se armaron con manzanas completas a partir de donde está escrito cada nombre en los planos N° 1 y N° 5 del Código Urbanístico municipal (Ordenanza 6959), de las calles que nombran las notas de la Municipalidad y de OpenStreetMap, cortando en avenidas, vías, terraplenes y las calles que separan los lotes rurales. Para El Quebrachito, Fachini, Laura Vicuña, Lote 148 y Virgen de Itatí II se usó además el Registro Nacional de Barrios Populares (ReNaBaP), que es oficial pero tiene solo una parte de los barrios. Son aproximados y no tienen valor legal ni catastral.</p>
   <h3>7. Altura de hoy y pronóstico</h3>
   <p>Se leen al abrir el mapa, y cada media hora mientras está abierto, desde un <a href="https://santidkk-adkx.github.io/rio-formosa/" target="_blank" rel="noopener">pronóstico personal, también no oficial</a>. Su <a href="https://santidkk-adkx.github.io/rio-formosa/metodo/" target="_blank" rel="noopener">método y su nivel de confianza</a> están explicados aparte. La altura de hoy es la lectura de Prefectura, sin ajustes. El control por fecha usa el valor más probable de la última corrida, que está en la escala diaria del INA: en esta crecida da unos centímetros más que la lectura. El río puede quedar arriba o abajo de ese valor: el rango que se muestra debería acertar unas 8 de cada 10 veces, y en esta crecida la confianza es menor.</p>
 
@@ -345,7 +345,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261229c"></script>
+<script src="datos_mapa_ciudad.js?v=20261229e"></script>
 <script>
 (async function () {
   "use strict";
@@ -1036,7 +1036,7 @@ python 04_exportar_paquete_web.py</pre>
     ruta: "Acá no hay terraplén: la defensa la completa la ruta. Su altura es una estimación, no una medición.",
     avenida: "El Plano N° 5 no muestra un terraplén acá: la defensa seguiría por la avenida. No está medida. Se usa la altura que Vialidad Provincial informó para ese sector en abril de 2016.",
     "sin confirmar": "La defensa cruza la explanada del puerto de cargas. El láser satelital midió ahí entre 11,0 y 11,3 m en 2021, 2023 y febrero de 2026, cerca de 1 m menos que la defensa a los costados. Una foto que publicó Diario Ahora Litoral el 28/12 muestra ahí una barrera provisoria de bolsones cubiertos con plástico. No sabemos qué altura tiene ni si llega de punta a punta: el mapa toma la explanada cerrada, pero avisa que el agua podría entrar.",
-    hueco: "Acá la defensa se corta: no figura ningún terraplén en el Plano N° 5 ni se ve en la imagen aérea.",
+    hueco: "Acá la defensa se corta: no figura ningún terraplén en el Plano N° 5 ni se ve en la imagen aérea. El signo marca el lugar más bajo del corte.",
     puente: "Es un puente común, sin compuertas: el agua pasa por debajo.",
     viaducto: "La avenida pasa en altura y la calle de abajo queda abierta.",
     "bajo nivel": "Hay un paso por debajo de la avenida."
@@ -1065,8 +1065,8 @@ python 04_exportar_paquete_web.py</pre>
       <div class="dato"><span>Entraría agua con unos</span><b>${alturaLugar(q)}${q.cerrado ? "" : " (±0,4)"}</b></div>
       ${est.serie.length ? `<div class="dato"><span>${q.cerrado ? "Si está abierto, según el pronóstico" : "Según el pronóstico más probable"}</span><b>${cuandoLlega(q)}</b></div>` : ""}
       ${refuerzoDe(q) ? `<button class="enlace lleno pedir" id="pedirRefuerzo">Pedir que la refuercen</button>` : ""}
-      <p>${QUE_ES[q.tipo] || QUE_PASO[q.tipo]}</p>
-      <p class="chico"><b>Hacia:</b> ${b.slice(0, 6).join(", ")}${b.length > 6 ? ` y ${b.length - 6} barrios más si sigue subiendo` : ""}.</p>
+      <p>${QUE_ES[q.tipo] || QUE_PASO[q.tipo]}${q.nombre.startsWith("Lado oeste") ? " Es un corte largo: va por el oeste de la ciudad, desde Liborsi hasta San Juan." : ""}</p>
+      <p class="chico"><b>Hacia:</b> ${b.slice(0, 6).join(", ")}${b.length > 6 ? ` y ${b.length - 6} ${b.length === 7 ? "barrio" : "barrios"} más si sigue subiendo` : ""}.</p>
       <button class="enlace lleno" id="avisar">¿Esto cambió? Avisá</button>`;
     $("pedirRefuerzo")?.addEventListener("click", () => abrirRefuerzo(refuerzoDe(q)));
     $("avisar").addEventListener("click", () => q.cerrado ? abrirAviso(b[0], [0, 1]) : q.debil ? abrirAviso("Corte: " + q.nombre, [0, 1, 4]) : abrirAviso(b[0], [3, 4]));
@@ -1087,7 +1087,9 @@ python 04_exportar_paquete_web.py</pre>
   const QUE_PASA = ["El corte ya está cerrado o rellenado", "El corte sigue abierto", "El puente tiene compuertas", "Falta marcar un corte", "Una barrera no existe o está mal dibujada",
     "Ribereña: el agua ya pasó por encima de la avenida", "Ribereña: el agua está al borde, a menos de 20 cm de pasar", "Ribereña: al agua le faltan entre 20 y 50 cm para pasar",
     "Ribereña: al agua le falta más de 50 cm para pasar", "Ribereña: el video no es de este lugar"];
-  const EN_FORMULARIO = { "Illia I y II": "Illia I", "Monteagudo": "Monte Agudo" }; // cómo figuran esos barrios en el formulario
+  const EN_FORMULARIO = { "Illia I y II": "Illia I", "Monteagudo": "Monte Agudo", // cómo figuran esos lugares en el formulario
+    "Corte: Lado oeste sin defensa, en Av. Los Pioneros": "Corte: Lado oeste, entre Liborsi y San Antonio",
+    "Corte: Corte de la defensa, junto a La Floresta": "Corte: San Agustín – La Floresta", "Corte: Av. Avellaneda, junto al Parque Industrial": "Corte: San Juan Bautista – Parque Industrial" };
   const RIBERENA = "Av. Ribereña, tramo norte"; // igual en reportes.json y en el formulario
   function abrirAviso(lugar, opciones) {
     titulo(lugar === RIBERENA ? "¿Cómo está el agua ahí?" : "Avisar un cambio");
@@ -1112,11 +1114,11 @@ python 04_exportar_paquete_web.py</pre>
   // no lo resuelve, ni en la explanada del puerto de cargas, que el mapa toma cerrada. Se apaga con "refuerzo" en interruptor_reportes.json.
   // alto: lo más alto que dio el láser en la parte baja; alturas: a lo largo del tramo, cada 20 m; corte: [metros desde el eje, altura], del río a las casas.
   const REFUERZOS = [
-    { nombre: "Defensa B4 San Juan Bautista", barrio: "San Juan Bautista", lugar: "Sobre Av. Arturo Frondizi, entre Catamarca y Atilio Cabrera.", alto: 11.3, largo: 153,
+    { nombre: "Defensa junto a San Juan Bautista, cerca de Av. Frondizi", barrio: "San Juan Bautista", lugar: "Sobre Av. Arturo Frondizi, entre Catamarca y Atilio Cabrera.", alto: 11.3, largo: 153,
       alturas: [11.47, 11.42, 11.38, 11.34, 11.29, 11.29, 11.3, 11.31],
       tramo: [[-26.20728, -58.21278], [-26.20744, -58.21323], [-26.20764, -58.21379], [-26.20779, -58.21421]],
       corte: [[-17.5, 10.87], [-12.5, 11.03], [-7.5, 11.15], [-2.5, 11.23], [2.5, 11.1], [7.5, 11.03], [12.5, 10.93], [17.5, 10.82], [34, 10.8]] },
-    { nombre: "Terraplén del camino a Circuito Cinco", barrio: "Barrio Militar", lugar: "Terraplén junto a Av. Ribereña, a la altura de Soldado Arrieta.", alto: 11.42, largo: 259,
+    { nombre: "Defensa junto al Barrio Militar, cerca de Av. Ribereña", barrio: "Barrio Militar", lugar: "Terraplén junto a Av. Ribereña, a la altura de Soldado Arrieta.", alto: 11.42, largo: 259,
       alturas: [11.62, 11.55, 11.47, 11.43, 11.44, 11.46, 11.48, 11.49, 11.51, 11.53, 11.54, 11.56, 11.58, 11.6],
       tramo: [[-26.16526, -58.16595], [-26.16507, -58.16562], [-26.16475, -58.1649], [-26.16452, -58.16436], [-26.16443, -58.16418], [-26.1644, -58.16399], [-26.16439, -58.16359]],
       corte: [[-28, 6], [-10, 6.5], [-4, 9.6], [-1.5, 11.42], [1.5, 11.42], [4, 10.9], [8, 10.6], [34, 10.6]] }
@@ -1315,7 +1317,9 @@ python 04_exportar_paquete_web.py</pre>
   }
 
   const OTRO_NOMBRE = { "Villa del Carmen": "Virgen del Carmen", "Virgen de Itatí I": "Itatí 1", "Virgen de Itatí II": "Itatí 2",
-    "Liborsi": "también llamado El Pucú", "Illia I y II": "Illia 1, Illia 2, Illia II", "Monteagudo": "Monte Agudo" };
+    "Liborsi": "también llamado El Pucú", "Illia I y II": "Illia 1, Illia 2, Illia II", "Monteagudo": "Monte Agudo",
+    "La Nueva Formosa": "lote 131, lote 132, lote 149, lote 150", "Sagrado Corazón de María": "lote 113, lote 132", "12 de Octubre": "lote 112", "16 de Julio": "lote 114",
+    "La Paulina (Aires del Sur)": "lote 133", "Nueva Italia": "lote 168", "Don Atlántico": "lote 167" };
   function dibujarLista() {
     const q = sinTildes($("buscar")?.value || "");
     const items = barrios.filter(b => sinTildes(`${b.nombre} ${OTRO_NOMBRE[b.nombre] || ""}`).includes(q)).map(b => ({ b, x: situacion(b.id) })).sort((a, c) => desde(a.x.s) - desde(c.x.s) || a.b.nombre.localeCompare(c.b.nombre, "es"));

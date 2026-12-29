@@ -23,7 +23,7 @@ import rasterio
 from rasterio.transform import from_bounds as transform_from_bounds
 from rasterio.warp import reproject, Resampling
 import shapely.geometry as sgeom
-from shapely.ops import linemerge
+from shapely.ops import linemerge, transform as shapely_transform
 
 RAIZ = Path(__file__).resolve().parent
 DATOS = RAIZ / "datos"
@@ -176,6 +176,22 @@ def exportar_avenidas() -> list[dict]:
     return salida
 
 
+# Los cortes de la defensa se calculan de punta a punta, pero el mapa pone el signo en su lugar más bajo: el nombre dice dónde está el signo.
+# Si se cambia uno, actualizar EN_FORMULARIO en la página: el formulario de avisos conserva los nombres viejos.
+NOMBRE_CORTE = {
+    "Lado oeste, entre Liborsi y San Antonio": "Lado oeste sin defensa, en Av. Los Pioneros",
+    "San Agustín – La Floresta": "Corte de la defensa, junto a La Floresta",
+    "San Juan Bautista – Parque Industrial": "Av. Avellaneda, junto al Parque Industrial",
+}
+# Calles con el nombre incompleto o sin tilde en OpenStreetMap
+NOMBRE_CALLE = {
+    "Ruta Nacional 11 Juan de Garay": "Ruta 11", "Av. Los Paraisos": "Av. Los Paraísos", "Av. Juan Martin de Pueyrredón": "Av. Pueyrredón",
+    "Av. Doctor Luis Gutnisky": "Av. Gutnisky", "Av. Doctor Esteban Maradona": "Av. Maradona", "Egidio Gonzalez": "Egidio González",
+    "Av. Arturo Frondizi": "Av. Frondizi", "Av. Juan Bautista Cabral": "Av. Cabral",
+}
+ROSA = ["este", "noreste", "norte", "noroeste", "oeste", "sudoeste", "sur", "sudeste"]
+
+
 def exportar_puntos_debiles(auditoria: dict) -> list[dict]:
     """Solo los que alcanzan a algún barrio; de los puentes sobre un mismo cauce queda el que el río pasa primero."""
     salida, cauces = [], set()
@@ -185,6 +201,7 @@ def exportar_puntos_debiles(auditoria: dict) -> list[dict]:
             continue
         if p.get("cauce"):
             cauces.add(p["cauce"])
+        p["nombre"] = NOMBRE_CORTE.get(p["nombre"], p["nombre"])
         salida.append({k: p[k] for k in ("tipo", "nombre", "cauce", "lon", "lat", "h_entrada", "barrios") if p.get(k)})
         if "linea" in p and (len(p["linea"]) == 2 or p["tipo"] == "avenida"):  # los más largos se marcan solo con el punto
             salida[-1]["linea"] = [[y, x] for x, y in p["linea"]]
@@ -195,7 +212,7 @@ def exportar_puntos_debiles(auditoria: dict) -> list[dict]:
     return salida
 
 
-def exportar_entradas(puntos_debiles: list[dict], calles: list, auditoria: dict) -> dict:
+def exportar_entradas(puntos_debiles: list[dict], calles: list, barrios_gj: dict) -> dict:
     """Por escenario, los pasos por donde entraría el agua, con un nombre que se pueda ubicar.
 
     En el escenario actual, un paso pegado a un punto débil es el mismo lugar: queda el punto débil."""
@@ -207,13 +224,18 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, auditoria: dict)
         parecida = abs(d["h_entrada"] - p["h_entrada"]) < 0.6 or d["tipo"] == "sin confirmar" and p["tipo"] == "defensa"
         return parecida and q.distance(lugar) < 250
 
-    trazas = [(b["nombre"], linea_utm(auditoria["perfiles"][b["id"]]["lon"], auditoria["perfiles"][b["id"]]["lat"])) for b in auditoria["barreras"]]
+    barrios = {f["properties"]["nombre"]: shapely_transform(to_utm.transform, sgeom.shape(f["geometry"])) for f in barrios_gj["features"]}
+    adentro = [f["properties"]["nombre"] for f in barrios_gj["features"] if "Extramuros" not in f["properties"]["sector"]]
     vias = []
     for nombre, _, lineas in calles:
-        if nombre:
+        if nombre and nombre != "Barrera":
+            nombre = nombre.replace("Avenida ", "Av. ")
             for ln in lineas:
                 c = np.cumsum(np.array(ln).reshape(-1, 2), axis=0) / 1e5
-                vias.append((nombre.replace("Avenida ", "Av. "), linea_utm(c[:, 0], c[:, 1])))
+                vias.append((NOMBRE_CALLE.get(nombre, nombre), linea_utm(c[:, 0], c[:, 1])))
+    def corto(n):
+        return "Lote 4" if "(Lote 4)" in n else re.sub(r" \(.*\)", "", n)
+
     salida = {}
     for esc, pasos in json.loads((DATOS / "entradas_de_agua.json").read_text(encoding="utf-8")).items():
         lista = []
@@ -225,10 +247,16 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, auditoria: dict)
             if debil:
                 debil["barrios"] += [n for n in p["barrios"] if n not in debil["barrios"]]
                 continue
-            nombre, lejos = min(((n, g.distance(q)) for n, g in (trazas if p["tipo"] == "defensa" else vias)), key=lambda v: v[1])
-            hacia = re.sub(r" \(.*\)", "", p["barrios"][0])
-            if p["tipo"] != "defensa":
-                nombre = f"{nombre}, hacia {hacia}" if lejos < 60 else f"Terreno bajo hacia {hacia}"
+            calle, lejos = min(((n, g.distance(q)) for n, g in vias), key=lambda v: v[1])
+            if p["tipo"] == "defensa":  # el nombre técnico de la defensa abarca varios barrios
+                junto = min(adentro, key=lambda n: barrios[n].distance(q))
+                nombre = f"Defensa junto a {corto(junto)}, cerca de {calle}".replace("a Barrio", "al Barrio")
+            else:  # hacia el más cercano de los barrios que se mojan por acá
+                hacia = min(p["barrios"], key=lambda n: barrios[n].distance(q))
+                c = barrios[hacia].centroid
+                rumbo = ROSA[round(np.degrees(np.arctan2(q.y - c.y, q.x - c.x)) / 45) % 8]
+                nombre = f"{calle}, hacia {corto(hacia)}" if lejos < 60 else f"Terreno bajo {'en' if barrios[hacia].contains(q) else 'al'}" \
+                    f"{' el' if barrios[hacia].contains(q) else ''} {rumbo} de {corto(hacia)}"
             lista.append({"nombre": nombre, **{k: p[k] for k in ("tipo", "lon", "lat", "h_entrada", "barrios")}})
         salida[esc] = lista
     return salida
@@ -305,7 +333,7 @@ def exportar_paquete():
     auditoria = json.loads((DATOS / "auditoria_defensas_ciudad.json").read_text(encoding="utf-8"))
 
     avenidas, puntos_debiles, calles = exportar_avenidas(), exportar_puntos_debiles(auditoria), exportar_calles()
-    entradas = exportar_entradas(puntos_debiles, calles, auditoria)
+    entradas = exportar_entradas(puntos_debiles, calles, barrios_gj)
 
     paquete = {
         "meta": {
