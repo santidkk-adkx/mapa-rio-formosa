@@ -250,6 +250,76 @@ RECORTES = {
 }
 
 
+# Barrios del oeste, de Av. 12 de Octubre hacia afuera. La ciudad creció ahí de a un lote rural (L.R.) entero, cuadros de 1 km separados
+# por avenidas, así que cada barrio termina en una de esas avenidas, en la Ruta 11 o en el arroyo El Pucú. La numeración de los lotes es
+# la del Plano N° 1; las esquinas son cruces de calles de OSM, controlados con la foto aérea y con Sentinel-2 (9/2026). Los barrios
+# vecinos usan las mismas esquinas: no quedan huecos ni superposiciones.
+ESQUINAS_OESTE = {
+    # Av. Néstor Kirchner, de oeste a este
+    "kir_fin": (-58.26389, -26.20485), "kir_nueva": (-58.25409, -26.20165), "kir_l148": (-58.24918, -26.20005),
+    "kir_interlotes": (-58.24460, -26.19859), "kir_curva": (-58.24070, -26.19733), "kir_sagrado": (-58.23975, -26.19692),
+    "kir_paraisos": (-58.23521, -26.19545), "kir_arroyo": (-58.23200, -26.19441), "kir_quebrachito": (-58.23061, -26.19390),
+    "kir_octubre": (-58.22557, -26.19227),
+    # Av. Los Pumas, de oeste a este
+    "pum_fin": (-58.26053, -26.21326), "pum_atlantico": (-58.25855, -26.21260), "pum_nueva": (-58.25074, -26.21005),
+    "pum_sagrado": (-58.23636, -26.20541), "pum_paraisos": (-58.23178, -26.20392), "pum_ruta": (-58.22432, -26.20146),
+    # Av. 12 de Octubre, de Av. Kirchner a Av. Los Pioneros: los mismos puntos que el anillo de los barrios defendidos
+    "oct_1": (-58.22584, -26.19164), "oct_2": (-58.22656, -26.18985), "oct_3": (-58.22719, -26.18827), "oct_4": (-58.22797, -26.18628),
+    "oct_italia": (-58.22900, -26.18350), "oct_procrear": (-58.22970, -26.18164), "oct_pioneros": (-58.23245, -26.17486),
+    # Avenida al oeste de La Nueva Formosa y calles del borde sur
+    "nue_atlantico": (-58.24860, -26.21541), "nue_so": (-58.24734, -26.21857), "nue_s": (-58.23778, -26.21545),
+    "nue_se": (-58.23184, -26.21356), "atl_so": (-58.25642, -26.21795),
+    # Colectora de la Ruta 11, de la rotonda del aeropuerto a Av. Los Pumas
+    "rot_1": (-58.23227, -26.21248), "rot_2": (-58.23218, -26.21221), "rot_3": (-58.23193, -26.21201), "rot_4": (-58.23090, -26.21192),
+    "rot_5": (-58.23048, -26.21157), "ruta_paraisos": (-58.22936, -26.20990), "ruta_1": (-58.22565, -26.20415),
+    "ruta_2": (-58.22432, -26.20219), "ruta_3": (-58.22396, -26.20170),
+    # Oeste del arroyo El Pucú, de Av. Kirchner a Av. Los Pumas: donde terminan las casas, sin el monte de la orilla
+    "arr_1": (-58.23172, -26.19464), "arr_2": (-58.23128, -26.19499), "arr_3": (-58.23096, -26.19498), "arr_4": (-58.22965, -26.19516),
+    "arr_5": (-58.22867, -26.19521), "arr_6": (-58.22758, -26.19493), "arr_7": (-58.22738, -26.19518), "arr_8": (-58.22724, -26.19561),
+    "arr_9": (-58.22727, -26.19609), "arr_10": (-58.22687, -26.19724), "arr_11": (-58.22536, -26.19738), "arr_12": (-58.22427, -26.19972),
+    "arr_13": (-58.22279, -26.19957), "arr_14": (-58.22232, -26.20074),
+    # Calle Obispo Scozzina, al norte del Lote 148, y última calle con casas de La Paulina
+    "scozzina_o": (-58.25090, -26.19575), "scozzina_e": (-58.24631, -26.19426), "paulina_no": (-58.24714, -26.19217),
+    "paulina_ne": (-58.23777, -26.18912),
+    # Línea entre los lotes 111 y 112, y las casas del 12 de Octubre que siguen por la orilla del arroyo
+    "ita_paraisos": (-58.23872, -26.18675), "ita_orilla_1": (-58.23932, -26.18561), "ita_orilla_2": (-58.23888, -26.18549),
+    "ita_orilla_3": (-58.23849, -26.18572), "ita_orilla_4": (-58.23793, -26.18595), "ita_arroyo": (-58.23751, -26.18625),
+    "ita_l111": (-58.23682, -26.18602),
+    # Lotes 110 y 111 y Procrear
+    "l111_1": (-58.23764, -26.18398), "l111_2": (-58.23942, -26.18456), "l111_pioneros": (-58.24203, -26.17801),
+    "l110_e": (-58.23424, -26.17076), "l110_ne": (-58.23605, -26.16624), "l110_no": (-58.24538, -26.16930),
+    "italia_avellaneda": (-58.21960, -26.18050), "pro_ne": (-58.22021, -26.17857),
+}
+CONTORNOS_OESTE = {
+    # L.R. 131, 132, 149 y 150 (Ruiz, Albero y Romero, Geograficando 17(2), 2021): sigue al sur de Av. Los Pumas, donde está su escuela
+    # EJI N° 27. En el L.R. 132 termina en la calle que separa el plan de viviendas de las manzanas más viejas.
+    "La Nueva Formosa": "kir_nueva kir_l148 kir_interlotes kir_curva kir_sagrado pum_sagrado pum_paraisos ruta_paraisos rot_5 rot_4 rot_3 "
+                        "rot_2 rot_1 nue_se nue_s nue_so nue_atlantico pum_nueva",
+    # L.R. 113 (Defensoría del Pueblo) y el este del L.R. 132 (ReNaBaP N° 3058)
+    "Sagrado Corazón de María": "kir_sagrado kir_paraisos kir_arroyo arr_1 arr_2 arr_3 arr_4 arr_5 arr_6 arr_7 arr_8 arr_9 arr_10 arr_11 "
+                                "arr_12 arr_13 arr_14 pum_ruta pum_paraisos pum_sagrado",
+    # L.R. 114, al norte de la Ruta 11 (Ord. 4352/00)
+    "16 de Julio": "pum_paraisos pum_ruta ruta_3 ruta_2 ruta_1 ruta_paraisos",
+    # L.R. 112 y las casas de la orilla (ReNaBaP N° 3069)
+    "12 de Octubre": "kir_paraisos kir_arroyo kir_quebrachito kir_octubre oct_1 oct_2 oct_3 oct_4 oct_italia ita_l111 ita_arroyo "
+                     "ita_orilla_4 ita_orilla_3 ita_orilla_2 ita_orilla_1 ita_paraisos paulina_ne",
+    # Queda afuera el campo sin casas junto al arroyo (ReNaBaP N° 6268)
+    "Lote 111 (Salvador Gurrieri)": "oct_italia oct_procrear oct_pioneros l111_pioneros l111_2 l111_1 ita_l111",
+    "Lote 110 (28 de Junio)": "l111_pioneros oct_pioneros l110_e l110_ne l110_no",
+    "Procrear": "oct_italia italia_avellaneda pro_ne oct_procrear",
+    # L.R. 133: "Aires del Sur" desde 11/2025; la Municipalidad lo nombra La Paulina (higiene-urbana/5799 y 4735, entre otras). Al norte
+    # de la última calle con casas sigue un campo bajo.
+    "La Paulina (Aires del Sur)": "kir_interlotes kir_curva kir_sagrado kir_paraisos paulina_ne paulina_no scozzina_e",
+    # ReNaBaP N° 3070; la Municipalidad lo nombra junto al Lote 133, unidos por la "calle interlotes" (higiene-urbana/8579)
+    "Lote 148": "kir_l148 kir_interlotes scozzina_e scozzina_o",
+    # L.R. 168: Av. Los Pumas y calle 27 (higiene-urbana/7477)
+    "Nueva Italia": "kir_fin kir_nueva pum_nueva pum_atlantico pum_fin",
+    # L.R. 167 (Defensoría del Pueblo): las calles abiertas al sur de Av. Los Pumas
+    "Don Atlántico": "pum_atlantico pum_nueva nue_atlantico atl_so",
+    "Laura Vicuña": None,  # el del ReNaBaP, que sigue las casas entre el aeropuerto y el arroyo
+}
+
+
 def en_utm(f: dict) -> sgeom.Geometry:
     geom = shapely.transform(sgeom.shape(f["geometry"]), lambda p: np.column_stack(to_utm.transform(p[:, 0], p[:, 1])))
     return geom if geom.is_valid else geom.buffer(0)  # el redondeo de las coordenadas puede cruzar un borde
@@ -300,6 +370,28 @@ def recortar_barrios(fc: dict) -> None:
         poner_geometria(fc["features"][-1], nuevo)
     itati = next(f for f in fc["features"] if f["properties"]["nombre"] == "Virgen de Itatí")
     itati["properties"].update(nombre="Virgen de Itatí I", fuente="Plano Oficial N° 5 (Ord. 6959) + notas de la Municipalidad")
+
+
+def trazar_oeste(fc: dict) -> None:
+    """Pone los contornos de CONTORNOS_OESTE en los barrios del oeste y agrega los que faltaban."""
+    renabap = {f["properties"]["nombre"]: f for f in json.loads((DESTINO / "renabap_formosa.geojson").read_text(encoding="utf-8"))["features"]}
+    por_nombre = {f["properties"]["nombre"]: f for f in fc["features"]}
+    for nombre, esquinas in CONTORNOS_OESTE.items():
+        if nombre not in por_nombre:
+            propiedades = {**por_nombre["La Nueva Formosa"]["properties"], "nombre": nombre}
+            por_nombre[nombre] = {"type": "Feature", "properties": propiedades, "geometry": None}
+            fc["features"].append(por_nombre[nombre])
+        f = por_nombre[nombre]
+        if esquinas:
+            f["properties"]["fuente"] = "Plano Oficial N° 1 (lotes rurales) + notas oficiales y de prensa + calles de OSM"
+            poner_geometria(f, sgeom.Polygon([to_utm.transform(*ESQUINAS_OESTE[e]) for e in esquinas.split()]))
+        else:
+            f["properties"]["fuente"] = "Registro Nacional de Barrios Populares (ReNaBaP)"
+            poner_geometria(f, en_utm(renabap[nombre]))
+    # San Jorge está al sur de Av. Arturo Frondizi: sale la orilla del arroyo que le quedaba al lado de Laura Vicuña
+    norte = sgeom.Polygon([to_utm.transform(x, y) for x, y in [
+        (-58.2218, -26.2105), (-58.2147, -26.2082), (-58.2087, -26.2059), (-58.2122, -26.1972), (-58.2254, -26.2015)]])
+    poner_geometria(por_nombre["San Jorge"], sin_restos(en_utm(por_nombre["San Jorge"]).difference(norte)))
 
 
 def repartir_manzanas(pts_xy, zona, huella, calles, avenidas, radio_max, extras) -> list:
@@ -622,7 +714,6 @@ def construir_capa_barrios_formosa():
         ("Ribera San Agustín (Extramuros)", -58.1572, -26.1632),
         ("Doña Lola / El Mangal (Extramuros)", -58.1605, -26.1745),  # antes caía dentro del río; ubicación aproximada
         ("Santa Isabel", -58.2485, -26.2365),
-        ("Lote 115 / San Antonio Sur", -58.2390, -26.2155),
     ]
     nombres_existentes = {s["nombre"] for s in semillas}
     for nom, lon, lat in complementos_cad:
@@ -726,6 +817,7 @@ def construir_capa_barrios_formosa():
     fc = {"type": "FeatureCollection", "features": features}
     corregir_facundo_quiroga(fc)
     recortar_barrios(fc)
+    trazar_oeste(fc)
     features.sort(key=lambda f: (f["properties"]["sector"], f["properties"]["nombre"]))
     for idx, f in enumerate(features, start=1):
         f["properties"]["id"] = idx

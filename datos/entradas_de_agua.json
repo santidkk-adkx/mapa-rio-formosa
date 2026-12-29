@@ -15,17 +15,6 @@
   },
   {
    "tipo": "terreno",
-   "lon": -58.21666,
-   "lat": -26.21164,
-   "h_entrada": 7.39,
-   "ha": 14.6,
-   "barrios": [
-    "San Jorge",
-    "Laura Vicuña"
-   ]
-  },
-  {
-   "tipo": "terreno",
    "lon": -58.21135,
    "lat": -26.22022,
    "h_entrada": 9.25,
@@ -43,8 +32,7 @@
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
-    "El Quebrachito",
-    "16 de Julio"
+    "El Quebrachito"
    ]
   },
   {
@@ -137,7 +125,6 @@
    "h_entrada": 11.28,
    "ha": 35.1,
    "barrios": [
-    "16 de Julio",
     "La Nueva Formosa",
     "Sagrado Corazón de María"
    ]
@@ -161,9 +148,7 @@
    "h_entrada": 11.35,
    "ha": 5.4,
    "barrios": [
-    "Sagrado Corazón de María",
-    "12 de Octubre",
-    "La Nueva Formosa"
+    "La Paulina (Aires del Sur)"
    ]
   },
   {
@@ -420,10 +405,10 @@
    "lon": -58.25215,
    "lat": -26.2024,
    "h_entrada": 12.72,
-   "ha": 6.6,
+   "ha": 5.9,
    "barrios": [
     "La Nueva Formosa",
-    "Nueva Italia"
+    "Lote 148"
    ]
   }
  ],
@@ -439,17 +424,6 @@
     "Ribera San Agustín (Extramuros)",
     "El Porvenir",
     "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.21666,
-   "lat": -26.21164,
-   "h_entrada": 7.39,
-   "ha": 14.6,
-   "barrios": [
-    "San Jorge",
-    "Laura Vicuña"
    ]
   },
   {
@@ -482,8 +456,7 @@
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
-    "El Quebrachito",
-    "16 de Julio"
+    "El Quebrachito"
    ]
   },
   {
@@ -567,7 +540,6 @@
    "h_entrada": 11.28,
    "ha": 35.1,
    "barrios": [
-    "16 de Julio",
     "La Nueva Formosa",
     "Sagrado Corazón de María"
    ]
@@ -591,8 +563,7 @@
    "h_entrada": 11.32,
    "ha": 4.4,
    "barrios": [
-    "Sagrado Corazón de María",
-    "12 de Octubre"
+    "La Paulina (Aires del Sur)"
    ]
   },
   {
@@ -768,10 +739,10 @@
    "lon": -58.25215,
    "lat": -26.2024,
    "h_entrada": 12.72,
-   "ha": 6.6,
+   "ha": 5.9,
    "barrios": [
     "La Nueva Formosa",
-    "Nueva Italia"
+    "Lote 148"
    ]
   }
  ],
@@ -787,17 +758,6 @@
     "Ribera San Agustín (Extramuros)",
     "El Porvenir",
     "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.21666,
-   "lat": -26.21164,
-   "h_entrada": 7.39,
-   "ha": 14.6,
-   "barrios": [
-    "San Jorge",
-    "Laura Vicuña"
    ]
   },
   {
@@ -819,8 +779,7 @@
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
-    "El Quebrachito",
-    "16 de Julio"
+    "El Quebrachito"
    ]
   },
   {
@@ -881,7 +840,6 @@
    "h_entrada": 11.28,
    "ha": 35.1,
    "barrios": [
-    "16 de Julio",
     "La Nueva Formosa",
     "Sagrado Corazón de María"
    ]
@@ -905,9 +863,7 @@
    "h_entrada": 11.35,
    "ha": 5.4,
    "barrios": [
-    "Sagrado Corazón de María",
-    "12 de Octubre",
-    "La Nueva Formosa"
+    "La Paulina (Aires del Sur)"
    ]
   },
   {
@@ -963,7 +919,7 @@
    "lon": -58.21109,
    "lat": -26.18109,
    "h_entrada": 11.64,
-   "ha": 153.0,
+   "ha": 153.5,
    "barrios": [
     "San Andrés II",
     "San Juan",
@@ -1200,10 +1156,10 @@
    "lon": -58.25215,
    "lat": -26.2024,
    "h_entrada": 12.72,
-   "ha": 6.6,
+   "ha": 5.9,
    "barrios": [
     "La Nueva Formosa",
-    "Nueva Italia"
+    "Lote 148"
    ]
   }
  ],
@@ -1219,17 +1175,6 @@
     "Ribera San Agustín (Extramuros)",
     "El Porvenir",
     "El Palomar"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.21666,
-   "lat": -26.21164,
-   "h_entrada": 7.39,
-   "ha": 14.6,
-   "barrios": [
-    "San Jorge",
-    "Laura Vicuña"
    ]
   },
   {
@@ -1251,8 +1196,7 @@
    "barrios": [
     "Sagrado Corazón de María",
     "12 de Octubre",
-    "El Quebrachito",
-    "16 de Julio"
+    "El Quebrachito"
    ]
   },
   {
@@ -1313,7 +1257,6 @@
    "h_entrada": 11.28,
    "ha": 35.1,
    "barrios": [
-    "16 de Julio",
     "La Nueva Formosa",
     "Sagrado Corazón de María"
    ]
@@ -1325,9 +1268,7 @@
    "h_entrada": 11.35,
    "ha": 5.4,
    "barrios": [
-    "Sagrado Corazón de María",
-    "12 de Octubre",
-    "La Nueva Formosa"
+    "La Paulina (Aires del Sur)"
    ]
   },
   {
@@ -1359,7 +1300,7 @@
    "lon": -58.19585,
    "lat": -26.15805,
    "h_entrada": 11.61,
-   "ha": 142.5,
+   "ha": 142.6,
    "barrios": [
     "San Andrés II",
     "San Juan",
@@ -1389,7 +1330,7 @@
    "lon": -58.22372,
    "lat": -26.18287,
    "h_entrada": 11.64,
-   "ha": 7.1,
+   "ha": 7.4,
    "barrios": [
     "Divino Niño Jesús",
     "Procrear"
@@ -1591,10 +1532,10 @@
    "lon": -58.25215,
    "lat": -26.2024,
    "h_entrada": 12.72,
-   "ha": 6.6,
+   "ha": 5.9,
    "barrios": [
     "La Nueva Formosa",
-    "Nueva Italia"
+    "Lote 148"
    ]
   }
  ]
