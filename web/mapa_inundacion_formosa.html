@@ -342,7 +342,7 @@ python 04_exportar_paquete_web.py</pre>
 </div></article>
 
 <script src="vendor/leaflet.js"></script>
-<script src="datos_mapa_ciudad.js?v=20261229d"></script>
+<script src="datos_mapa_ciudad.js?v=20261229e"></script>
 <script>
 (async function () {
   "use strict";
@@ -1032,7 +1032,7 @@ python 04_exportar_paquete_web.py</pre>
     ruta: "Acá no hay terraplén: la defensa la completa la ruta. Su altura es una estimación, no una medición.",
     avenida: "El Plano N° 5 no muestra un terraplén acá: la defensa seguiría por la avenida. No está medida. Se usa la altura que Vialidad Provincial informó para ese sector en abril de 2016.",
     "sin confirmar": "La defensa cruza la explanada del puerto de cargas. El láser satelital midió ahí entre 11,0 y 11,3 m en 2021, 2023 y febrero de 2026, cerca de 1 m menos que la defensa a los costados. Una foto que publicó Diario Ahora Litoral el 28/12 muestra ahí una barrera provisoria de bolsones cubiertos con plástico. No sabemos qué altura tiene ni si llega de punta a punta: el mapa toma la explanada cerrada, pero avisa que el agua podría entrar.",
-    hueco: "Acá la defensa se corta: no figura ningún terraplén en el Plano N° 5 ni se ve en la imagen aérea.",
+    hueco: "Acá la defensa se corta: no figura ningún terraplén en el Plano N° 5 ni se ve en la imagen aérea. El signo marca el lugar más bajo del corte.",
     puente: "Es un puente común, sin compuertas: el agua pasa por debajo.",
     viaducto: "La avenida pasa en altura y la calle de abajo queda abierta.",
     "bajo nivel": "Hay un paso por debajo de la avenida."
@@ -1060,8 +1060,8 @@ python 04_exportar_paquete_web.py</pre>
       <p class="estado" style="--c:${{ entra: "#ff5a43", limite: "var(--amarillo)", lejos: "#7f9ba0" }[e]}">${{ entra: "Con esta altura entraría agua por acá", limite: "En el límite: podría entrar agua por acá", lejos: "Con esta altura todavía no entraría agua" }[e]}</p>
       <div class="dato"><span>Entraría agua con unos</span><b>${alturaLugar(q)}${q.cerrado ? "" : " (±0,4)"}</b></div>
       ${est.serie.length ? `<div class="dato"><span>${q.cerrado ? "Si está abierto, según el pronóstico" : "Según el pronóstico más probable"}</span><b>${cuandoLlega(q)}</b></div>` : ""}
-      <p>${QUE_ES[q.tipo] || QUE_PASO[q.tipo]}</p>
-      <p class="chico"><b>Hacia:</b> ${b.slice(0, 6).join(", ")}${b.length > 6 ? ` y ${b.length - 6} barrios más si sigue subiendo` : ""}.</p>
+      <p>${QUE_ES[q.tipo] || QUE_PASO[q.tipo]}${q.nombre.startsWith("Lado oeste") ? " Es un corte largo: va por el oeste de la ciudad, desde Liborsi hasta San Juan." : ""}</p>
+      <p class="chico"><b>Hacia:</b> ${b.slice(0, 6).join(", ")}${b.length > 6 ? ` y ${b.length - 6} ${b.length === 7 ? "barrio" : "barrios"} más si sigue subiendo` : ""}.</p>
       <button class="enlace lleno" id="avisar">¿Esto cambió? Avisá</button>`;
     $("avisar").addEventListener("click", () => q.cerrado ? abrirAviso(b[0], [0, 1]) : q.debil ? abrirAviso("Corte: " + q.nombre, [0, 1, 4]) : abrirAviso(b[0], [3, 4]));
   }
@@ -1081,7 +1081,9 @@ python 04_exportar_paquete_web.py</pre>
   const QUE_PASA = ["El corte ya está cerrado o rellenado", "El corte sigue abierto", "El puente tiene compuertas", "Falta marcar un corte", "Una barrera no existe o está mal dibujada",
     "Ribereña: el agua ya pasó por encima de la avenida", "Ribereña: el agua está al borde, a menos de 20 cm de pasar", "Ribereña: al agua le faltan entre 20 y 50 cm para pasar",
     "Ribereña: al agua le falta más de 50 cm para pasar", "Ribereña: el video no es de este lugar"];
-  const EN_FORMULARIO = { "Illia I y II": "Illia I", "Monteagudo": "Monte Agudo" }; // cómo figuran esos barrios en el formulario
+  const EN_FORMULARIO = { "Illia I y II": "Illia I", "Monteagudo": "Monte Agudo", // cómo figuran esos lugares en el formulario
+    "Corte: Lado oeste sin defensa, en Av. Los Pioneros": "Corte: Lado oeste, entre Liborsi y San Antonio",
+    "Corte: Corte de la defensa, junto a La Floresta": "Corte: San Agustín – La Floresta", "Corte: Av. Avellaneda, junto al Parque Industrial": "Corte: San Juan Bautista – Parque Industrial" };
   const RIBERENA = "Av. Ribereña, tramo norte"; // igual en reportes.json y en el formulario
   function abrirAviso(lugar, opciones) {
     titulo(lugar === RIBERENA ? "¿Cómo está el agua ahí?" : "Avisar un cambio");
