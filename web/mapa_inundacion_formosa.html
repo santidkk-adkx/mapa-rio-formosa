@@ -627,7 +627,9 @@ python 04_exportar_paquete_web.py</pre>
   const ROTURA = "Se rompió o filtra una defensa";
   const SECO = "Dicen que acá no hay agua"; // no está en el formulario: se carga a mano
   const loQuePasa = r => r.pasa === ROTURA ? "Posible filtración en una defensa, sin confirmación oficial" : r.pasa;
-  const fichaGente = r => `<div class="reporte gente"><b>${limpio(loQuePasa(r))}</b>
+  // "confirmado": true se carga a mano, con el sí de Santiago: un vecino mandó fotos y el mapa ya daba agua en ese punto
+  const fichaGente = r => r.confirmado ? `<div class="reporte"><b>Agua confirmada, ${fechaCorta(r.fecha)}</b>
+      <p>${limpio(r.comentario)}</p><p class="chico">Confirmado por el aviso con fotos de un vecino y porque coincide con lo que calcula el mapa. No es una confirmación oficial ni de un medio.</p></div>` : `<div class="reporte gente"><b>${limpio(loQuePasa(r))}</b>
       <p class="chico">Reporte de un vecino del ${fechaCorta(r.fecha)}, sin confirmar.${r.pasa === ROTURA ? " Para saber qué pasa ahí, consultá a Defensa Civil (103)." : ""}</p>${r.comentario ? `<p>“${limpio(r.comentario)}”</p>` : ""}
       ${r.enlace ? `<a class="chico" href="${limpio(r.enlace)}" target="_blank" rel="noopener noreferrer nofollow">Ver la publicación</a>` : ""}</div>`;
   async function cargarGente() {
@@ -639,11 +641,11 @@ python 04_exportar_paquete_web.py</pre>
     gente = datos.reportes.filter(r => [...PASA, SECO].includes(r.pasa) && r.lat && r.lon && (Date.now() - new Date(r.fecha + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && (!r.enlace || enlaceDeRed(r.enlace)))
       .map(r => { const ll = L.latLng(r.lat, r.lon); return { ...r, ll, b: barrios.find(x => contiene(x.f.geometry, ll)) }; });
     gGente.clearLayers();
-    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: `Reporte de un vecino, sin confirmar: ${loQuePasa(r)}`, icon: L.divIcon({ className: "", html: `<span class="conf gente"><i>${DIBUJO[r.pasa === SECO ? "seco" : r.enlace ? "video" : "inundado"]}</i><em>Vecino, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
+    gente.forEach(r => L.marker(r.ll, { zIndexOffset: 1100, alt: r.confirmado ? "Agua confirmada" : `Reporte de un vecino, sin confirmar: ${loQuePasa(r)}`, icon: L.divIcon({ className: "", html: `<span class="conf ${r.confirmado ? "" : "gente"}"><i>${DIBUJO[r.pasa === SECO ? "seco" : r.enlace ? "video" : "inundado"]}</i><em>${r.confirmado ? "Agua confirmada" : "Vecino"}, ${fechaCorta(r.fecha)}</em></span>`, iconSize: [44, 44], iconAnchor: [22, 22] }) })
       .on("click", () => {
         est.barrio = null;
         titulo(r.b ? r.b.nombre : "Reporte de un vecino");
-        $("cuerpo").innerHTML = fichaGente(r) + `<p class="chico">Cada reporte se revisa antes de publicarse, para sacar lo que no corresponde, pero nadie comprobó en el lugar que sea cierto. Se borra solo a los ${DIAS_VIGENCIA} días.</p>`;
+        $("cuerpo").innerHTML = fichaGente(r) + (r.confirmado ? "" : `<p class="chico">Cada reporte se revisa antes de publicarse, para sacar lo que no corresponde, pero nadie comprobó en el lugar que sea cierto. Se borra solo a los ${DIAS_VIGENCIA} días.</p>`);
         abrirHoja("reportes");
         map.fitBounds(r.ll.toBounds(1300), { ...margen(), maxZoom: 15 });
       }).addTo(gGente));
