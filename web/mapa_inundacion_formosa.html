@@ -234,7 +234,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
   </div>
   <button class="resumen" id="btnConf" hidden><span id="conf"></span><span>Ver</span></button>
   <button class="resumen" id="btnBarrios"><span id="resumen">–</span><span>Ver barrios</span></button>
-  <p class="nota"><b>Estimación personal, no oficial.</b> Solo muestra agua del río (error de unos ±0,4 m), no de lluvia, lagunas ni bombas paradas. Emergencias: 103 y 106.</p>
+  <p class="nota"><b>Estimación personal, no oficial.</b> Solo muestra agua del río (error de unos ±0,4 m), no de lluvia, lagunas ni bombas paradas. Emergencias: <a href="tel:911">911</a>.</p>
   <div class="pies"><a class="pie" href="#metodo">Aviso completo, método y fuentes</a><button class="pie" id="btnModo" hidden></button></div>
 </main>
 
@@ -251,7 +251,7 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
     <p><b>Proyecto personal, no oficial.</b> Lo hizo un particular, sin relación con el INA, Prefectura Naval Argentina, el IGN, la Municipalidad, el Gobierno de Formosa, Defensa Civil ni ningún organismo público.</p>
     <p>Es una estimación automática y puede equivocarse. <b>Que un barrio aparezca sin agua no quiere decir que sea seguro.</b> No sirve para decidir si evacuar, volver a una casa, construir, comprar o contratar un seguro.</p>
     <p>Se ofrece tal cual, sin garantía de ningún tipo, y el autor no se hace responsable por decisiones tomadas a partir del mapa. Puede dejar de actualizarse sin aviso: fijate siempre la fecha de la altura.</p>
-    <p>Ante una emergencia, seguí las indicaciones de Defensa Civil (<a href="tel:103">103</a>) y Prefectura (<a href="tel:106">106</a>).</p>
+    <p>Ante una emergencia, o si tenés que evacuar, llamá al <a href="tel:911">911</a>. También podés llamar a Defensa Civil (<a href="tel:103">103</a>) y, si es en el río, a Prefectura (<a href="tel:106">106</a>).</p>
   </div>
   <p>Información oficial: <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener">INA, sistema de alerta</a> · <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/" target="_blank" rel="noopener">Prefectura, alturas de los ríos</a> · <a href="https://www.smn.gob.ar/" target="_blank" rel="noopener">SMN</a></p>
 
@@ -681,7 +681,7 @@ python 04_exportar_paquete_web.py</pre>
       <label class="campo">Comentario (opcional)<input id="comentarioReporte" type="text" maxlength="200" autocomplete="off" /></label>
       <button class="enlace lleno" id="enviarReporte" disabled>Seguir en el formulario</button>
       <p class="chico" id="faltaEnviar" role="status"></p>
-      <p class="chico">Se abre un formulario de Google con todo cargado: ahí tocá Enviar. El punto y lo que escribas van a ser públicos, así que no pongas nombres ni teléfonos. Se revisa antes de publicarse, puede tardar unas horas y sale como reporte sin confirmar. No es un canal de emergencias: si hay peligro, llamá al 103.</p>`;
+      <p class="chico">Se abre un formulario de Google con todo cargado: ahí tocá Enviar. El punto y lo que escribas van a ser públicos, así que no pongas nombres ni teléfonos. Se revisa antes de publicarse, puede tardar unas horas y sale como reporte sin confirmar. No es un canal de emergencias: si hay peligro, llamá al 911.</p>`;
     abrirHoja("reportar");
     $("cuerpo").querySelectorAll("input").forEach(i => i.addEventListener("input", revisarReporte));
     $("gpsReporte").addEventListener("click", () => {
@@ -1091,7 +1091,7 @@ python 04_exportar_paquete_web.py</pre>
       <p><b>${lugar.replace("Corte: ", "")}</b></p>
       ${opciones.map((o, i) => `<label class="op"><input type="radio" name="aviso" value="${o}" ${i || lugar === RIBERENA ? "" : "checked"} />${QUE_PASA[o].replace(/^Ribereña: (.)/, (_, l) => l.toUpperCase())}</label>`).join("")}
       <button class="enlace lleno" id="enviarAviso" ${lugar === RIBERENA ? "disabled" : ""}>Seguir en el formulario</button>
-      <p class="chico">Se abre un formulario de Google con esto ya elegido. No pide tu nombre ni tu correo. El mapa no cambia solo: cada aviso se revisa antes. Si hay peligro, llamá al 103.</p>`;
+      <p class="chico">Se abre un formulario de Google con esto ya elegido. No pide tu nombre ni tu correo. El mapa no cambia solo: cada aviso se revisa antes. Si hay peligro, llamá al 911.</p>`;
     est.barrio = null;
     abrirHoja("aviso");
     // En la Ribereña no hay nada elegido de antemano, para no inclinar la respuesta
@@ -1244,7 +1244,7 @@ python 04_exportar_paquete_web.py</pre>
     if (d) u.searchParams.set("fecha", d.fecha);
     const b = est.barrio && porId[est.barrio];
     if (b) u.searchParams.set("barrio", b.nombre);
-    const texto = `Mapa para ver por dónde entraría el agua del río en Formosa${b ? `, en ${b.nombre}` : ", barrio por barrio"}. Es una estimación personal, no oficial, y no muestra agua de lluvia, lagunas ni bombas paradas. Emergencias: 103 y 106.\n${u}`;
+    const texto = `Mapa para ver por dónde entraría el agua del río en Formosa${b ? `, en ${b.nombre}` : ", barrio por barrio"}. Es una estimación personal, no oficial, y no muestra agua de lluvia, lagunas ni bombas paradas. Emergencias en Formosa: 911.\n${u}`;
     open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
   });
   function contiene(g, ll) {
