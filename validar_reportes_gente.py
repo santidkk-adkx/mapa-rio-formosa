@@ -21,7 +21,7 @@ PASA = {  # igual que en la página y en el formulario
 }
 SIN_AGUA = "Dicen que acá no hay agua"  # no está en el formulario: se carga a mano
 REDES = ("instagram.com", "facebook.com", "fb.watch", "tiktok.com", "youtube.com", "youtu.be", "x.com", "twitter.com", "threads.net", "threads.com")
-CAMPOS = {"lat", "lon", "pasa", "fecha", "comentario", "enlace"}
+CAMPOS = {"lat", "lon", "pasa", "fecha", "comentario", "enlace", "confirmado"}  # "confirmado": true va solo a mano, con el sí de Santiago
 NO_VA = re.compile(r"https?:|www\.|@|\.com\b|(?:\d[\s().-]*){7,}", re.I)  # enlaces, correos, cuentas y teléfonos
 
 
@@ -49,6 +49,8 @@ def errores(datos, hoy):
                 sal.append(f"{donde}: fecha futura")
             if dias > DIAS_VIGENCIA:
                 sal.append(f"{donde}: tiene más de {DIAS_VIGENCIA} días, hay que sacarlo")
+        if "confirmado" in r and (r["confirmado"] is not True or r.get("pasa") not in {"Hay agua en la calle", "Hay agua en casas"} or not r.get("comentario")):
+            sal.append(f"{donde}: \"confirmado\" vale true, solo con agua en la calle o en casas y con comentario")
         texto = r.get("comentario", "")
         if not isinstance(texto, str) or len(texto) > LARGO or NO_VA.search(texto):
             sal.append(f"{donde}: el comentario es largo o tiene un enlace, correo, cuenta o teléfono")
