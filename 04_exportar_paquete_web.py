@@ -179,7 +179,7 @@ def exportar_avenidas() -> list[dict]:
 # Los cortes de la defensa se calculan de punta a punta, pero el mapa pone el signo en su lugar más bajo: el nombre dice dónde está el signo.
 # Si se cambia uno, actualizar EN_FORMULARIO en la página: el formulario de avisos conserva los nombres viejos.
 NOMBRE_CORTE = {
-    "Lado oeste, entre Liborsi y San Antonio": "Lado oeste sin defensa, en Av. Los Pioneros",
+    "Lado oeste, entre Liborsi y San Antonio": "Lado oeste sin defensa, junto a Divino Niño Jesús",
     "San Agustín – La Floresta": "Corte de la defensa, junto a La Floresta",
     "San Juan Bautista – Parque Industrial": "Av. Avellaneda, junto al Parque Industrial",
 }
@@ -236,6 +236,9 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, barrios_gj: dict
     def corto(n):
         return "Lote 4" if "(Lote 4)" in n else re.sub(r" \(.*\)", "", n)
 
+    # Los pasos supuestos bajo una barrera mojan el mapa, pero no llevan signo: no se sabe en qué lugar está el paso
+    bajo_barrera = [linea_utm(*np.array(c["linea"]).T) for c in json.loads((DATOS / "avenidas_elevadas.json").read_text(encoding="utf-8"))["cauces_abiertos"]
+                    if c["nombre"].startswith("Paso bajo la barrera")]
     salida = {}
     for esc, pasos in json.loads((DATOS / "entradas_de_agua.json").read_text(encoding="utf-8")).items():
         lista = []
@@ -243,6 +246,8 @@ def exportar_entradas(puntos_debiles: list[dict], calles: list, barrios_gj: dict
             if p["tipo"] == "barrera de barrio":  # lleva una altura pareja supuesta: no se sabe en qué lugar cede
                 continue
             q = sgeom.Point(to_utm.transform(p["lon"], p["lat"]))
+            if p["tipo"] == "defensa" and any(q.distance(g) < 100 for g in bajo_barrera):
+                continue
             debil = next((d for d in puntos_debiles if mismo(d, p, q)), None) if esc == "E2" else None
             if debil:
                 debil["barrios"] += [n for n in p["barrios"] if n not in debil["barrios"]]
@@ -269,7 +274,8 @@ def exportar_defensas(auditoria: dict) -> dict:
         p = auditoria["perfiles"][b["id"]]
         h = altura_en_puerto(p["z_real_reconstruida"], p["lon"], p["lat"])
         video, paso = (np.array(p.get(k, np.zeros(len(h), dtype=int))) for k in ("por_video", "sin_confirmar"))
-        cortes = [0, *(np.flatnonzero(np.diff(np.array(p["medido"]) + 2 * video + 4 * paso)) + 1).tolist(), len(h)]
+        en_cierre, cierre = np.array(p.get("cierre", np.zeros(len(h), dtype=int))), auditoria["cierre_sin_confirmar"]
+        cortes = [0, *(np.flatnonzero(np.diff(np.array(p["medido"]) + 2 * video + 4 * paso + 8 * en_cierre)) + 1).tolist(), len(h)]
         for i, j in zip(cortes[:-1], cortes[1:]):
             j2 = min(j + 1, len(h))  # un punto en común, para que la línea no se corte
             if j2 - i > 1:
@@ -277,7 +283,9 @@ def exportar_defensas(auditoria: dict) -> dict:
                     "type": "Feature",
                     "properties": {"tipo": "barrera", "nombre": b["nombre"], "altura_supuesta": not p["medido"][i],
                                    **({"por_video": True} if video[i] else {}), **({"sin_confirmar": True} if paso[i] else {}),
-                                   "h_baja": round(auditoria["paso_sin_confirmar"]["h_puerto"] if paso[i] else float(h[i:j].min()), 1), "h_alta": round(float(h[i:j].max()), 1)},
+                                   **({"cierre": True} if en_cierre[i] else {}),
+                                   "h_baja": round(cierre["h_min"] if en_cierre[i] else auditoria["paso_sin_confirmar"]["h_puerto"] if paso[i] else float(h[i:j].min()), 1),
+                                   "h_alta": round(cierre["h_max"] if en_cierre[i] else float(h[i:j].max()), 1)},
                     "geometry": {"type": "LineString", "coordinates": [[x, la] for x, la in zip(p["lon"][i:j2], p["lat"][i:j2])]},
                 })
     for e in auditoria["estaciones_bombeo"]:

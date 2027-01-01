@@ -50,6 +50,9 @@ CAUCES_DIBUJADOS = [
     ("Zanja de Luján, bajo la Av. Constitución", 9.3, [[-58.19308, -26.14092], [-58.19274, -26.14129], [-58.19235, -26.14167], [-58.19196, -26.14205]]),
     # En las imágenes satelitales, al norte de esta calle hay agua con 9,28, 9,70 y 9,72 m, y no con 9,08 m
     ("Paso bajo el acceso a Juan Pablo II", 9.25, [[-58.19320, -26.14230], [-58.19319, -26.14260], [-58.19316, -26.14285]]),
+    # Supuesto: el 25 y el 26/12/2026, con el río entre 9,87 y 10,1 m, un video, dos vecinos y El Comercial mostraron agua en San Juan 1, y
+    # el radar la ve entre las dos barreras desde el 24/12. Nadie contó que la de afuera se rompiera: el agua pasaría por debajo
+    ("Paso bajo la barrera de San Juan 1", 9.9, [[-58.20310, -26.15890], [-58.20254, -26.15922], [-58.20210, -26.15960]]),
 ]
 # Calles altas que rodean un barrio y hacen de barrera, sin medir y fuera del Plano N° 5: barrio, metros del puerto y trazado.
 # Fachini se ve seco en las imágenes con el río en 9,28 m (2014), 9,72 m (2016) y 9,70 m (2019); el agua entró la noche del

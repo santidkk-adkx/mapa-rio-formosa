@@ -16,22 +16,22 @@
   "lon": -58.172043,
   "lat": -26.155232,
   "h_entrada": 6.86,
-  "ha": 1826,
+  "ha": 1823,
   "barrios": [
    "Urbanización San Isidro",
    "El Porvenir",
    "La Floresta",
    "1º de Mayo",
+   "San Juan",
    "Fachini",
    "Facundo Quiroga",
    "Namqom",
-   "Virgen de Itatí II",
-   "San Juan",
+   "Divino Niño Jesús",
    "España",
    "Lisbel Rivira",
    "San Andrés II",
    "San Antonio",
-   "Divino Niño Jesús",
+   "Virgen de Itatí II",
    "Nuestra Señora de Luján"
   ]
  },
@@ -42,7 +42,7 @@
   "lon": -58.156716,
   "lat": -26.160794,
   "h_entrada": 6.86,
-  "ha": 934,
+  "ha": 922,
   "barrios": [
    "Ribera San Agustín (Extramuros)",
    "El Palomar",
@@ -119,45 +119,6 @@
   "barrios": []
  },
  {
-  "tipo": "hueco",
-  "nombre": "Lado oeste, entre Liborsi y San Antonio",
-  "linea": [
-   [
-    -58.225457,
-    -26.193865
-   ],
-   [
-    -58.2285,
-    -26.1835
-   ],
-   [
-    -58.2285,
-    -26.168
-   ],
-   [
-    -58.215,
-    -26.166
-   ],
-   [
-    -58.20388,
-    -26.16555
-   ]
-  ],
-  "h_entrada": 9.77,
-  "ha": 297,
-  "lon": -58.205226,
-  "lat": -26.165605,
-  "barrios": [
-   "Virgen de Itatí II",
-   "San Juan",
-   "España",
-   "Lisbel Rivira",
-   "San Andrés II",
-   "San Antonio",
-   "Divino Niño Jesús"
-  ]
- },
- {
   "tipo": "puente",
   "nombre": "Ruta Nacional 81",
   "cauce": "Canal",
@@ -188,6 +149,39 @@
    "Bernardino Rivadavia (Lote 4)",
    "San José Obrero",
    "San Martín"
+  ]
+ },
+ {
+  "tipo": "hueco",
+  "nombre": "Lado oeste, entre Liborsi y San Antonio",
+  "linea": [
+   [
+    -58.225457,
+    -26.193865
+   ],
+   [
+    -58.2285,
+    -26.1835
+   ],
+   [
+    -58.2285,
+    -26.168
+   ],
+   [
+    -58.215,
+    -26.166
+   ],
+   [
+    -58.20848,
+    -26.16119
+   ]
+  ],
+  "h_entrada": 11.41,
+  "ha": 30,
+  "lon": -58.2285,
+  "lat": -26.182576,
+  "barrios": [
+   "Divino Niño Jesús"
   ]
  },
  {
@@ -302,8 +296,8 @@
   ],
   "h_entrada": 12.13,
   "ha": 3,
-  "lon": -58.185682,
-  "lat": -26.155642,
+  "lon": -58.185944,
+  "lat": -26.155775,
   "barrios": []
  }
 ]

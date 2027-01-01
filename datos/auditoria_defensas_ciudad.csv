@@ -11,3 +11,5 @@ B8_La_Floresta_Oeste,Defensa B8 La Floresta (oeste),Anillo Principal Norte,994.5
 B8_La_Floresta_Este,Defensa B8 La Floresta (este),Anillo Principal Norte,646.0,59.0,59.22,59.22,59.22,0.22,3,100,False,11.82,11.82,11.82
 B7_San_Juan,Defensa B6 San Antonio – B7 San Juan,Anillo Principal Noroeste,1965.8,59.0,59.21,59.22,59.23,0.23,0,0,True,11.83,11.84,11.85
 B6_San_Antonio,Defensa interior San Antonio,Anillo Principal Noroeste,766.0,59.0,59.21,59.21,59.21,0.21,1,100,False,11.83,11.83,11.83
+Ex_Vias_San_Antonio,"Terraplén de las ex vías, en San Antonio",Anillo Principal Noroeste,411.4,59.0,59.22,59.22,59.22,0.22,3,48,True,11.85,11.85,11.85
+Ex_Vias_San_Juan,"Terraplén de las ex vías, en San Juan",Anillo Principal Noroeste,289.6,59.0,59.22,59.22,59.22,0.22,0,0,True,11.85,11.85,11.85
