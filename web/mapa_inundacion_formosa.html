@@ -162,6 +162,9 @@ summary { min-height: 44px; display: flex; align-items: center; color: var(--rio
 .enlace + .enlace { margin-top: 8px; }
 .enlace:disabled { opacity: .45; }
 .enlace.lleno { width: 100%; margin-top: 10px; background: var(--rio); border-color: var(--rio); color: #08161a; }
+.enlace.pedir { background: var(--sol); border-color: var(--sol); color: #1b1406; }
+.bajar { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.pedido { display: block; width: 100%; height: auto; border-radius: 10px; }
 .bomba { white-space: nowrap; background: var(--sol); color: #1b1406; border-radius: 4px; font-size: 10px; font-weight: 700; padding: 1px 4px; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0f1d21; color: var(--txt); }
 .leaflet-container { font: inherit; }
@@ -619,7 +622,7 @@ python 04_exportar_paquete_web.py</pre>
   const REDES = ["instagram.com", "facebook.com", "fb.watch", "tiktok.com", "youtube.com", "youtu.be", "x.com", "twitter.com", "threads.net", "threads.com"];
   const FORM_REPORTE = { url: "https://docs.google.com/forms/d/e/1FAIpQLSePwJM28NbbuaPlaPim04eDCMv3-pvz4QgcoSIqw1eGh8tK4A/viewform", punto: "entry.727389016", pasa: "entry.1094242620", enlace: "entry.779957883", comentario: "entry.734673861" };
   const gGente = L.layerGroup().addTo(map), gReporte = L.layerGroup().addTo(map);
-  let gente = [], recibir = false;
+  let gente = [], recibir = false, refuerzos = false;
   function enlaceDeRed(t) {
     try {
       const u = new URL(t);
@@ -640,6 +643,7 @@ python 04_exportar_paquete_web.py</pre>
     let llave = {}, datos = { reportes: [] };
     try { llave = await leer(URL_INTERRUPTOR); if (llave.mostrar === true) datos = await leer("reportes_gente.json"); } catch (_) { /* queda apagado */ }
     recibir = llave.recibir === true;
+    if (refuerzos !== (refuerzos = llave.refuerzo === true) && est.hoja === "lugar") dibujarLugar();
     $("btnReportar").hidden = !recibir;
     gente = datos.reportes.filter(r => [...PASA, SECO].includes(r.pasa) && r.lat && r.lon && (Date.now() - new Date(r.fecha + "T12:00:00-03:00")) / 864e5 < DIAS_VIGENCIA + .5 && (!r.enlace || enlaceDeRed(r.enlace)))
       .map(r => { const ll = L.latLng(r.lat, r.lon); return { ...r, ll, b: barrios.find(x => contiene(x.f.geometry, ll)) }; });
@@ -1070,9 +1074,11 @@ python 04_exportar_paquete_web.py</pre>
       <p class="estado" style="--c:${{ entra: "#ff5a43", limite: "var(--amarillo)", lejos: "#7f9ba0" }[e]}">${{ entra: "Con esta altura entraría agua por acá", limite: "En el límite: podría entrar agua por acá", lejos: "Con esta altura todavía no entraría agua" }[e]}</p>
       <div class="dato"><span>Entraría agua con unos</span><b>${alturaLugar(q)}${q.cerrado ? "" : " (±0,4)"}</b></div>
       ${est.serie.length ? `<div class="dato"><span>${q.cerrado ? "Si está abierto, según el pronóstico" : "Según el pronóstico más probable"}</span><b>${cuandoLlega(q)}</b></div>` : ""}
+      ${refuerzoDe(q) ? `<button class="enlace lleno pedir" id="pedirRefuerzo">Pedir que la refuercen</button>` : ""}
       <p>${QUE_ES[q.tipo] || QUE_PASO[q.tipo]}${q.nombre.startsWith("Lado oeste") ? " Es un corte largo: va por el oeste de la ciudad, desde Liborsi hasta San Antonio." : ""}</p>
       <p class="chico"><b>Hacia:</b> ${b.slice(0, 6).join(", ")}${b.length > 6 ? ` y ${b.length - 6} ${b.length === 7 ? "barrio" : "barrios"} más si sigue subiendo` : ""}.</p>
       <button class="enlace lleno" id="avisar">¿Esto cambió? Avisá</button>`;
+    $("pedirRefuerzo")?.addEventListener("click", () => abrirRefuerzo(refuerzoDe(q)));
     $("avisar").addEventListener("click", () => q.cerrado ? abrirAviso(b[0], [0, 1]) : q.debil ? abrirAviso("Corte: " + q.nombre, [0, 1, 4]) : abrirAviso(b[0], [3, 4]));
   }
   function dibujarLugares() {
@@ -1109,6 +1115,158 @@ python 04_exportar_paquete_web.py</pre>
     $("enviarAviso").addEventListener("click", () => {
       const q = new URLSearchParams({ usp: "pp_url", [FORMULARIO.lugar]: EN_FORMULARIO[lugar] || lugar, [FORMULARIO.que]: QUE_PASA[document.querySelector("[name=aviso]:checked").value] });
       open(`${FORMULARIO.url}?${q}`, "_blank", "noopener");
+    });
+  }
+
+  // ---------- Pedir refuerzo ----------
+  // Arma en el celular una imagen para que el vecino pida el arreglo a las autoridades. No manda ni guarda nada.
+  // Solo barreras bajas con altura medida: no va donde el agua entra por un puente o un corte, porque levantar la barrera
+  // no lo resuelve, ni en la explanada del puerto de cargas, que el mapa toma cerrada. Se apaga con "refuerzo" en interruptor_reportes.json.
+  // alto: lo más alto que dio el láser en la parte baja; alturas: a lo largo del tramo, cada 20 m; corte: [metros desde el eje, altura], del río a las casas.
+  const REFUERZOS = [
+    { nombre: "Defensa junto a San Juan Bautista, cerca de Av. Frondizi", barrio: "San Juan Bautista", lugar: "Sobre Av. Arturo Frondizi, entre Catamarca y Atilio Cabrera.", alto: 11.3, largo: 153,
+      alturas: [11.47, 11.42, 11.38, 11.34, 11.29, 11.29, 11.3, 11.31],
+      tramo: [[-26.20728, -58.21278], [-26.20744, -58.21323], [-26.20764, -58.21379], [-26.20779, -58.21421]],
+      corte: [[-17.5, 10.87], [-12.5, 11.03], [-7.5, 11.15], [-2.5, 11.23], [2.5, 11.1], [7.5, 11.03], [12.5, 10.93], [17.5, 10.82], [34, 10.8]] },
+    { nombre: "Defensa junto al Barrio Militar, cerca de Av. Ribereña", barrio: "Barrio Militar", lugar: "Terraplén junto a Av. Ribereña, a la altura de Soldado Arrieta.", alto: 11.42, largo: 259,
+      alturas: [11.62, 11.55, 11.47, 11.43, 11.44, 11.46, 11.48, 11.49, 11.51, 11.53, 11.54, 11.56, 11.58, 11.6],
+      tramo: [[-26.16526, -58.16595], [-26.16507, -58.16562], [-26.16475, -58.1649], [-26.16452, -58.16436], [-26.16443, -58.16418], [-26.1644, -58.16399], [-26.16439, -58.16359]],
+      corte: [[-28, 6], [-10, 6.5], [-4, 9.6], [-1.5, 11.42], [1.5, 11.42], [4, 10.9], [8, 10.6], [34, 10.6]] }
+  ];
+  const ALTURA_OFICIAL = 12; // la que Vialidad Provincial informó en agosto de 2026 para toda la defensa
+  const refuerzoDe = q => est.esc === "E2" && refuerzos && REFUERZOS.find(r => r.nombre === q.nombre && q.tipo === "defensa");
+
+  // Cantidades mínimas de cada lugar: siempre se redondea para abajo
+  function cuentaRefuerzo(p) {
+    const abajo = (v, paso) => Math.floor(v / paso + 1e-6) * paso, falta = abajo((ALTURA_OFICIAL - p.alto) * 100, 10);
+    // Tosca: 1 m de ancho arriba, 2 m de costado por cada metro de alto y 25 % más por la compactación
+    const seccion = p.alturas.reduce((s, h) => { const d = Math.max(0, ALTURA_OFICIAL - h); return s + d + 2 * d * d; }, 0) / p.alturas.length;
+    const tosca = abajo(seccion * p.largo * 1.25 / 6, 5), bolsones = abajo(p.largo / .9 * Math.ceil(falta / 90), 10), equipos = Math.ceil(bolsones / 200), camiones = tosca > 120 ? 6 : 4;
+    return { falta, largo: abajo(p.largo, 10), bolsones, tierra: Math.floor(bolsones / 6), equipos, diasBolsones: Math.ceil(bolsones / 60 / equipos), tosca, camiones, diasTosca: Math.ceil(tosca / 8 / camiones) + 2 };
+  }
+
+  function dibujarRefuerzo(p, hoy) {
+    const c = cuentaRefuerzo(p), cv = document.createElement("canvas"), x = cv.getContext("2d"), AN = 1080, AL = 1350, M = 48, w = AN - 2 * M;
+    cv.width = AN * 2; cv.height = AL * 2; x.scale(2, 2);
+    const caja = (x0, y0, a, b, r, color) => { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + a, y0, x0 + a, y0 + b, r); x.arcTo(x0 + a, y0 + b, x0, y0 + b, r); x.arcTo(x0, y0 + b, x0, y0, r); x.arcTo(x0, y0, x0 + a, y0, r); x.closePath(); if (color) { x.fillStyle = color; x.fill(); } };
+    const letra = (tam, peso) => { x.font = `${peso} ${tam}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; };
+    // Si no entra en el ancho, achica la letra
+    const texto = (t, x0, y0, tam, peso, color, max, lado = "left") => { letra(tam, peso); while (max && x.measureText(t).width > max && tam > 12) letra(--tam, peso); x.textAlign = lado; x.fillStyle = color; x.fillText(t, x0, y0); };
+    const parrafo = (t, x0, y0, tam, alto, color, max) => { // **negrita**
+      let px = x0, neg = false; x.textAlign = "left"; x.fillStyle = color;
+      t.split(/(\*\*| )/).forEach(s => {
+        if (s === "**") { neg = !neg; return; }
+        if (!s) return;
+        letra(tam, neg ? 700 : 400);
+        const a = x.measureText(s).width;
+        if (s !== " " && px + a > x0 + max) { px = x0; y0 += alto; }
+        if (s !== " " || px > x0) { x.fillText(s, px, y0); px += a; }
+      });
+      return y0;
+    };
+    x.fillStyle = "#faf8f3"; x.fillRect(0, 0, AN, AL);
+    texto("Habría que levantar la barrera", M, 84, 54, 800, "#1d2527", w);
+    texto(`en ${p.barrio}`, M, 142, 54, 800, "#1d2527", w);
+    texto(p.lugar, M, 188, 27, 400, "#1d2527", w);
+
+    // Plano
+    const PY = 212, PH = 286, medio = p.tramo[Math.floor(p.tramo.length / 2)], la0 = (p.tramo[0][0] + p.tramo[p.tramo.length - 1][0]) / 2 + .0006, lo0 = (p.tramo[0][1] + p.tramo[p.tramo.length - 1][1]) / 2 + .0004;
+    const ky = w / 1300 * 110800, kx = ky * Math.cos(la0 * Math.PI / 180), P = (la, lo) => [M + w / 2 + (lo - lo0) * kx, PY + PH / 2 - (la - la0) * ky];
+    const cerca = pts => pts.some(([a, b]) => a > -900 && a < 1980 && b > PY - 900 && b < PY + PH + 900);
+    const linea = (pts, color, ancho) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = color; x.lineWidth = ancho; x.lineCap = x.lineJoin = "round"; x.stroke(); };
+    x.save(); caja(M, PY, w, PH, 14, "#ece8de"); x.clip();
+    const b = barrios.find(o => o.nombre === p.barrio);
+    if (b) { x.beginPath(); (b.f.geometry.type === "Polygon" ? [b.f.geometry.coordinates] : b.f.geometry.coordinates).forEach(g => g.forEach(an => { an.forEach(([lo, la], i) => i ? x.lineTo(...P(la, lo)) : x.moveTo(...P(la, lo))); x.closePath(); })); x.fillStyle = "#f3e3c3"; x.fill("evenodd"); }
+    const vias = [];
+    DATA.calles.forEach(([nombre, ppal, lineas]) => lineas.forEach(d => { const pts = []; for (let i = 0, lo = 0, la = 0; i < d.length; i += 2) { lo += d[i]; la += d[i + 1]; pts.push(P(la / 1e5, lo / 1e5)); } if (cerca(pts)) vias.push({ nombre, ppal, pts }); }));
+    vias.sort((a, o) => a.ppal - o.ppal).forEach(v => linea(v.pts, "#fff", v.ppal ? 14 : 9));
+    DATA.defensas.features.filter(f => f.properties.tipo === "barrera").forEach(f => { const pts = f.geometry.coordinates.map(([lo, la]) => P(la, lo)); if (cerca(pts)) linea(pts, "#6b5140", 9); });
+    const rojo = p.tramo.map(q => P(...q)), [mx, my] = P(...medio);
+    linea(rojo, "#d0301c", 20);
+    // Nombres de calles: de cerca a lejos del punto, sin encimarse
+    const ocupado = [[mx + 60, my + 26, 170, 60]], puestos = new Set(), lugares = [];
+    letra(22, 600);
+    vias.filter(v => v.nombre).forEach(v => {
+      const n = v.nombre.replace(/^Avenida /, "Av. ").replace("Subteniente", "Sub-Tte."), a = x.measureText(n).width + 8;
+      v.pts.slice(1).forEach(([x2, y2], i) => {
+        const [x1, y1] = v.pts[i], lar = Math.hypot(x2 - x1, y2 - y1), an = Math.atan2(y2 - y1, x2 - x1), hx = Math.abs(Math.cos(an)) * a / 2 + Math.abs(Math.sin(an)) * 13, hy = Math.abs(Math.sin(an)) * a / 2 + Math.abs(Math.cos(an)) * 13;
+        for (let t = a / 2; t <= lar - a / 2; t += 15) {
+          const cx = x1 + (x2 - x1) * t / lar, cy = y1 + (y2 - y1) * t / lar;
+          if (cx - hx > M + 6 && cx + hx < M + w - 6 && cy - hy > PY + 6 && cy + hy < PY + PH - 6) lugares.push({ n, cx, cy, an, r: [cx - hx, cy - hy, 2 * hx, 2 * hy], d: Math.hypot(cx - mx, cy - my) });
+        }
+      });
+    });
+    const clave = q => p.lugar.includes(q.n) ? 0 : 1; // primero las calles que nombra el pedido
+    lugares.sort((a, o) => clave(a) - clave(o) || a.d - o.d).forEach(({ n, cx, cy, an, r }) => {
+      if (puestos.has(n) || puestos.size > 5 || ocupado.some(o => r[0] < o[0] + o[2] + 6 && o[0] < r[0] + r[2] + 6 && r[1] < o[1] + o[3] + 6 && o[1] < r[1] + r[3] + 6)) return;
+      for (let i = 1; i < rojo.length; i++) for (let t = 0; t <= 1; t += .1) { const qx = rojo[i - 1][0] + (rojo[i][0] - rojo[i - 1][0]) * t, qy = rojo[i - 1][1] + (rojo[i][1] - rojo[i - 1][1]) * t; if (qx > r[0] - 12 && qx < r[0] + r[2] + 12 && qy > r[1] - 12 && qy < r[1] + r[3] + 12) return; }
+      puestos.add(n); ocupado.push(r);
+      x.save(); x.translate(cx, cy); x.rotate(an > Math.PI / 2 ? an - Math.PI : an < -Math.PI / 2 ? an + Math.PI : an);
+      letra(22, 600); x.textAlign = "center"; x.lineJoin = "round"; x.lineWidth = 6; x.strokeStyle = "#fff"; x.strokeText(n, 0, 8); x.fillStyle = "#333b3d"; x.fillText(n, 0, 8); x.restore();
+    });
+    x.beginPath(); x.moveTo(mx + 16, my + 12); x.lineTo(mx + 74, my + 36); x.lineTo(mx + 74, my + 58); x.closePath(); x.fillStyle = "#d0301c"; x.fill();
+    caja(mx + 70, my + 28, 150, 52, 10, "#d0301c"); texto("Es acá", mx + 145, my + 64, 29, 800, "#fff", 130, "center");
+    x.restore();
+
+    // Corte del terreno: el alto va agrandado 3 veces respecto del ancho, igual en todos los puntos
+    const CY = 514, CH = 322, KX = 14, KY = 42, Y = h => CY + 150 - (h - ALTURA_OFICIAL) * KY, X = o => M + 560 + o * KX, fondo = CY + CH;
+    const suelo = o => { const i = p.corte.findIndex(q => q[0] >= o), [a, z] = [p.corte[i - 1], p.corte[i]]; return a[1] + (z[1] - a[1]) * (o - a[0]) / (z[0] - a[0]); };
+    x.save(); caja(M, CY, w, CH, 14, "#eaf1f3"); x.clip();
+    x.fillStyle = "#3f8fc0"; x.fillRect(M, Y(hoy.cm / 100), X(0) - M, CH);
+    const orilla = X(p.corte[0][0]), piso = Math.min(p.corte[0][1], 9.1);
+    x.beginPath(); x.moveTo(M, fondo + 200); x.lineTo(M, Y(piso - .05)); x.lineTo(orilla - 70, Y(piso)); p.corte.forEach(([o, h]) => x.lineTo(X(o), Y(h))); x.lineTo(M + w, Y(p.corte[p.corte.length - 1][1])); x.lineTo(M + w, fondo + 200); x.closePath(); x.fillStyle = "#8a6a50"; x.fill();
+    const ancho = (.5 + 2 * (ALTURA_OFICIAL - p.alto)) * KX;
+    x.beginPath(); x.moveTo(X(0) - ancho, Y(p.alto) + 3); x.lineTo(X(0) - 7, Y(ALTURA_OFICIAL)); x.lineTo(X(0) + 7, Y(ALTURA_OFICIAL)); x.lineTo(X(0) + ancho, Y(p.alto) + 3); x.closePath();
+    x.fillStyle = "rgba(208, 48, 28, .25)"; x.fill(); x.setLineDash([9, 6]); x.strokeStyle = "#d0301c"; x.lineWidth = 4; x.lineCap = "butt"; x.stroke();
+    x.beginPath(); x.moveTo(M, Y(ALTURA_OFICIAL)); x.lineTo(X(0) - 14, Y(ALTURA_OFICIAL)); x.setLineDash([3, 9]); x.lineCap = "round"; x.strokeStyle = "#1d6b52"; x.stroke(); x.setLineDash([]);
+    texto("Debería llegar a 12 m", M + 26, Y(ALTURA_OFICIAL) - 16, 28, 800, "#1d6b52", 400);
+    texto(`Río: ${m(hoy.cm / 100)} m`, M + 26, Y(hoy.cm / 100) + 40, 27, 800, "#fff", 190);
+    texto(`Barrera: ${m(p.alto, 1)} m o menos`, X(0), Y(10.1) + 4, 26, 800, "#fff", 380);
+    texto(`Faltarían al menos ${c.falta} cm`, X(0), CY + 40, 31, 800, "#d0301c", 560, "center");
+    x.beginPath(); x.moveTo(X(0) + 8, CY + 72); x.lineTo(X(0) + 8, Y(ALTURA_OFICIAL) - 12); x.lineWidth = 3; x.strokeStyle = "#d0301c"; x.stroke();
+    const pe = X(8), pp = Y(suelo(8)) + 2, ca = X(17), cp = Y(suelo(20)) + 4; // una persona de 1,70 m y una casa, para comparar
+    x.fillStyle = "#333b3d"; x.beginPath(); x.arc(pe, pp - 63, 8, 0, 7); x.fill(); x.fillRect(pe - 8, pp - 53, 16, 26); x.fillRect(pe - 4, pp - 27, 8, 27);
+    x.fillStyle = "#fff"; x.fillRect(ca, cp - 109, 112, 109); x.fillStyle = "#6b5140"; x.fillRect(ca + 44, cp - 84, 26, 84);
+    x.beginPath(); x.moveTo(ca - 10, cp - 109); x.lineTo(ca + 56, cp - 151); x.lineTo(ca + 122, cp - 109); x.closePath(); x.fillStyle = "#b5533c"; x.fill();
+    x.restore();
+
+    // Qué haría falta
+    texto(`Harían falta al menos ${c.falta} cm más, en al menos ${c.largo} metros de largo.`, M, 880, 27, 700, "#1d2527", w);
+    const mitad = (w - 16) / 2, dos = (x0, tit, sub, filas) => { caja(x0, 900, mitad, 232, 14, "#1d3b44"); texto(tit, x0 + 22, 941, 29, 700, "#fff", mitad - 40); texto(sub, x0 + 22, 974, 24, 700, "#ffd58a", mitad - 40); filas.forEach((f, i) => texto(f, x0 + 22, 1008 + i * 33, 24, 400, "#fff", mitad - 40)); };
+    dos(M, "Con bolsones", `Más rápido: al menos ${c.diasBolsones} días`, [`Al menos ${c.bolsones} bolsones de 1 m³`, `Al menos ${c.tierra} camionadas de tierra`, `${c.equipos} ${c.equipos > 1 ? "retropalas" : "retropala"} y ${2 * c.equipos} camiones`, `${8 * c.equipos} personas y nylon`]);
+    dos(M + mitad + 16, "Con tosca compactada", `Más firme: al menos ${c.diasTosca} días sin lluvia`, [`Al menos ${c.tosca} camionadas de tosca`, `1 pala cargadora y ${c.camiones} camiones`, "1 motoniveladora y 1 rodillo", "8 personas"]);
+    caja(M + 2, 1148, w - 4, 112, 14, "#fff"); x.strokeStyle = "#d0301c"; x.lineWidth = 3; x.stroke();
+    parrafo("**Esta obra la debe hacer únicamente la autoridad oficial.** Es un pedido, no una indicación de obra: las medidas las tendrían que definir sus técnicos. Nadie debe tocar la defensa por su cuenta: podría dañarla y poner gente en peligro.", M + 22, 1180, 21, 28, "#1d2527", w - 44);
+    parrafo(`Estimación no oficial, con valores mínimos y camiones de 6 m³. Dibujo ilustrativo. Río: Prefectura, ${fechaCorta(hoy.fecha)}${hoy.hora ? ` a las ${hoy.hora}` : ""}. Calles: © OpenStreetMap`, M, 1290, 18.5, 25, "#566063", w);
+    return cv;
+  }
+
+  function abrirRefuerzo(p) {
+    const hoy = est.serie[0], EMERGENCIA = `<p class="chico">Si ya está entrando agua o la barrera se mueve, alejate y llamá al 911.</p>`;
+    est.barrio = est.punto = null;
+    titulo("Pedir que la refuercen");
+    abrirHoja("refuerzo");
+    if (!hoy || !hoy.medida || hoy.viejo) { $("cuerpo").innerHTML = `<p>No se pudo leer la altura del río de hoy, que va en la imagen. Probá de nuevo en un rato.</p>${EMERGENCIA}`; return; }
+    if (hoy.cm >= p.alto * 100) { $("cuerpo").innerHTML = `<p><b>El río ya está a la altura de esta barrera.</b> Ahora no alcanza con un pedido: alejate de la defensa y llamá al 911.</p>`; return; }
+    $("cuerpo").innerHTML = `
+      <p>Se arma una imagen con el plano, lo que faltaría y el pedido, para que la mandes a quien quieras. <b>La obra la debe hacer únicamente la autoridad oficial.</b></p>
+      <h3>¿La barrera sigue baja ahí?</h3>
+      <p class="chico">${p.lugar} La medición más nueva tiene años y pudo haber obras después. Seguí solo si la viste.</p>
+      <button class="enlace lleno" id="siBaja">Sí, sigue baja: armar la imagen</button>
+      <button class="enlace" id="yaSubio" style="width:100%">No, ya la levantaron</button>${EMERGENCIA}`;
+    $("yaSubio").addEventListener("click", () => abrirAviso(p.barrio, [0]));
+    $("siBaja").addEventListener("click", () => {
+      const cv = dibujarRefuerzo(p, hoy), nombre = `pedido-refuerzo-${sinTildes(p.barrio).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      const url = cv.toDataURL("image/png"), bytes = Uint8Array.from(atob(url.split(",")[1]), l => l.charCodeAt(0));
+      const archivo = new File([bytes], nombre, { type: "image/png" }), puede = !!navigator.canShare?.({ files: [archivo] });
+      $("cuerpo").innerHTML = `
+        <img class="pedido" alt="Pedido de refuerzo de la barrera en ${p.barrio}" src="${url}" />
+        ${puede ? `<button class="enlace lleno" id="mandarPedido">Compartir la imagen</button>` : ""}
+        <a class="enlace lleno bajar" href="${url}" download="${nombre}">Guardar la imagen</a>
+        <p class="chico" id="avisoPedido" role="status">También podés mantenerla apretada para guardarla. La mandás vos: esta página no la envía ni guarda nada.</p>${EMERGENCIA}`;
+      $("cuerpo").scrollTop = 0;
+      $("hoja").classList.add("alta");
+      $("mandarPedido")?.addEventListener("click", () => navigator.share({ files: [archivo] }).catch(e => { if (e.name !== "AbortError") $("avisoPedido").textContent = "No se pudo abrir para compartir. Guardá la imagen y mandala desde la galería."; }));
     });
   }
 
