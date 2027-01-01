@@ -86,6 +86,15 @@ def calcular_campo_remanso_2d(bounds: tuple[float, float, float, float], shape: 
     return np.broadcast_to(dz_1d[:, None], (H, W)).copy()
 
 
+MECANISMO_CIERRE = "por el canal que corta las ex vías, si lo que lo cierra no alcanza"
+ANTES_DEL_CIERRE = {"San Juan": "primero por San Juan 1 y después "}  # la parte que se moja antes, por otro lado
+
+
+def con_cierre(z: np.ndarray, cierre: dict, h_puerto: float) -> np.ndarray:
+    """La misma superficie con el cierre sin confirmar a la altura h_puerto (m del puerto)."""
+    return np.where(cierre["mascara"], np.maximum(cierre["terreno"], CERO_PUERTO_IGN + h_puerto + cierre["dz"]), z).astype(np.float32)
+
+
 def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res: float):
     """Construye las superficies de obstáculo hidráulico Z_obstaculo(r, c) para los 4 escenarios
     y la máscara de semilla activa del Río Paraguay."""
@@ -156,7 +165,7 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
 
     huecos = [
         ("Lado oeste, entre Liborsi y San Antonio", punta("B5_Liborsi", 0), (-58.2285, -26.1835), (-58.2285, -26.1680), (-58.2150, -26.1660),
-         punta("B7_San_Juan", 0)),
+         punta("Ex_Vias_San_Antonio", 0)),
         ("Ruta 11, entre Liborsi y San Juan Bautista", punta("B5_Liborsi", -1), punta("B4_San_Juan_Bautista", -1)),
         ("San Juan Bautista – Parque Industrial", punta("B4_San_Juan_Bautista", 0), (-58.20913, -26.20614), (-58.20830, -26.20819),
          (-58.20673, -26.21219), (-58.20572, -26.21483), punta("B12_Parque_Industrial", 0)),  # por la Av. Avellaneda
@@ -184,6 +193,12 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
     cota_real_interp = np.maximum(dem_base, idx_real[nearest_idx[0], nearest_idx[1]]).astype(np.float32)
     sigma[mask_barreras_reales] = np.where(idx_medida[nearest_idx[0], nearest_idx[1]], SIGMA_M["defensa_medida"], SIGMA_M["defensa_supuesta"])[mask_barreras_reales]
     mask_paso = mask_barreras_reales & (idx_paso[nearest_idx[0], nearest_idx[1]] > 0)
+    # El canal que corta las ex vías, su borde y el tramo que sigue: algo los cierra, a una altura que solo se conoce dentro de un rango
+    cierre = aud["cierre_sin_confirmar"]
+    antes, despues = cierre["cruce"]
+    mask_cierre = to_mask([linea(trazas[antes][-1], trazas[despues][0], ancho=26.0)] + [
+        linea(*[q for q, c in zip(trazas[tid], aud["perfiles"][tid]["cierre"]) if c], ancho=26.0) for tid in cierre["tramos"]])
+    cierre = {**cierre, "mascara": mask_cierre, "terreno": dem_base, "dz": dz}
 
     # Escenario E0: Sin barreras / Falla de compuertas y bombeo (topografía natural desnuda SRVN16)
     dem_E0 = dem_base.copy()
@@ -203,6 +218,7 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
 
     # Variante del E2 con la explanada del puerto de cargas abierta, a la altura que midió el láser (paso 02)
     cota_paso = np.maximum(dem_base, CERO_PUERTO_IGN + aud["paso_sin_confirmar"]["h_puerto"] + dz)
+    dem_E2 = con_cierre(dem_E2, cierre, (cierre["h_min"] + cierre["h_max"]) / 2)
     dem_E2_paso = np.where(mask_paso, cota_paso, dem_E2).astype(np.float32)
 
     # Cauces que el terreno muestra tapados: quedan abiertos en todos los escenarios, también donde los cruza una calle
@@ -236,7 +252,7 @@ def construir_escenarios_ciudad(dem_utm: np.ndarray, dst_transform, bounds, res:
         "E3B": dem_E3B,
     }
     paso = {**aud["paso_sin_confirmar"], "z": dem_E2_paso, "mascara": mask_paso}
-    return dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_barrio, mask_cauces, sigma, huecos, av["pasos"], paso
+    return dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_barrio, mask_cauces, sigma, huecos, av["pasos"], paso, cierre
 
 
 def resolver_minimax_dial_1cm(h_req: np.ndarray, semilla: np.ndarray):
@@ -384,7 +400,8 @@ _ENS: dict = {}
 def _miembro_ensamble(k: int) -> dict:
     """Un miembro: error de cota correlacionado en el espacio + cero de escala dentro de su rango.
 
-    En los miembros impares, el paso sin confirmar del escenario actual está abierto."""
+    En los miembros impares, el paso sin confirmar del escenario actual está abierto. La altura del cierre sin confirmar se reparte
+    pareja en su rango, una por miembro: al azar, con 40 miembros, el borde del rango cambiaría unos 10 cm de un sorteo a otro."""
     rng = np.random.default_rng(SEMILLA_AZAR + k)
     forma = _ENS["seed"].shape
     ruido = gaussian_filter(rng.standard_normal(forma), CORRELACION_CELDAS)
@@ -396,15 +413,20 @@ def _miembro_ensamble(k: int) -> dict:
         sigma = _ENS["sigma"]
         if esc == "E2" and k % 2:
             z_obs, sigma = paso["z"], np.where(paso["mascara"], np.float32(SIGMA_M["paso_sin_confirmar"]), sigma)
+        if esc == "E2":
+            cierre = _ENS["cierre"]
+            z_obs = con_cierre(z_obs, cierre, cierre["h_min"] + (cierre["h_max"] - cierre["h_min"]) * (_ENS["turno"][k] + 0.5) / N_ENSAMBLE)
+            sigma = np.where(cierre["mascara"], np.float32(0.0), sigma)
         hc, _, _ = resolver_minimax_dial_1cm(z_obs + ruido * sigma - np.float32(cero) - _ENS["dz"], _ENS["seed"])
         hc = hc.ravel()
         salida[esc] = {bid: np.percentile(hc[idx], [5, 50]) for bid, idx in _ENS["pix"].items() if len(idx)}
     return salida
 
 
-def calcular_rangos(escenarios, seed_rio, dz_remanso, pix_por_barrio, sigma, paso) -> dict:
+def calcular_rangos(escenarios, seed_rio, dz_remanso, pix_por_barrio, sigma, paso, cierre) -> dict:
     """Rango 10-90 % de la altura del puerto a la que empieza (5 % del área) y llega a la mitad de cada barrio."""
-    _ENS.update(escenarios=escenarios, seed=seed_rio, dz=dz_remanso, pix=pix_por_barrio, sigma=sigma, paso=paso)
+    _ENS.update(escenarios=escenarios, seed=seed_rio, dz=dz_remanso, pix=pix_por_barrio, sigma=sigma, paso=paso, cierre=cierre,
+                turno=np.random.default_rng(SEMILLA_AZAR).permutation(N_ENSAMBLE))
     if "fork" in mp.get_all_start_methods():
         with mp.get_context("fork").Pool(min(4, os.cpu_count() or 1)) as pool:
             miembros = pool.map(_miembro_ensamble, range(N_ENSAMBLE), chunksize=1)
@@ -507,12 +529,12 @@ def calcular_puntos_debiles(escenarios, seed_rio, dz_remanso, mask_barreras, hue
             continue
         ficha["h_entrada"] = round(float(np.sort(ha[cambia])[celdas_min - 1]), 2)
         ficha["ha"] = int(round(cambia.sum() * res**2 / 10000.0))
-        if "linea" in ficha:  # el marcador va en el punto más bajo del hueco
+        if "linea" in ficha:  # el marcador va donde el agua pasa primero: en el punto más bajo del hueco al que llega
             ln = sgeom.LineString([to_utm.transform(*q) for q in ficha["linea"]])
             pts = [ln.interpolate(s) for s in np.arange(0.0, ln.length + 1, res)]
             rc = [(int((north - q.y) / res), int((q.x - west) / res)) for q in pts]
-            libres = [(h_req[r, c], q) for (r, c), q in zip(rc, pts) if not mask_barreras[r, c]] or [(0.0, pts[len(pts) // 2])]
-            q = min(libres, key=lambda v: v[0])[1]
+            libres = [(ha[r, c], h_req[r, c], q) for (r, c), q in zip(rc, pts) if not mask_barreras[r, c]] or [(0.0, 0.0, pts[len(pts) // 2])]
+            q = min(libres, key=lambda v: v[:2])[2]
             lon, lat = to_wgs.transform(q.x, q.y)
             ficha.update(lon=round(float(lon), 6), lat=round(float(lat), 6))
         afectados = []
@@ -527,12 +549,13 @@ def calcular_puntos_debiles(escenarios, seed_rio, dz_remanso, mask_barreras, hue
     return sorted(salida, key=lambda f: f["h_entrada"])
 
 
-def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_avenidas, mask_barrio, nombres, west, north, res) -> list[dict]:
+def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_avenidas, mask_barrio, mask_cierre, nombres, west, north, res) -> list[dict]:
     """Pasos por donde el agua entra a terreno más bajo ocupado por barrios.
 
     Cada celda tiene un punto gobernante: el más alto del camino que recorre el agua. Cuando gobierna un terreno más
     bajo que él, es un umbral: al superarlo se llena todo lo que hay detrás. Se juntan los vecinos (350 m y 15 cm) y
-    quedan los que llenan al menos 3 hectáreas de barrio y están a menos de 600 m de esa parte del barrio."""
+    quedan los que llenan al menos 3 hectáreas de barrio y están a menos de 600 m de esa parte del barrio. El cierre sin confirmar
+    no se informa como entrada: no se sabe en qué lugar está ni a qué altura."""
     H, W = h_crit.shape
     h, c, b = h_crit.ravel(), ctrl.ravel(), barrios_grid.ravel()
     detras = np.flatnonzero((b > 0) & ~mask_barreras.ravel() & (c != np.arange(h.size)) & (h - z_rel.ravel() > 0.15) & (h < 13.0))
@@ -551,7 +574,7 @@ def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_ave
     salida = []
     for e in sorted(entradas, key=lambda e: e["h"]):
         ha = e["celdas"] * res**2 / 10000.0
-        if ha.sum() < 3.0:
+        if ha.sum() < 3.0 or mask_cierre[e["r"], e["k"]]:
             continue
         lon, lat = to_wgs.transform(west + (e["k"] + 0.5) * res, north - (e["r"] + 0.5) * res)
         salida.append({
@@ -565,7 +588,7 @@ def calcular_entradas(h_crit, ctrl, z_rel, barrios_grid, mask_barreras, mask_ave
 def ejecutar_modelo_completo():
     t0 = time.time()
     print("[3A] Construyendo malla UTM 21S de ciudad completa (res = 15 m)...", flush=True)
-    dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_barrio, mask_cauces, sigma, huecos, pasos, paso = construir_escenarios_ciudad(
+    dem_base, escenarios, seed_rio, mask_barreras_reales, mask_avenidas, mask_barrio, mask_cauces, sigma, huecos, pasos, paso, cierre = construir_escenarios_ciudad(
         *construir_malla_ciudad_utm(res=15.0)
     )
     # Re-obtener transform y bounds limpios
@@ -628,7 +651,7 @@ def ejecutar_modelo_completo():
         h_req = (z_obs - CERO_PUERTO_IGN - dz_remanso).astype(np.float32)
         h_crit, ctrl_arr, par_arr = resolver_minimax_dial_1cm(h_req, seed_rio)
         resultados_hcrit[esc_key] = h_crit
-        entradas[esc_key] = calcular_entradas(h_crit, ctrl_arr, z_rel_terreno, barrio_id_grid, mask_barreras_reales, mask_avenidas, mask_barrio, nombres, west, north, res)
+        entradas[esc_key] = calcular_entradas(h_crit, ctrl_arr, z_rel_terreno, barrio_id_grid, mask_barreras_reales, mask_avenidas, mask_barrio, cierre["mascara"], nombres, west, north, res)
         print(f"  [{esc_key}] Resuelto en {time.time()-ts:.2f} s", flush=True)
 
         h_crit_flat = h_crit.ravel()
@@ -668,9 +691,13 @@ def ejecutar_modelo_completo():
             clon, clat = to_wgs.transform(ce, cn)
             es_rebalse = bool(mask_b_flat[ctrl_cell])
             mecanismo = clasificar_mecanismo_ingreso(es_rebalse, bool(avenida_flat[ctrl_cell]), bool(mask_barrio.flat[ctrl_cell]), props["sector"])
+            # Si el cierre sin confirmar gobierna al menos el 5 % del barrio, la ficha lo cuenta sin marcar el lugar
+            por_cierre = esc_key != "E0" and float(cierre["mascara"].ravel()[ctrl_flat[idx]].mean()) >= 0.05
+            if por_cierre:
+                mecanismo = ANTES_DEL_CIERRE.get(nombres[bid], "") + MECANISMO_CIERRE
 
             if esc_key == "E2":
-                rutas_ingreso_e2[str(bid)] = reconstruir_ruta_wgs84(pix_rep, par_flat, W, west, north, res)
+                rutas_ingreso_e2[str(bid)] = [] if por_cierre else reconstruir_ruta_wgs84(pix_rep, par_flat, W, west, north, res)
 
             # Curva compacta de % área inundada y tirante medio (m) sobre área mojada para hs_curva
             # Vectorizado: (81, N_pix)
@@ -691,10 +718,11 @@ def ejecutar_modelo_completo():
                 "h_25pct": h_p25,
                 "h_50pct": h_p50,
                 "h_90pct": h_p90,
-                "ingreso_lon": round(float(clon), 5),
-                "ingreso_lat": round(float(clat), 5),
+                "ingreso_lon": None if por_cierre else round(float(clon), 5),
+                "ingreso_lat": None if por_cierre else round(float(clat), 5),
                 "es_rebalse_barrera": es_rebalse,
                 "mecanismo_ingreso": mecanismo,
+                **({"cierre": True} if por_cierre else {}),
                 "curva_pct": pct_curve,
                 "curva_tirante_m": tir_med_curve,
             }
@@ -707,7 +735,7 @@ def ejecutar_modelo_completo():
     (DATOS / "puntos_debiles.json").write_text(json.dumps(puntos_debiles, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"  Ensamble de {N_ENSAMBLE} corridas para los rangos...", flush=True)
-    rangos = calcular_rangos(escenarios, seed_rio, dz_remanso, pix_por_barrio, sigma, paso)
+    rangos = calcular_rangos(escenarios, seed_rio, dz_remanso, pix_por_barrio, sigma, paso, cierre)
     for esc_key, por_barrio in rangos.items():
         for bid, r in por_barrio.items():
             metricas_escenarios[esc_key][str(bid)].update(r)
