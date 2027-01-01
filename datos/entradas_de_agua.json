@@ -66,6 +66,16 @@
    ]
   },
   {
+   "tipo": "defensa",
+   "lon": -58.20261,
+   "lat": -26.15908,
+   "h_entrada": 9.9,
+   "ha": 6.9,
+   "barrios": [
+    "San Juan"
+   ]
+  },
+  {
    "tipo": "barrera de barrio",
    "lon": -58.19614,
    "lat": -26.15697,
@@ -84,38 +94,6 @@
    "ha": 12.2,
    "barrios": [
     "Villa del Carmen"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.20343,
-   "lat": -26.1653,
-   "h_entrada": 10.5,
-   "ha": 10.5,
-   "barrios": [
-    "San Juan"
-   ]
-  },
-  {
-   "tipo": "calle",
-   "lon": -58.21204,
-   "lat": -26.17146,
-   "h_entrada": 10.78,
-   "ha": 45.1,
-   "barrios": [
-    "San Andrés II",
-    "Lisbel Rivira",
-    "España"
-   ]
-  },
-  {
-   "tipo": "terreno",
-   "lon": -58.20115,
-   "lat": -26.16234,
-   "h_entrada": 10.87,
-   "ha": 9.2,
-   "barrios": [
-    "San Juan"
    ]
   },
   {
@@ -813,6 +791,16 @@
    ]
   },
   {
+   "tipo": "defensa",
+   "lon": -58.20261,
+   "lat": -26.15908,
+   "h_entrada": 9.9,
+   "ha": 6.9,
+   "barrios": [
+    "San Juan"
+   ]
+  },
+  {
    "tipo": "barrera de barrio",
    "lon": -58.19614,
    "lat": -26.15697,
@@ -919,15 +907,15 @@
    "lon": -58.21109,
    "lat": -26.18109,
    "h_entrada": 11.64,
-   "ha": 153.5,
+   "ha": 146.7,
    "barrios": [
     "San Andrés II",
     "San Juan",
     "Lisbel Rivira",
     "Divino Niño Jesús",
     "España",
-    "Virgen de Itatí II",
-    "San Antonio"
+    "San Antonio",
+    "Virgen de Itatí II"
    ]
   },
   {
@@ -1230,6 +1218,16 @@
    ]
   },
   {
+   "tipo": "defensa",
+   "lon": -58.20261,
+   "lat": -26.15908,
+   "h_entrada": 9.9,
+   "ha": 6.9,
+   "barrios": [
+    "San Juan"
+   ]
+  },
+  {
    "tipo": "barrera de barrio",
    "lon": -58.19614,
    "lat": -26.15697,
@@ -1300,15 +1298,15 @@
    "lon": -58.19585,
    "lat": -26.15805,
    "h_entrada": 11.61,
-   "ha": 142.6,
+   "ha": 135.7,
    "barrios": [
     "San Andrés II",
     "San Juan",
     "Lisbel Rivira",
     "España",
     "Divino Niño Jesús",
-    "Virgen de Itatí II",
-    "San Antonio"
+    "San Antonio",
+    "Virgen de Itatí II"
    ]
   },
   {

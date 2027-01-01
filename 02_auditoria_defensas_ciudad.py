@@ -46,6 +46,7 @@ PENDIENTE_RIO_M_POR_KM = 0.0311
 # Donde no hay un cruce del láser cerca se supone esta altura del puerto: cuatro de cada cinco cruces dan eso o más
 ALTURA_SUPUESTA_M = 11.85
 ALCANCE_CRUCE_M = 800.0             # largo de defensa que representa cada cruce del láser
+ALCANCE_PROPIO_M = {"Ex_Vias_San_Antonio": 60.0}  # el láser lo cruza solo en una punta y no se hizo como defensa de altura pareja
 # El plano dibuja un terraplén en Zambrini, pero el láser de 2019 mide ahí el borde del terreno natural, sin coronamiento
 SIN_CORONAMIENTO = {"B11_Zambrini": 57.71}
 # Cruces que no miden el coronamiento, revisados de a uno sobre la imagen aérea (metros desde el inicio de la traza)
@@ -58,6 +59,14 @@ CRUCES_DESCARTADOS = {
 # puerto, casi un metro menos que el terraplén de los dos lados. No hay medición ni imagen que muestre si hoy está cerrada: el
 # perfil lleva la altura del terraplén y el paso 03 repite la mitad de las corridas del ensamble con la explanada abierta.
 PASO_SIN_CONFIRMAR = {"defensa": "B2_B1_Rivadavia", "nombre": "Explanada del puerto de cargas", "desde_m": 6093.0, "hasta_m": 6473.0, "h_puerto": 11.1}
+# El terraplén de las ex vías está cortado por un canal: se ve en ocho imágenes de 2 m (CBERS-4A, de julio de 2025 al 7/12/2026). En 2014,
+# 2016 y 2019, con el río entre 9,1 y 9,7 m, hubo agua de los dos lados. El 31/12/2026, con 10,79 m, el radar satelital ve seco el campo
+# de San Antonio: algo lo cierra, y no se sabe qué ni hasta qué altura. Ni el cruce, ni el borde del canal, ni las ex vías en San Juan están
+# medidos: los tres llevan una misma altura. El paso 03 toma el medio entre lo último que se vio aguantar y la altura supuesta de una
+# defensa, y reparte el ensamble en todo ese rango. Si una imagen nueva muestra el campo seco con más altura, subir h_min.
+CIERRE_SIN_CONFIRMAR = {"nombre": "Canal que corta las ex vías", "h_min": 10.79, "h_max": 11.85,
+                        "cruce": ["Ex_Vias_San_Antonio", "Ex_Vias_San_Juan"],  # del final de una traza al principio de la otra
+                        "tramos": {"Ex_Vias_San_Juan": [0.0, 290.0], "B7_San_Juan": [0.0, 430.0]}}
 # Av. Ribereña al norte del puente del riacho: ningún cruce del láser. En el video del 23/12/2026 a las 13 el agua está a
 # 20 a 50 cm de la calzada con 9,48 m en el puerto, así que el agua la pasaría con unos 9,9 m. Vale para la defensa y para la avenida (02b)
 ALTURA_POR_VIDEO = {"B10_Camino_Norte": (9.9, (-58.1568, -26.1608, -58.1535, -26.1544))}  # m en el puerto, recuadro (lon/lat)
@@ -227,7 +236,7 @@ def perfil_defensa(tid: str, linea_wgs: list[tuple[float, float]], fotones: pd.D
     z, medido = cota_ign(ALTURA_SUPUESTA_M, shapely.get_y(puntos)), np.zeros(len(d), dtype=bool)
     if cruces:
         s, alturas = np.array([c[0] for c in cruces]), np.array([c[1] for c in cruces])
-        medido = np.abs(d[:, None] - s[None]).min(axis=1) <= ALCANCE_CRUCE_M
+        medido = np.abs(d[:, None] - s[None]).min(axis=1) <= ALCANCE_PROPIO_M.get(tid, ALCANCE_CRUCE_M)
         z = np.where(medido, np.interp(d, s, alturas), z)
     if tid in SIN_CORONAMIENTO:
         z[:], medido[:] = SIN_CORONAMIENTO[tid], True
@@ -235,6 +244,8 @@ def perfil_defensa(tid: str, linea_wgs: list[tuple[float, float]], fotones: pd.D
     if tid == PASO_SIN_CONFIRMAR["defensa"]:
         sin_confirmar = (d >= PASO_SIN_CONFIRMAR["desde_m"]) & (d <= PASO_SIN_CONFIRMAR["hasta_m"])
         medido &= ~sin_confirmar
+    desde, hasta = CIERRE_SIN_CONFIRMAR["tramos"].get(tid, (1.0, 0.0))
+    en_cierre = (d >= desde) & (d <= hasta)
     return {
         "longitud_m": round(float(ln.length), 1),
         "lon": np.round(lon, 6).tolist(),
@@ -242,6 +253,7 @@ def perfil_defensa(tid: str, linea_wgs: list[tuple[float, float]], fotones: pd.D
         "z_real_reconstruida": np.round(z, 2).tolist(),
         "medido": medido.astype(int).tolist(),
         **({"sin_confirmar": sin_confirmar.astype(int).tolist()} if sin_confirmar.any() else {}),
+        **({"cierre": en_cierre.astype(int).tolist()} if en_cierre.any() else {}),
         "cruces_laser": [{"a_m": round(c[0]), "z": c[1], "pasadas": c[2]} for c in cruces],
         "cresta_real_p25_m": round(float(np.percentile(z, 25)), 2),
         "cresta_real_mediana_m": round(float(np.median(z)), 2),
@@ -267,6 +279,14 @@ TRAZAS_IMAGEN = {
         (-58.20174, -26.15835), (-58.20116, -26.15810), (-58.20087, -26.15810), (-58.19951, -26.15936), (-58.19843, -26.15843),
         (-58.19728, -26.15784), (-58.19627, -26.15729), (-58.19598, -26.15800), (-58.19553, -26.15918), (-58.19503, -26.16037),
     ],
+    # Terraplén de las ex vías, entre lo alto de San Antonio y el canal. No está marcado como defensa en el plano, que igual corta ahí la
+    # zona inundable. El láser lo cruza solo en los primeros 150 m
+    "Ex_Vias_San_Antonio": [
+        (-58.20848, -26.16119), (-58.20778, -26.16131), (-58.20720, -26.16146), (-58.20671, -26.16160), (-58.20574, -26.16179),
+        (-58.20480, -26.16198), (-58.20459, -26.16221),
+    ],
+    # El mismo terraplén del otro lado del canal, hasta la barrera de adentro de San Juan: sin medir (ver CIERRE_SIN_CONFIRMAR)
+    "Ex_Vias_San_Juan": [(-58.20434, -26.16199), (-58.20320, -26.16222), (-58.20208, -26.16243), (-58.20150, -26.16250)],
     "B8_La_Floresta_Oeste": [
         (-58.18542, -26.15551), (-58.18558, -26.15492), (-58.18595, -26.15400), (-58.18620, -26.15318), (-58.18624, -26.15285),
         (-58.18608, -26.15266), (-58.18513, -26.15229), (-58.18488, -26.15189), (-58.18451, -26.15159), (-58.18430, -26.15174),
@@ -324,6 +344,8 @@ def armar_trazas(osm: dict) -> dict:
         "B8_La_Floresta_Este": ("Defensa B8 La Floresta (este)", "Norte", imagen["B8_La_Floresta_Este"]),
         "B7_San_Juan": ("Defensa B6 San Antonio – B7 San Juan", "Noroeste", imagen["B7_San_Juan"]),
         "B6_San_Antonio": ("Defensa interior San Antonio", "Noroeste", imagen["B6_San_Antonio"]),
+        "Ex_Vias_San_Antonio": ("Terraplén de las ex vías, en San Antonio", "Noroeste", imagen["Ex_Vias_San_Antonio"]),
+        "Ex_Vias_San_Juan": ("Terraplén de las ex vías, en San Juan", "Noroeste", imagen["Ex_Vias_San_Juan"]),
     }
 
 
@@ -352,7 +374,7 @@ def analizar_todas_las_defensas():
         # Altura del puerto a la que el agua la pasa, con la pendiente del río (3,11 cm por km hacia el norte)
         dz_remanso = PENDIENTE_RIO_M_POR_KM * (float(np.mean(to_utm.transform(res["lon"], res["lat"])[1])) - Y_PUERTO) / 1000.0
         al_puerto = [round(res[k] - CERO_PUERTO_IGN - dz_remanso, 2) for k in ("cresta_minima_m", "cresta_real_p25_m", "cresta_real_mediana_m")]
-        perfiles_ciudad[tid] = {k: res[k] for k in ("lon", "lat", "z_real_reconstruida", "medido", "por_video", "sin_confirmar", "cruces_laser") if k in res}
+        perfiles_ciudad[tid] = {k: res[k] for k in ("lon", "lat", "z_real_reconstruida", "medido", "por_video", "sin_confirmar", "cierre", "cruces_laser") if k in res}
         resumen_tramos.append({
             "id": tid,
             "nombre": info["nombre"],
@@ -393,7 +415,7 @@ def analizar_todas_las_defensas():
     out_json = DATOS / "auditoria_defensas_ciudad.json"
     out_json.write_text(
         json.dumps({"barreras": resumen_tramos, "estaciones_bombeo": estaciones_bombeo, "perfiles": perfiles_ciudad,
-                    "paso_sin_confirmar": PASO_SIN_CONFIRMAR}, ensure_ascii=False, indent=2),
+                    "paso_sin_confirmar": PASO_SIN_CONFIRMAR, "cierre_sin_confirmar": CIERRE_SIN_CONFIRMAR}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     pd.DataFrame(resumen_tramos).to_csv(DATOS / "auditoria_defensas_ciudad.csv", index=False, encoding="utf-8")
